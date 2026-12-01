@@ -19,7 +19,7 @@ const { project } = Astro.props
   <h4>{project.title}</h4>
   <div class="project-info">
     <p>{project.description}</p>
-    <button title="View project" aria-label="View project">
+    <button title="View project" aria-label={`View project: ${project.title}`}>
       <Icon name="arrow-right" />
     </button>
   </div>

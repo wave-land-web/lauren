@@ -19,28 +19,34 @@ import { Icon } from 'astro-icon/components'
       <li>
         <a href="mailto:lev2124@tc.columbia.edu" aria-label="Email">
           <Icon name="email" />
-          <li>
-            <a
-              href="https://scholar.google.com/citations?user=Lg9Z34kAAAAJ&hl=en"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Google Scholar"
-            >
-              <Icon name="google-scholar" />
-            </a>
-          </li>
+        </a>
+      </li>
+      <li>
+        <a
+          href="https://scholar.google.com/citations?user=Lg9Z34kAAAAJ&hl=en"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Google Scholar"
+        >
+          <Icon name="google-scholar" />
         </a>
       </li>
     </ul>
 
     <!-- Mobile -->
     <div class="mobile-nav">
-      <button id="hamburger" class="hamburger">
+      <button
+        id="hamburger"
+        class="hamburger"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-overlay"
+      >
         <div class="top"></div>
         <div class="middle"></div>
         <div class="bottom"></div>
       </button>
-      <div class="mobile-nav-overlay">
+      <div id="mobile-nav-overlay" class="mobile-nav-overlay">
         <ul class="mobile-nav-items">
           <li><a href="/#about">About</a></li>
           <li><a href="/#research">Research</a></li>
@@ -294,18 +300,29 @@ import { Icon } from 'astro-icon/components'
   const mobileNavItems = document.querySelectorAll('.mobile-nav-overlay li')
   let overlayDisplayed = false
 
+  // Everything the open menu covers: kept out of reach of the keyboard and
+  // screen readers while it is open
+  const coveredContent = document.querySelectorAll<HTMLElement>(
+    '.skip-link, nav h1, header > .content, main, footer',
+  )
+
   // Handle mobile navigation display
-  function handleMobileNavigationOnClick() {
-    overlayDisplayed = !overlayDisplayed
+  function setMobileNavigation(displayed: boolean) {
+    overlayDisplayed = displayed
     body?.setAttribute('data-overlay-displayed', `${overlayDisplayed}`)
-    hamburger?.classList.toggle('active')
+    hamburger?.classList.toggle('active', overlayDisplayed)
+    hamburger?.setAttribute('aria-expanded', `${overlayDisplayed}`)
+    coveredContent.forEach((element) => (element.inert = overlayDisplayed))
+  }
+
+  function handleMobileNavigationOnClick() {
+    setMobileNavigation(!overlayDisplayed)
   }
 
   function handleMobileNavigationOnResize() {
-    if (window.innerWidth >= 1024) {
-      overlayDisplayed = false
-      body?.setAttribute('data-overlay-displayed', `${overlayDisplayed}`)
-      hamburger?.classList.remove('active')
+    // Only when the menu is open, so a resize can't clear a project's overlay
+    if (window.innerWidth >= 1024 && overlayDisplayed) {
+      setMobileNavigation(false)
     }
   }
 
@@ -320,7 +337,8 @@ import { Icon } from 'astro-icon/components'
   // Accessibility
   body?.addEventListener('keyup', (event) => {
     if (event.code === 'Escape' && overlayDisplayed) {
-      handleMobileNavigationOnClick()
+      setMobileNavigation(false)
+      hamburger?.focus()
     }
   })
 
