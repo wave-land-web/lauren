@@ -1,0 +1,194 @@
+---
+import PageLayout from '../layouts/PageLayout.astro'
+
+const pdf = '/files/lauren-vogelstein-cv.pdf'
+---
+
+<PageLayout
+  title="CV · Lauren Vogelstein"
+  description="Curriculum vitae of Lauren Vogelstein, Assistant Professor of Technology, Media, & Learning at Teachers College, Columbia University."
+  heading="CV"
+>
+  <section class="cv site-section">
+    <div class="block">
+      <p>
+        I study how embodied theories of learning, informed by the expressive and artistic practices
+        of dancers and choreographers, can reframe what is learned in STEM environments, how it can
+        be learned collectively, and who is involved in expanding the pedagogical implications of
+        this work. In other words, I study how people learn from an embodied and interactionist
+        perspective in order to better design expansive STEM learning environments for students.
+      </p>
+      <p class="actions">
+        <a class="site-cta" href={pdf} download>Download full CV (PDF)</a>
+      </p>
+    </div>
+
+    <div class="block">
+      <h2>Current Position</h2>
+      <div class="space-between">
+        <h3>Teachers College, Columbia University</h3>
+        <p>2025-Present</p>
+      </div>
+      <p>Assistant Professor of Technology, Media, &amp; Learning</p>
+    </div>
+
+    <div class="block">
+      <h2>Previous Positions</h2>
+      <div class="space-between">
+        <h3>Teachers College, Columbia University</h3>
+        <p>2024-2025</p>
+      </div>
+      <p>Visiting Assistant Professor of Dance Education</p>
+      <p>
+        Affiliated Researcher Arnhold Institute for Dance Education Research, Policy, &amp;
+        Leadership
+      </p>
+
+      <div class="space-between">
+        <h3>University of Pennsylvania</h3>
+        <p>2023-2024</p>
+      </div>
+      <p>Postdoctoral Associate</p>
+      <div class="space-between">
+        <p>
+          Engaging High School Youth in Algorithmic Justice Through Audits of Designed and Everyday
+          Machine Learning Applications
+        </p>
+        <p>NSF Funded Grant</p>
+      </div>
+      <p>
+        PIs Yasmin Kafai (University of Pennsylvania) &amp; Danaë Metaxa (University of
+        Pennsylvania)
+      </p>
+
+      <div class="space-between">
+        <h3>New York University</h3>
+        <p>2022-2023</p>
+      </div>
+      <p>Postdoctoral Associate</p>
+      <div class="space-between">
+        <p>Participating in Literacies &amp; Computer Science (PiLa-CS)</p>
+        <p>NSF Funded Grant</p>
+      </div>
+      <div class="space-between">
+        <p>Equity Centered Learning Environments Collaborative</p>
+        <p>Lucas Foundation Funded Initiative</p>
+      </div>
+      <p>
+        PIs Christopher Hoadley (SUNY Buffalo), Jasmine Ma (NYU), &amp; Laura Ascenzi-Moreno
+        (Brooklyn College)
+      </p>
+    </div>
+
+    <div class="block">
+      <h2>Education</h2>
+      <div class="space-between">
+        <h3>Vanderbilt University</h3>
+        <p>2022</p>
+      </div>
+      <p>PhD Learning and Design</p>
+      <p>
+        <em
+          >Dissertation: Choreographic ways of knowing as generative sites for STEM learning,
+          design, and analysis</em
+        >
+      </p>
+      <p>
+        Committee: Dr. Rogers Hall (co-chair), Dr. Corey Brady (co-chair), Dr. Noel Enyedy, &amp; Dr.
+        Dionne Champion
+      </p>
+
+      <div class="space-between">
+        <h3>Northwestern University</h3>
+        <p>2016</p>
+      </div>
+      <p>MA Learning Sciences</p>
+      <p>
+        <em
+          >Thesis: Lucy the Chipmunk Defender: Embodied learning on the elementary school playground</em
+        >
+      </p>
+      <p>Advisor: Dr. Reed Stevens</p>
+
+      <div class="space-between">
+        <h3>Fordham University/The Alvin Ailey School</h3>
+        <p>2013</p>
+      </div>
+      <p>BS Mathematics</p>
+      <p>BFA Dance <em>Concentration: Choreography</em></p>
+    </div>
+
+    <div class="block">
+      <h2>Full CV</h2>
+      <p>
+        Publications, presentations, grants, teaching and service are in the full CV, 15 pages.
+        <a href={pdf}>Open the full CV (PDF)</a>
+      </p>
+      <!-- Wide screens only: a phone's built-in PDF view shows one page at best -->
+      <object class="pdf" data={pdf} type="application/pdf" aria-label="Lauren Vogelstein's full CV">
+        <p>This browser can't show the PDF here. Use the link above to open it.</p>
+      </object>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .cv {
+    max-width: 800px;
+    margin: auto;
+  }
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem 0;
+    overflow-wrap: break-word;
+    border-bottom: 1px solid var(--color-grey-dark);
+  }
+
+  .block:first-child {
+    padding-top: 0;
+  }
+
+  .block:last-child {
+    border-bottom: none;
+  }
+
+  .actions {
+    text-align: center;
+  }
+
+  h2 {
+    font-size: var(--size-lg);
+    text-align: left;
+  }
+
+  h3 {
+    font-size: var(--size-base);
+  }
+
+  .space-between {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+  }
+
+  .space-between p:last-child {
+    text-align: end;
+  }
+
+  .pdf {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .pdf {
+      display: block;
+      width: 100%;
+      height: 80vh;
+      border: 1px solid var(--color-grey-dark);
+      border-radius: 1.25rem;
+    }
+  }
+</style>

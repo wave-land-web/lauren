@@ -1,21 +1,26 @@
 ---
 export interface Props {
   title: string
-  imageUrl: string
+  imageUrl?: string
   isArrow?: boolean
   description?: string
+  /** The banner is the page's title (an h1), and sits under the fixed menu */
+  isPageTitle?: boolean
+  /** The whole banner links to this page */
+  href?: string
 }
 
-const { title, imageUrl, isArrow, description } = Astro.props
+const { title, imageUrl, isArrow, description, isPageTitle, href } = Astro.props
+const Heading = isPageTitle ? 'h1' : 'h2'
 ---
 
 <div
   id={title.toLowerCase()}
-  class:list={['divider', { arrow: isArrow }]}
-  style={`background-image: url(${imageUrl});`}
+  class:list={['divider', { arrow: isArrow, 'page-title': isPageTitle, link: href }]}
+  style={imageUrl && `background-image: url(${imageUrl});`}
 >
   <div class="scrim"></div>
-  <h2>{title}</h2>
+  <Heading class="title">{href ? <a href={href}>{title}</a> : title}</Heading>
   {description && <p>{description}</p>}
 </div>
 
@@ -24,6 +29,7 @@ const { title, imageUrl, isArrow, description } = Astro.props
     position: relative;
     z-index: -1;
     min-height: 50vh;
+    background-color: var(--color-blue);
     background-size: cover;
     background-attachment: fixed;
     display: flex;
@@ -49,6 +55,45 @@ const { title, imageUrl, isArrow, description } = Astro.props
     clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
   }
 
+  /* Clears the fixed menu */
+  .page-title {
+    padding-top: 6rem;
+  }
+
+  /* A banner that links to a page: clickable, so it can't sit behind the page */
+  .link {
+    z-index: 0;
+    min-height: 35vh;
+    background-position: center;
+  }
+
+  .link a {
+    color: var(--color-white);
+  }
+
+  /* The whole banner is the link's target */
+  .link a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .link:hover a,
+  .link a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.2em;
+  }
+
+  .link:focus-within {
+    outline: 3px solid var(--color-black);
+    outline-offset: -3px;
+  }
+
+  .link a:focus-visible {
+    outline: none;
+  }
+
   .scrim {
     position: absolute;
     top: 0;
@@ -60,9 +105,17 @@ const { title, imageUrl, isArrow, description } = Astro.props
     opacity: 0.2;
   }
 
-  h2 {
+  .title {
+    font-size: var(--size-xxl);
+    text-align: center;
     text-shadow: 2px 2px 0 var(--color-black);
     color: var(--color-white);
+  }
+
+  @media (min-width: 768px) {
+    .title {
+      font-size: var(--size-xxxl);
+    }
   }
 
   p {

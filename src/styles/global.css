@@ -85,8 +85,7 @@ body {
   background-color: var(--color-white);
 }
 
-body[data-overlay-displayed='true'],
-body[data-cv-displayed='true'] {
+body[data-overlay-displayed='true'] {
   overflow: hidden;
 }
 
@@ -103,8 +102,7 @@ body:after {
   transition: var(--transition-normal);
 }
 
-body[data-overlay-displayed='true']:after,
-body[data-cv-displayed='true']:after {
+body[data-overlay-displayed='true']:after {
   visibility: visible;
   opacity: 1;
   -webkit-backdrop-filter: saturate(180%) blur(5px);

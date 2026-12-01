@@ -1,0 +1,18 @@
+---
+import banner from '../assets/divider-commitments.png'
+import Commitments from '../components/sections/Commitments.astro'
+import PageLayout from '../layouts/PageLayout.astro'
+import { page } from '../site'
+
+const { label, lede } = page('/commitments/')
+---
+
+<PageLayout
+  title="Commitments · Lauren Vogelstein"
+  description="Lauren Vogelstein's commitments to engaging identities, privileging artistic ways of knowing, and fostering collectivity and care."
+  heading={label}
+  lede={lede}
+  image={banner}
+>
+  <Commitments />
+</PageLayout>

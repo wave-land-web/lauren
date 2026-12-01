@@ -1,0 +1,18 @@
+---
+import banner from '../assets/divider-research.jpg'
+import Research from '../components/sections/Research.astro'
+import PageLayout from '../layouts/PageLayout.astro'
+import { page } from '../site'
+
+const { label, lede } = page('/research/')
+---
+
+<PageLayout
+  title="Research · Lauren Vogelstein"
+  description="Research projects and publications on dance, embodiment and computation in STEM learning."
+  heading={label}
+  lede={lede}
+  image={banner}
+>
+  <Research />
+</PageLayout>

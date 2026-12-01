@@ -5,20 +5,18 @@ import collegeImage from '../../assets/college.png'
 import teachingImage from '../../assets/teaching.png'
 import graduateSchoolImage from '../../assets/graduate-school.png'
 import postdoctoralImage from '../../assets/postdoctoral.png'
-import currentlyImage from '../../assets/currently.png'
 ---
 
 <section class="about site-section">
   <div class="categories">
-    <button data-category="childhood" aria-pressed="false">Childhood</button>
+    <button class="active" data-category="childhood" aria-pressed="true">Childhood</button>
     <button data-category="college" aria-pressed="false">College</button>
     <button data-category="teaching" aria-pressed="false">Teaching</button>
     <button data-category="graduate-school" aria-pressed="false">Graduate School</button>
     <button data-category="postdoctoral" aria-pressed="false">Postdoctoral</button>
-    <button class="active" data-category="currently" aria-pressed="true">Currently</button>
   </div>
 
-  <div class="post" data-category="childhood">
+  <div class="post active" data-category="childhood">
     <ImageCard title="Childhood" image={childhoodImage} theme="blue" alt="Childhood" />
     <p>
       I began dancing at a young age and also became enamored with counting and pattern making as
@@ -109,45 +107,7 @@ import currentlyImage from '../../assets/currently.png'
       bringing dance and STEM disciplines together in syncretic ways.
     </p>
   </div>
-  <div class="post active" data-category="currently">
-    <ImageCard
-      title="Currently"
-      image={currentlyImage}
-      theme="blue"
-      alt="Lauren and her postdoctoral fellows at NYU"
-    />
-    <p>
-      I am an Assistant Professor of Technology, Media, & Learning at Teachers College, Columbia
-      University. In this role, I work on my research, teach graduate classes, and advise doctoral
-      students.
-    </p>
-    <p>
-      <strong>Researching:</strong> Right now working on research entails a lot of data analysis and
-      writing, which I do alone, with colleagues, and with students in the RESET Lab. We have a lot
-      of fun analyzing learning as an embodied, social, and artistic accomplishment. You can
-      <a href="/#research">read more about research I've been involved in here</a>.
-    </p>
-    <p>
-      <strong>Teaching:</strong> One of the core courses I teach is called Introduction to Educational
-      Technology & Learning Sciences in which we engage with sociocultural theories of learning from
-      the learning sciences to think about how we theorize learning impacts how we design for
-      learning. Another class that I teach is a new course I developed called Embodied Learning &
-      Technology, in which we investigate learning environments that have historically erased or
-      minimized the role of embodied learning and work to discern what kind of design principles
-      might foreground embodiment. I am also currently developing a micro-ethnographic video-based
-      methods course that will begin in the 2027-2028 school year.
-    </p>
-    <p>
-      <strong>Advising:</strong> I have advised 5 doctoral students in the Dance Education Doctorate
-      Program at Teachers College, with dissertations ranging from exploring early childhood
-      dance-somatics education to understanding how college dance majors navigate injuries in their
-      professional training to defining what counts as Pedagogical Content Knowledge in private
-      sector dance education. While I am no longer taking advisees from the Dance Education program,
-      I am currently looking for doctoral students in the Technology, Media, and Learning program at
-      Teachers College. If you are interested, please check out my prospective students page.
-    </p>
-  </div>
-  <button class="site-cta" data-cv>View CV</button>
+  <a class="site-cta" href="/cv/">View CV</a>
 </section>
 
 <style>

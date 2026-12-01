@@ -1,0 +1,18 @@
+---
+import banner from '../assets/divider-about.png'
+import About from '../components/sections/About.astro'
+import PageLayout from '../layouts/PageLayout.astro'
+import { page } from '../site'
+
+const { label, lede } = page('/about/')
+---
+
+<PageLayout
+  title="About · Lauren Vogelstein"
+  description="Lauren Vogelstein's path from dance and mathematics to the learning sciences."
+  heading={label}
+  lede={lede}
+  image={banner}
+>
+  <About />
+</PageLayout>

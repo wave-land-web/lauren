@@ -1,0 +1,39 @@
+---
+import type { ImageMetadata } from 'astro'
+import { getImage } from 'astro:assets'
+import SectionDivider from '../components/SectionDivider.astro'
+import Navigation from '../components/sections/Navigation.astro'
+import Layout from './Layout.astro'
+
+export interface Props {
+  /** Browser tab and search result title */
+  title: string
+  /** Search result and link preview description */
+  description: string
+  /** The page's heading, shown in the banner */
+  heading: string
+  /** One line under the heading */
+  lede?: string
+  /** Banner photo */
+  image?: ImageMetadata
+}
+
+const { title, description, heading, lede, image } = Astro.props
+const banner = image && (await getImage({ src: image }))
+---
+
+<Layout title={title} description={description}>
+  <header>
+    <Navigation />
+  </header>
+  <main id="content">
+    <SectionDivider
+      title={heading}
+      imageUrl={banner?.src}
+      description={lede}
+      isArrow={true}
+      isPageTitle={true}
+    />
+    <slot />
+  </main>
+</Layout>

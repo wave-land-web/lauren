@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components'
+import { pages } from '../../site'
 ---
 
 <footer id="footer">
@@ -7,11 +8,14 @@ import { Icon } from 'astro-icon/components'
     <div class="footer-section">
       <h3>Site Map:</h3>
       <ul class="site-map">
-        <li><a href="/#about">About</a></li>
-        <li><a href="/#research">Research</a></li>
-        <li><a href="/#teaching">Teaching</a></li>
-        <li><a href="/#commitments">Commitments</a></li>
-        <li><a href="/#choreography">Choreography</a></li>
+        {
+          pages.map(({ href, label }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))
+        }
+        <li><a href="/cv/">CV</a></li>
       </ul>
     </div>
     <div class="footer-section">

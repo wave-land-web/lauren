@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from 'astro'
 import { getImage } from 'astro:assets'
 import dividerAbout from '../assets/divider-about.png'
 import dividerChoreography from '../assets/divider-choreography.png'
@@ -6,19 +7,33 @@ import dividerCommitments from '../assets/divider-commitments.png'
 import dividerResearch from '../assets/divider-research.jpg'
 import dividerTeaching from '../assets/divider-teaching.png'
 import SectionDivider from '../components/SectionDivider.astro'
-import About from '../components/sections/About.astro'
-import Choreography from '../components/sections/Choreography.astro'
-import Commitments from '../components/sections/Commitments.astro'
+import Currently from '../components/sections/Currently.astro'
 import Header from '../components/sections/Header.astro'
-import Research from '../components/sections/Research.astro'
-import Teaching from '../components/sections/Teaching.astro'
 import Layout from '../layouts/Layout.astro'
+import { pages, type PageHref } from '../site'
 
-const dividerAboutImage = await getImage({ src: dividerAbout })
-const dividerResearchImage = await getImage({ src: dividerResearch })
-const dividerTeachingImage = await getImage({ src: dividerTeaching })
-const dividerCommitmentsImage = await getImage({ src: dividerCommitments })
-const dividerFiveImage = await getImage({ src: dividerChoreography })
+// The Lab page has no banner photo yet
+const photos: Partial<Record<PageHref, ImageMetadata>> = {
+  '/about/': dividerAbout,
+  '/research/': dividerResearch,
+  '/teaching/': dividerTeaching,
+  '/commitments/': dividerCommitments,
+  '/choreography/': dividerChoreography,
+}
+
+// One banner per page. Each keeps the id of the section it replaced (#about,
+// #research…), so links saved from the single-page site still land on it.
+const banners = await Promise.all(
+  pages.map(async (page) => {
+    const photo = photos[page.href]
+    return {
+      title: page.label,
+      href: page.href,
+      description: page.lede,
+      imageUrl: photo && (await getImage({ src: photo })).src,
+    }
+  }),
+)
 ---
 
 <Layout
@@ -27,27 +42,7 @@ const dividerFiveImage = await getImage({ src: dividerChoreography })
 >
   <Header />
   <main>
-    <SectionDivider title="About" imageUrl={dividerAboutImage.src} isArrow={true} />
-    <About />
-    <SectionDivider
-      title="Research"
-      imageUrl={dividerResearchImage.src}
-      description={`I work to widen the resources made available for learning and doing STEM in order to provide
-      spaces where youth feel the expressiveness of their joint sense-making is valued and
-      nurtured.`}
-      isArrow={true}
-    />
-    <Research />
-    <SectionDivider
-      title="Teaching"
-      imageUrl={dividerTeachingImage.src}
-      description={`Continually working through what it means for learning to occur through shifts in participation in communities of practice.`}
-      isArrow={true}
-    />
-    <Teaching />
-    <SectionDivider title="Commitments" imageUrl={dividerCommitmentsImage.src} isArrow={true} />
-    <Commitments />
-    <SectionDivider title="Choreography" imageUrl={dividerFiveImage.src} isArrow={true} />
-    <Choreography />
+    <Currently />
+    {banners.map((banner) => <SectionDivider {...banner} />)}
   </main>
 </Layout>

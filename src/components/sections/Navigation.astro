@@ -1,21 +1,33 @@
 ---
 import { Icon } from 'astro-icon/components'
+import { pages } from '../../site'
+
+const withoutSlash = (path: string) => path.replace(/\/$/, '')
+const currentPath = withoutSlash(Astro.url.pathname)
+const current = (href: string) => (withoutSlash(href) === currentPath ? 'page' : undefined)
+
+// The site name is the page's main heading on Home only; every other page has its own
+const SiteName = currentPath === '' ? 'h1' : 'p'
 ---
 
 <nav>
   <div class="wrapper">
-    <h1><a href="/">Lauren Vogelstein</a></h1>
+    <SiteName class="site-name"><a href="/">Lauren Vogelstein</a></SiteName>
 
     <!-- Desktop -->
     <ul class="desktop-items">
-      <li><a href="/#about">About</a></li>
-      <li><a href="/#research">Research</a></li>
-      <li><a href="/#teaching">Teaching</a></li>
-      <li><a href="/#commitments">Commitments</a></li>
-      <li><a href="/#choreography">Choreography</a></li>
+      {
+        pages.map(({ href, label }) => (
+          <li>
+            <a href={href} aria-current={current(href)}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
     </ul>
     <ul class="desktop-icons">
-      <li><button class="site-button-link" data-cv>CV</button></li>
+      <li><a href="/cv/" aria-current={current('/cv/')}>CV</a></li>
       <li>
         <a href="mailto:lev2124@tc.columbia.edu" aria-label="Email">
           <Icon name="email" />
@@ -48,15 +60,19 @@ import { Icon } from 'astro-icon/components'
       </button>
       <div id="mobile-nav-overlay" class="mobile-nav-overlay">
         <ul class="mobile-nav-items">
-          <li><a href="/#about">About</a></li>
-          <li><a href="/#research">Research</a></li>
-          <li><a href="/#teaching">Teaching</a></li>
-          <li><a href="/#commitments">Commitments</a></li>
-          <li><a href="/#choreography">Choreography</a></li>
+          {
+            pages.map(({ href, label }) => (
+              <li>
+                <a href={href} aria-current={current(href)}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
         </ul>
         <ul class="mobile-nav-icons">
           <li>
-            <button class="site-button-link" data-cv>CV</button>
+            <a class="cv-link" href="/cv/" aria-current={current('/cv/')}>CV</a>
           </li>
           <li>
             <a href="mailto:lev2124@tc.columbia.edu" aria-label="Email">
@@ -109,10 +125,13 @@ import { Icon } from 'astro-icon/components'
     align-items: center;
   }
 
-  h1 {
+  .site-name {
     width: 200px;
+    margin: 0;
+    font-family: var(--font-cooper-bold);
     font-size: var(--size-xl);
     line-height: 1.1;
+    text-wrap: balance;
   }
 
   li,
@@ -136,6 +155,12 @@ import { Icon } from 'astro-icon/components'
   a {
     text-decoration: none;
     color: var(--color-black);
+  }
+
+  a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
   }
 
   [data-icon] {
@@ -277,13 +302,11 @@ import { Icon } from 'astro-icon/components'
     font-size: var(--size-lg);
   }
 
-  .mobile-nav-icons .site-button-link {
-    color: var(--color-white);
-    font-size: var(--size-lg);
-    padding: 0;
+  .mobile-nav-icons .cv-link {
+    font-family: var(--font-cooper-bold);
   }
 
-  .mobile-nav-icons .site-button-link:hover {
+  .mobile-nav a:hover {
     color: var(--color-light-pink);
   }
 
@@ -303,7 +326,7 @@ import { Icon } from 'astro-icon/components'
   // Everything the open menu covers: kept out of reach of the keyboard and
   // screen readers while it is open
   const coveredContent = document.querySelectorAll<HTMLElement>(
-    '.skip-link, nav h1, header > .content, main, footer',
+    '.skip-link, nav .site-name, header > .content, main, footer',
   )
 
   // Handle mobile navigation display

@@ -1,0 +1,18 @@
+---
+import banner from '../assets/divider-teaching.png'
+import Teaching from '../components/sections/Teaching.astro'
+import PageLayout from '../layouts/PageLayout.astro'
+import { page } from '../site'
+
+const { label, lede } = page('/teaching/')
+---
+
+<PageLayout
+  title="Teaching · Lauren Vogelstein"
+  description="How Lauren Vogelstein teaches: honoring the sense in learners' sensemaking."
+  heading={label}
+  lede={lede}
+  image={banner}
+>
+  <Teaching />
+</PageLayout>
