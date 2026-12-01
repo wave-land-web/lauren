@@ -1,0 +1,83 @@
+---
+/**
+ * How a page ends: a banner pointing to the next page, so no page is a dead
+ * end. It looks like the banner that page opens with, and the page's content
+ * points down into it.
+ */
+import { getImage } from 'astro:assets'
+import type { SitePage } from '../site'
+
+export interface Props {
+  next: SitePage
+}
+
+const { next } = Astro.props
+const photo = next.image && (await getImage({ src: next.image }))
+---
+
+<aside
+  class="page-end"
+  aria-label="Next page"
+  style={photo && `background-image: url(${photo.src});`}
+>
+  <div class="scrim"></div>
+  <p class="label">Next</p>
+  <h2 class="title">{next.label}</h2>
+  <a class="site-cta" href={next.href}>Go to {next.label}</a>
+</aside>
+
+<style>
+  .page-end {
+    --notch: clamp(2rem, 7vw, 6rem);
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 40vh;
+    padding: calc(var(--notch) + var(--space-lg)) var(--gutter) var(--space-lg);
+    color: var(--color-white);
+    background-color: var(--color-blue);
+    background-size: cover;
+    background-position: center;
+
+    /* The page above comes to a point, the way each section's banner does */
+    clip-path: polygon(0 0, 50% var(--notch), 100% 0, 100% 100%, 0 100%);
+  }
+
+  .scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-black);
+    opacity: 0.3;
+  }
+
+  .label {
+    font-size: var(--size-block-title);
+    text-shadow: 1px 1px 0 var(--color-black);
+  }
+
+  .title {
+    margin-bottom: var(--space-sm);
+    font-size: var(--size-page-title);
+    line-height: 1.1;
+    text-align: center;
+    text-shadow: 2px 2px 0 var(--color-black);
+    color: var(--color-white);
+  }
+
+  /* The whole banner is the link's target */
+  .site-cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .page-end:hover .site-cta {
+    background: var(--color-pink-deep);
+  }
+</style>

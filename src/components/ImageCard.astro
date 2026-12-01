@@ -7,9 +7,12 @@ export interface Props {
   theme?: 'green' | 'pink' | 'blue' | 'purple' | 'gradient'
   image: ImageMetadata
   alt: string
+  /** Set when the title is the heading of the content that follows */
+  headingLevel?: 2 | 3
 }
 
-const { title, theme, image, alt } = Astro.props
+const { title, theme, image, alt, headingLevel } = Astro.props
+const Title = headingLevel ? (`h${headingLevel}` as const) : 'p'
 ---
 
 <div
@@ -24,7 +27,7 @@ const { title, theme, image, alt } = Astro.props
     },
   ]}
 >
-  <p>{title}</p>
+  <Title class="card-title">{title}</Title>
   <Picture src={image} formats={['avif', 'webp']} alt={alt} />
 </div>
 
@@ -35,27 +38,27 @@ const { title, theme, image, alt } = Astro.props
 
   .card {
     position: relative;
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-md);
     width: 100%;
     height: clamp(200px, 50vw, 275px);
-    border-radius: calc(1.25rem - 1px);
+    border-radius: var(--radius-card);
     box-shadow: var(--box-shadow-normal);
   }
 
   .green {
-    background-color: var(--color-extra-light-green);
+    background-color: var(--color-green-pale);
   }
   .pink {
-    background-color: var(--color-light-pink-transparent);
+    background-color: var(--color-pink-wash);
   }
   .blue {
     background-color: var(--color-blue);
   }
   .purple {
-    background-color: var(--color-purple-transparent);
+    background-color: var(--color-purple-wash);
   }
 
-  .card p {
+  .card-title {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -71,7 +74,7 @@ const { title, theme, image, alt } = Astro.props
   }
 
   @media (min-width: 1024px) {
-    .card p {
+    .card-title {
       font-size: var(--size-xxl);
     }
   }

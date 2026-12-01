@@ -1,0 +1,108 @@
+---
+/**
+ * A link to a page as an outlined card with a circled arrow, the same card the
+ * research projects use. The whole card is the link.
+ */
+import { Icon } from 'astro-icon/components'
+
+export interface Props {
+  href: string
+  title: string
+  description: string
+}
+
+const { href, title, description } = Astro.props
+---
+
+<div class="link-card">
+  <h3><a href={href}>{title}</a></h3>
+  <p>{description}</p>
+  <span class="arrow" aria-hidden="true"><Icon name="arrow-right" /></span>
+</div>
+
+<style>
+  .link-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: var(--space-xs) var(--space-sm);
+    box-sizing: border-box;
+    height: 100%;
+    padding: var(--space-md);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-black);
+    border-radius: var(--radius-card);
+    box-shadow: var(--box-shadow-normal);
+    transition: all var(--transition-normal);
+  }
+
+  h3 {
+    grid-column: 1 / -1;
+    align-self: start;
+    font-size: var(--size-lg);
+    transition: all var(--transition-normal);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  /* The whole card is the link's target */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  p {
+    transition: all var(--transition-normal);
+  }
+
+  .arrow {
+    display: flex;
+    padding: var(--space-xs);
+    border: 1px solid var(--color-black);
+    border-radius: 50%;
+    transition: all var(--transition-normal);
+  }
+
+  .arrow [data-icon] {
+    width: 2rem;
+    height: 2rem;
+    stroke: var(--color-black);
+    transition: all var(--transition-normal);
+  }
+
+  /* Hover and keyboard focus turn the card black, as the project cards do */
+  .link-card:hover,
+  .link-card:focus-within {
+    color: var(--color-white);
+    background-color: var(--color-black);
+  }
+
+  .link-card:hover h3,
+  .link-card:focus-within h3 {
+    color: var(--color-white);
+  }
+
+  .link-card:hover .arrow,
+  .link-card:focus-within .arrow {
+    border-color: var(--color-white);
+  }
+
+  .link-card:hover .arrow [data-icon],
+  .link-card:focus-within .arrow [data-icon] {
+    stroke: var(--color-white);
+  }
+
+  a:focus-visible {
+    outline: none;
+  }
+
+  .link-card:has(a:focus-visible) {
+    outline: 3px solid var(--color-pink);
+    outline-offset: 3px;
+  }
+</style>

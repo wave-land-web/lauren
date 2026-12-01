@@ -1,7 +1,20 @@
 ---
+import { scholar } from '../../site'
 import Projects from '../Projects.astro'
 ---
 
 <section class="research site-section">
   <Projects />
+  <div class="site-actions">
+    <a class="site-cta" href="/cv/">View CV</a>
+    <a class="site-cta secondary" href={scholar} target="_blank" rel="noopener noreferrer"
+      >All publications on Google Scholar</a
+    >
+  </div>
 </section>
+
+<style>
+  .site-actions {
+    margin-top: var(--space-lg);
+  }
+</style>

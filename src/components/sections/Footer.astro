@@ -6,7 +6,7 @@ import { pages } from '../../site'
 <footer id="footer">
   <div class="wrapper">
     <div class="footer-section">
-      <h3>Site Map:</h3>
+      <h2>Site Map:</h2>
       <ul class="site-map">
         {
           pages.map(({ href, label }) => (
@@ -19,11 +19,11 @@ import { pages } from '../../site'
       </ul>
     </div>
     <div class="footer-section">
-      <h3>Contact Me:</h3>
+      <h2>Contact Me:</h2>
       <p>Email: lev2124@tc.columbia.edu</p>
     </div>
     <div class="footer-section">
-      <h3>Connect with me:</h3>
+      <h2>Connect with me:</h2>
       <ul class="icons">
         <li>
           <a href="mailto:lev2124@tc.columbia.edu" aria-label="Email">
@@ -59,8 +59,8 @@ import { pages } from '../../site'
     padding: 2rem;
     background: linear-gradient(
       -45deg,
-      var(--color-purple-transparent) 25%,
-      var(--color-light-pink-transparent)
+      var(--color-purple-wash) 25%,
+      var(--color-pink-wash)
     );
   }
 
@@ -70,7 +70,7 @@ import { pages } from '../../site'
   }
 
   a:hover {
-    color: var(--color-light-pink);
+    color: var(--color-pink);
   }
 
   .wrapper {
@@ -86,7 +86,7 @@ import { pages } from '../../site'
     margin-bottom: 1.5rem;
   }
 
-  .footer-section h3 {
+  .footer-section h2 {
     margin-bottom: 1rem;
     font-size: initial;
   }
@@ -120,7 +120,7 @@ import { pages } from '../../site'
   }
 
   .footer-text a:hover [data-icon='arrow-top-right'] {
-    stroke: var(--color-light-pink);
+    stroke: var(--color-pink);
   }
 
   .footer-text [data-icon='arrow-top-right'] {

@@ -1,16 +1,8 @@
 ---
 import Lab from '../components/sections/Lab.astro'
 import PageLayout from '../layouts/PageLayout.astro'
-import { page } from '../site'
-
-const { label, lede } = page('/lab/')
 ---
 
-<PageLayout
-  title="RESET Lab · Lauren Vogelstein"
-  description="The Researching Embodied Social Ensemble Technologies Lab at Teachers College, Columbia University, with information for prospective doctoral students."
-  heading={label}
-  lede={lede}
->
+<PageLayout href="/lab/">
   <Lab />
 </PageLayout>

@@ -1,0 +1,94 @@
+---
+/**
+ * A solid block of color with its title set into a notch at the top corner:
+ * the site's way of holding a passage of text. White text on every color.
+ */
+export interface Props {
+  title: string
+  color?: 'blue' | 'green' | 'purple'
+  headingLevel?: 2 | 3
+}
+
+const { title, color = 'blue', headingLevel = 3 } = Astro.props
+const Heading = `h${headingLevel}` as const
+---
+
+<div class:list={['block', color]}>
+  <Heading class="block-title">{title}</Heading>
+  <div class="block-body">
+    <slot />
+  </div>
+  {
+    Astro.slots.has('actions') && (
+      <div class="block-actions">
+        <slot name="actions" />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .block {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-white);
+    background-color: var(--block-color);
+    border-radius: var(--radius-card);
+  }
+
+  .blue {
+    --block-color: var(--color-blue);
+  }
+
+  .green {
+    --block-color: var(--color-green);
+  }
+
+  .purple {
+    --block-color: var(--color-purple);
+  }
+
+  /* The notch: the title sits on the page color, cut into the block's corner */
+  .block-title {
+    align-self: flex-start;
+    padding: var(--space-xs) var(--space-md) var(--space-sm);
+    font-size: var(--size-block-title);
+    line-height: 1.2;
+    background-color: var(--color-white);
+    border-radius: 0 0 var(--radius-card) 0;
+  }
+
+  .block-body {
+    padding: var(--space-md) var(--space-md) 0;
+  }
+
+  .block-body :global(p:not(:last-child)) {
+    margin-bottom: var(--space-sm);
+  }
+
+  .block-body :global(a) {
+    color: var(--color-white);
+  }
+
+  .block-body :global(a:hover) {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Actions sit at the bottom, so they line up across blocks of unequal length */
+  .block-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: auto;
+    padding: var(--space-md);
+  }
+
+  .block:not(:has(.block-actions)) .block-body {
+    padding-bottom: var(--space-md);
+  }
+
+  .block-actions :global(.site-cta) {
+    margin: 0;
+    font-size: var(--size-base);
+  }
+</style>

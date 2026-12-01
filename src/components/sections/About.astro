@@ -8,25 +8,54 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
 ---
 
 <section class="about site-section">
-  <div class="categories">
-    <button class="active" data-category="childhood" aria-pressed="true">Childhood</button>
-    <button data-category="college" aria-pressed="false">College</button>
-    <button data-category="teaching" aria-pressed="false">Teaching</button>
-    <button data-category="graduate-school" aria-pressed="false">Graduate School</button>
-    <button data-category="postdoctoral" aria-pressed="false">Postdoctoral</button>
+  <!-- Before the chapters are drawn, so only the open one ever shows. Without
+       JavaScript this never runs, and every chapter is laid out to read. -->
+  <script is:inline>
+    document.currentScript.parentElement.dataset.tabs = ''
+  </script>
+
+  <div class="chapters" role="tablist" aria-label="Chapters">
+    <button role="tab" id="tab-childhood" aria-controls="childhood" aria-selected="true">Childhood</button>
+    <button role="tab" id="tab-college" aria-controls="college" aria-selected="false" tabindex="-1">College</button>
+    <button role="tab" id="tab-teaching" aria-controls="teaching" aria-selected="false" tabindex="-1">Teaching</button>
+    <button role="tab" id="tab-graduate-school" aria-controls="graduate-school" aria-selected="false" tabindex="-1">Graduate School</button>
+    <button role="tab" id="tab-postdoctoral" aria-controls="postdoctoral" aria-selected="false" tabindex="-1">Postdoctoral</button>
   </div>
 
-  <div class="post active" data-category="childhood">
-    <ImageCard title="Childhood" image={childhoodImage} theme="blue" alt="Childhood" />
+  <div
+    class="chapter"
+    role="tabpanel"
+    id="childhood"
+    aria-labelledby="tab-childhood"
+    tabindex="0" data-active
+  >
+    <ImageCard
+      title="Childhood"
+      headingLevel={2}
+      image={childhoodImage}
+      theme="blue"
+      alt="Lauren as a child in a purple dance costume and ballet slippers, one arm raised"
+    />
     <p>
       I began dancing at a young age and also became enamored with counting and pattern making as
       well. I always felt challenged and compelled by questions I explored in dance and STEM spaces
       separately and was encouraged to pursue dance as a hobby and STEM as a career.
     </p>
+    <div class="site-actions">
+      <button class="site-cta" data-chapter="college">Next: College</button>
+      <a class="site-cta secondary" href="/cv/">View CV</a>
+    </div>
   </div>
-  <div class="post" data-category="college">
+  <div
+    class="chapter"
+    role="tabpanel"
+    id="college"
+    aria-labelledby="tab-college"
+    tabindex="0"
+  >
     <ImageCard
       title="College"
+      headingLevel={2}
       image={collegeImage}
       theme="blue"
       alt="Lauren dancing during her college years"
@@ -47,10 +76,21 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       >. This intensive dance environment allowed me to begin to see dance making as a form of
       research in its own right that could also be generative to other disciplines.
     </p>
+    <div class="site-actions">
+      <button class="site-cta" data-chapter="teaching">Next: Teaching</button>
+      <a class="site-cta secondary" href="/cv/">View CV</a>
+    </div>
   </div>
-  <div class="post" data-category="teaching">
+  <div
+    class="chapter"
+    role="tabpanel"
+    id="teaching"
+    aria-labelledby="tab-teaching"
+    tabindex="0"
+  >
     <ImageCard
       title="Teaching"
+      headingLevel={2}
       image={teachingImage}
       theme="blue"
       alt="Lauren wearing a GoPro camera during her dissertation research"
@@ -62,10 +102,21 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       how to engage students' full bodies and selves in their learning led me to apply to graduate
       school.
     </p>
+    <div class="site-actions">
+      <button class="site-cta" data-chapter="graduate-school">Next: Graduate School</button>
+      <a class="site-cta secondary" href="/cv/">View CV</a>
+    </div>
   </div>
-  <div class="post" data-category="graduate-school">
+  <div
+    class="chapter"
+    role="tabpanel"
+    id="graduate-school"
+    aria-labelledby="tab-graduate-school"
+    tabindex="0"
+  >
     <ImageCard
       title="Graduate School"
+      headingLevel={2}
       image={graduateSchoolImage}
       theme="blue"
       alt="Lauren and her professors at Northwestern University"
@@ -83,9 +134,25 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
         learning, design, and analysis</a
       >.
     </p>
+    <div class="site-actions">
+      <button class="site-cta" data-chapter="postdoctoral">Next: Postdoctoral</button>
+      <a class="site-cta secondary" href="/cv/">View CV</a>
+    </div>
   </div>
-  <div class="post" data-category="postdoctoral">
-    <ImageCard title="Postdoctoral" image={postdoctoralImage} theme="blue" alt="Postdoctoral" />
+  <div
+    class="chapter"
+    role="tabpanel"
+    id="postdoctoral"
+    aria-labelledby="tab-postdoctoral"
+    tabindex="0"
+  >
+    <ImageCard
+      title="Postdoctoral"
+      headingLevel={2}
+      image={postdoctoralImage}
+      theme="blue"
+      alt="Lauren and three colleagues on either side of a research poster at a conference"
+    />
     <p>
       From 2023-2024 I was a postdoctoral associate at the University of Pennsylvania working with
       Drs. Yasmin Kafai & Danaë Metaxa on an NSF funded ITEST project (2333469) to study what high
@@ -106,96 +173,151 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       for designing expressive and expansive learning environments, which informs my research
       bringing dance and STEM disciplines together in syncretic ways.
     </p>
+    <div class="site-actions">
+      <a class="site-cta" href="/#currently">See what I'm doing now</a>
+      <a class="site-cta secondary" href="/cv/">View CV</a>
+    </div>
   </div>
-  <a class="site-cta" href="/cv/">View CV</a>
 </section>
+
+
 
 <style>
   .about {
-    max-width: 800px;
+    max-width: var(--measure);
     margin: auto;
     text-align: center;
   }
 
-  .categories {
+  /* Chapter tabs: grey pills, the open one pink */
+  .chapters {
     position: relative;
     z-index: 1;
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0.5rem;
-    margin-bottom: 5rem;
+    justify-content: center;
+    gap: var(--space-xs);
+
+    /* Room for the cut-out, which stands taller than its card */
+    margin-bottom: var(--space-xl);
   }
 
-  @media (min-width: 450px) {
-    .categories {
-      justify-content: center;
-    }
-  }
-
-  .categories button {
-    padding: 0.5rem 1rem;
+  .chapters button {
+    padding: var(--space-xs) var(--space-sm);
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 2px;
-    border-radius: 0.5rem;
     color: var(--color-black);
     background-color: var(--color-grey);
-    font-weight: 600;
     border: none;
+    border-radius: var(--radius-sm);
     transition: all var(--transition-normal);
-    cursor: pointer;
   }
 
-  .categories button:hover {
+  .chapters button:hover {
     background-color: var(--color-grey-dark);
   }
 
-  .categories button.active {
+  .chapters button[aria-selected='true'] {
     color: var(--color-white);
-    background-color: var(--color-light-pink);
+    background-color: var(--color-pink);
     box-shadow: var(--box-shadow-normal);
   }
 
-  .post {
-    visibility: hidden;
-    height: 0;
-    opacity: 0;
-    transition: opacity var(--transition-normal);
+  .chapter p:not(:last-child) {
+    margin-bottom: var(--space-sm);
   }
 
-  .post.active {
-    visibility: visible;
-    height: auto;
-    opacity: 1;
+  .chapter .site-actions {
+    margin-top: var(--space-lg);
   }
 
-  .post p {
-    margin-bottom: 1rem;
+  /* One chapter at a time, fading in as it opens */
+  .about[data-tabs] .chapter:not([data-active]) {
+    display: none;
   }
 
-  .post p:last-child {
-    margin-bottom: 2rem;
+  .about[data-tabs] .chapter[data-active] {
+    animation: chapter-in var(--transition-normal);
+  }
+
+  @keyframes chapter-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* The chapter is focused when "Next" opens it, to carry on reading from its top */
+  .chapter:focus {
+    outline: none;
+  }
+
+  /* Without JavaScript: no tabs, every chapter in a row */
+  .about:not([data-tabs]) .chapters,
+  .about:not([data-tabs]) .chapter button {
+    display: none;
+  }
+
+  .about:not([data-tabs]) .chapter:not(:last-child) {
+    margin-bottom: var(--space-xl);
   }
 </style>
 
 <script>
-  const categories = document.querySelectorAll('.categories button')
-  const posts = document.querySelectorAll('.post')
+  const tabList = document.querySelector<HTMLElement>('.chapters')
+  const tabs = [...document.querySelectorAll<HTMLElement>('.chapters [role="tab"]')]
+  const chapters = [...document.querySelectorAll<HTMLElement>('.chapter')]
 
-  categories.forEach((category) => {
-    category.addEventListener('click', () => {
-      const categoryName = category.getAttribute('data-category')
-      const activePost = document.querySelector(`.post[data-category="${categoryName}"]`)
+  // Open one chapter. The address keeps up, so a chapter can be linked to.
+  function openChapter(id: string) {
+    const chapter = chapters.find((chapter) => chapter.id === id)
+    if (!chapter) return
 
-      categories.forEach((category) => {
-        category.classList.remove('active')
-        category.setAttribute('aria-pressed', 'false')
-      })
-      posts.forEach((post) => post.classList.remove('active'))
+    tabs.forEach((tab) => {
+      const selected = tab.getAttribute('aria-controls') === id
+      tab.setAttribute('aria-selected', `${selected}`)
+      tab.tabIndex = selected ? 0 : -1
+    })
+    chapters.forEach((chapter) => chapter.toggleAttribute('data-active', chapter.id === id))
+    history.replaceState(null, '', `#${id}`)
 
-      category.classList.add('active')
-      category.setAttribute('aria-pressed', 'true')
-      activePost?.classList.add('active')
+    return chapter
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => openChapter(tab.getAttribute('aria-controls')!))
+
+    // Arrow keys move along the tabs, as tabs do everywhere else
+    tab.addEventListener('keydown', (event) => {
+      const moves: Record<string, number> = {
+        ArrowRight: index + 1,
+        ArrowLeft: index - 1,
+        Home: 0,
+        End: tabs.length - 1,
+      }
+      if (!(event.key in moves)) return
+
+      event.preventDefault()
+      const next = tabs[(moves[event.key] + tabs.length) % tabs.length]
+      next.focus()
+      next.click()
     })
   })
+
+  // "Next" at the foot of a chapter opens the following one from its top
+  document.querySelectorAll<HTMLElement>('.chapter [data-chapter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const chapter = openChapter(button.dataset.chapter!)
+      tabList?.scrollIntoView()
+      chapter?.focus({ preventScroll: true })
+    })
+  })
+
+  // A link to a chapter (/about/#college) opens it, on arrival or while here
+  function openChapterInAddress() {
+    if (openChapter(location.hash.slice(1))) tabList?.scrollIntoView()
+  }
+
+  openChapterInAddress()
+  window.addEventListener('hashchange', openChapterInAddress)
 </script>

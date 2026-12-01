@@ -1,25 +1,20 @@
 ---
-import type { ImageMetadata } from 'astro'
 import { getImage } from 'astro:assets'
+import PageEnd from '../components/PageEnd.astro'
 import SectionDivider from '../components/SectionDivider.astro'
 import Navigation from '../components/sections/Navigation.astro'
+import { nextAfter, page } from '../site'
 import Layout from './Layout.astro'
 
 export interface Props {
-  /** Browser tab and search result title */
-  title: string
-  /** Search result and link preview description */
-  description: string
-  /** The page's heading, shown in the banner */
-  heading: string
-  /** One line under the heading */
-  lede?: string
-  /** Banner photo */
-  image?: ImageMetadata
+  /** The page's address, as listed in src/site.ts */
+  href: string
 }
 
-const { title, description, heading, lede, image } = Astro.props
+const { href } = Astro.props
+const { title, description, label, lede, image } = page(href)
 const banner = image && (await getImage({ src: image }))
+const next = nextAfter(href)
 ---
 
 <Layout title={title} description={description}>
@@ -28,12 +23,13 @@ const banner = image && (await getImage({ src: image }))
   </header>
   <main id="content">
     <SectionDivider
-      title={heading}
+      title={label}
       imageUrl={banner?.src}
       description={lede}
       isArrow={true}
       isPageTitle={true}
     />
     <slot />
+    {next && <PageEnd next={next} />}
   </main>
 </Layout>

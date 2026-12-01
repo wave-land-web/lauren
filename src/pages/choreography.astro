@@ -1,18 +1,8 @@
 ---
-import banner from '../assets/divider-choreography.png'
 import Choreography from '../components/sections/Choreography.astro'
 import PageLayout from '../layouts/PageLayout.astro'
-import { page } from '../site'
-
-const { label, lede } = page('/choreography/')
 ---
 
-<PageLayout
-  title="Choreography · Lauren Vogelstein"
-  description="Five choreographic works by Lauren Vogelstein, 2012 to 2017, with video."
-  heading={label}
-  lede={lede}
-  image={banner}
->
+<PageLayout href="/choreography/">
   <Choreography />
 </PageLayout>

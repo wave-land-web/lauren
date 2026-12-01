@@ -6,21 +6,19 @@ export interface Props {
   description?: string
   /** The banner is the page's title (an h1), and sits under the fixed menu */
   isPageTitle?: boolean
-  /** The whole banner links to this page */
-  href?: string
 }
 
-const { title, imageUrl, isArrow, description, isPageTitle, href } = Astro.props
+const { title, imageUrl, isArrow, description, isPageTitle } = Astro.props
 const Heading = isPageTitle ? 'h1' : 'h2'
 ---
 
 <div
   id={title.toLowerCase()}
-  class:list={['divider', { arrow: isArrow, 'page-title': isPageTitle, link: href }]}
+  class:list={['divider', { arrow: isArrow, 'page-title': isPageTitle }]}
   style={imageUrl && `background-image: url(${imageUrl});`}
 >
   <div class="scrim"></div>
-  <Heading class="title">{href ? <a href={href}>{title}</a> : title}</Heading>
+  <Heading class="title">{title}</Heading>
   {description && <p>{description}</p>}
 </div>
 
@@ -29,9 +27,11 @@ const Heading = isPageTitle ? 'h1' : 'h2'
     position: relative;
     z-index: -1;
     min-height: 50vh;
+    padding: 0 var(--gutter);
     background-color: var(--color-blue);
     background-size: cover;
-    background-attachment: fixed;
+    background-position: center;
+    background-attachment: scroll;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -39,15 +39,11 @@ const Heading = isPageTitle ? 'h1' : 'h2'
     color: var(--color-white);
   }
 
-  @media only screen and (max-device-width: 1366px) {
+  /* The photo stays put while the page scrolls: wide screens only, and only
+     for people who haven't asked for less motion */
+  @media (min-device-width: 1367px) and (prefers-reduced-motion: no-preference) {
     .divider {
-      background-attachment: scroll;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .divider {
-      background-attachment: scroll;
+      background-attachment: fixed;
     }
   }
 
@@ -57,41 +53,7 @@ const Heading = isPageTitle ? 'h1' : 'h2'
 
   /* Clears the fixed menu */
   .page-title {
-    padding-top: 6rem;
-  }
-
-  /* A banner that links to a page: clickable, so it can't sit behind the page */
-  .link {
-    z-index: 0;
-    min-height: 35vh;
-    background-position: center;
-  }
-
-  .link a {
-    color: var(--color-white);
-  }
-
-  /* The whole banner is the link's target */
-  .link a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
-
-  .link:hover a,
-  .link a:focus-visible {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.2em;
-  }
-
-  .link:focus-within {
-    outline: 3px solid var(--color-black);
-    outline-offset: -3px;
-  }
-
-  .link a:focus-visible {
-    outline: none;
+    padding-top: var(--nav-height);
   }
 
   .scrim {
@@ -106,29 +68,17 @@ const Heading = isPageTitle ? 'h1' : 'h2'
   }
 
   .title {
-    font-size: var(--size-xxl);
+    font-size: var(--size-page-title);
     text-align: center;
     text-shadow: 2px 2px 0 var(--color-black);
     color: var(--color-white);
   }
 
-  @media (min-width: 768px) {
-    .title {
-      font-size: var(--size-xxxl);
-    }
-  }
-
   p {
     max-width: 700px;
-    padding: 1rem;
-    font-size: var(--size-md);
+    padding: var(--space-sm);
+    font-size: var(--size-block-title);
     text-align: center;
     text-shadow: 1px 1px 0 var(--color-black);
-  }
-
-  @media (min-width: 768px) {
-    p {
-      font-size: var(--size-lg);
-    }
   }
 </style>

@@ -1,70 +1,125 @@
 ---
 import { Picture } from 'astro:assets'
 import currentlyImage from '../../assets/currently.jpg'
+import Block from '../Block.astro'
 ---
 
-<section class="currently site-section">
-  <h2>Currently</h2>
-  <Picture
-    src={currentlyImage}
-    formats={['avif', 'webp']}
-    widths={[400, 800, 1200, 1600]}
-    sizes="(min-width: 832px) 800px, calc(100vw - 2rem)"
-    alt="A large group of people standing close together and smiling in a seminar room, in front of a projector screen"
-  />
-  <p>
-    I am an Assistant Professor of Technology, Media, & Learning at Teachers College, Columbia
-    University. In this role, I work on my research, teach graduate classes, and advise doctoral
-    students.
-  </p>
-  <p>
-    <strong>Researching:</strong> Right now working on research entails a lot of data analysis and
-    writing, which I do alone, with colleagues, and with students in the
-    <a href="/lab/">RESET Lab</a>. We have a lot of fun analyzing learning as an embodied, social,
-    and artistic accomplishment. You can
-    <a href="/research/">read more about research I've been involved in here</a>.
-  </p>
-  <p>
-    <strong>Teaching:</strong> One of the core courses I teach is called Introduction to Educational
-    Technology & Learning Sciences in which we engage with sociocultural theories of learning from
-    the learning sciences to think about how we theorize learning impacts how we design for
-    learning. Another class that I teach is a new course I developed called Embodied Learning &
-    Technology, in which we investigate learning environments that have historically erased or
-    minimized the role of embodied learning and work to discern what kind of design principles might
-    foreground embodiment. I am also currently developing a micro-ethnographic video-based methods
-    course that will begin in the 2027-2028 school year.
-  </p>
-  <p>
-    <strong>Advising:</strong> I have advised 5 doctoral students in the Dance Education Doctorate
-    Program at Teachers College, with dissertations ranging from exploring early childhood
-    dance-somatics education to understanding how college dance majors navigate injuries in their
-    professional training to defining what counts as Pedagogical Content Knowledge in private sector
-    dance education. While I am no longer taking advisees from the Dance Education program, I am
-    currently looking for doctoral students in the Technology, Media, and Learning program at
-    Teachers College. If you are interested, please check out
-    <a href="/lab/#prospective-students">my prospective students page</a>.
-  </p>
+<section class="currently site-section" id="currently">
+  <div class="intro">
+    <!-- The About chapters' blue card, made to hold a full photo instead of a cut-out -->
+    <div class="frame">
+      <h2>Currently</h2>
+      <Picture
+        src={currentlyImage}
+        formats={['avif', 'webp']}
+        widths={[400, 800, 1200, 1600]}
+        sizes="(min-width: 832px) 768px, calc(100vw - 4rem)"
+        alt="A large group of people standing close together and smiling in a seminar room, in front of a projector screen"
+      />
+    </div>
+    <p>
+      I am an Assistant Professor of Technology, Media, & Learning at Teachers College, Columbia
+      University. In this role, I work on my research, teach graduate classes, and advise doctoral
+      students.
+    </p>
+  </div>
+
+  <div class="roles">
+    <Block title="Researching" color="blue">
+      <p>
+        Right now working on research entails a lot of data analysis and writing, which I do alone,
+        with colleagues, and with students in the <a href="/lab/">RESET Lab</a>. We have a lot of
+        fun analyzing learning as an embodied, social, and artistic accomplishment. You can
+        <a href="/research/">read more about research I've been involved in here</a>.
+      </p>
+      <a slot="actions" class="site-cta secondary" href="/research/">See my research</a>
+    </Block>
+
+    <Block title="Teaching" color="green">
+      <p>
+        One of the core courses I teach is called Introduction to Educational Technology & Learning
+        Sciences in which we engage with sociocultural theories of learning from the learning
+        sciences to think about how we theorize learning impacts how we design for learning. Another
+        class that I teach is a new course I developed called Embodied Learning & Technology, in
+        which we investigate learning environments that have historically erased or minimized the
+        role of embodied learning and work to discern what kind of design principles might
+        foreground embodiment. I am also currently developing a micro-ethnographic video-based
+        methods course that will begin in the 2027-2028 school year.
+      </p>
+      <a slot="actions" class="site-cta secondary" href="/teaching/">How I teach</a>
+    </Block>
+
+    <Block title="Advising" color="purple">
+      <p>
+        I have advised 5 doctoral students in the Dance Education Doctorate Program at Teachers
+        College, with dissertations ranging from exploring early childhood dance-somatics education
+        to understanding how college dance majors navigate injuries in their professional training
+        to defining what counts as Pedagogical Content Knowledge in private sector dance education.
+        While I am no longer taking advisees from the Dance Education program, I am currently
+        looking for doctoral students in the Technology, Media, and Learning program at Teachers
+        College. If you are interested, please check out
+        <a href="/lab/#prospective-students">my prospective students page</a>.
+      </p>
+      <a slot="actions" class="site-cta secondary" href="/lab/#prospective-students"
+        >For prospective students</a
+      >
+    </Block>
+  </div>
 </section>
 
 <style>
   .currently {
-    max-width: 800px;
+    max-width: 1200px;
     margin: auto;
+  }
+
+  .intro {
+    max-width: var(--measure);
+    margin: 0 auto var(--space-lg);
     text-align: center;
   }
 
-  h2 {
-    margin-bottom: 2rem;
+  .intro p {
+    font-size: var(--size-block-title);
   }
 
-  img {
-    width: 100%;
-    margin-bottom: 2rem;
-    border-radius: calc(1.25rem - 1px);
+  .frame {
+    margin-bottom: var(--space-md);
+    padding: var(--space-sm);
+    background-color: var(--color-blue);
+    border-radius: var(--radius-card);
     box-shadow: var(--box-shadow-normal);
   }
 
-  p:not(:last-child) {
-    margin-bottom: 1rem;
+  .frame h2 {
+    padding: var(--space-xs) 0 var(--space-sm);
+    font-size: var(--size-xl);
+    line-height: normal;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 var(--color-black);
+    color: var(--color-white);
+  }
+
+  @media (min-width: 1024px) {
+    .frame h2 {
+      font-size: var(--size-xxl);
+    }
+  }
+
+  .frame img {
+    width: 100%;
+    border-radius: calc(var(--radius-card) - var(--space-xs));
+  }
+
+  /* One role under the other on a phone, side by side when there's room */
+  .roles {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 1024px) {
+    .roles {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 </style>
