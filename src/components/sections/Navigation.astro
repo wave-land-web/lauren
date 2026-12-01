@@ -303,7 +303,7 @@ import { Icon } from 'astro-icon/components'
   // Everything the open menu covers: kept out of reach of the keyboard and
   // screen readers while it is open
   const coveredContent = document.querySelectorAll<HTMLElement>(
-    'nav h1, header > .content, main, footer',
+    '.skip-link, nav h1, header > .content, main, footer',
   )
 
   // Handle mobile navigation display

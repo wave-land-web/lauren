@@ -69,10 +69,11 @@
   function animateTitles() {
     let index = 0
 
-    // Leave the first title in place for people who ask for less motion
-    if (prefersReducedMotion.matches) return
-
     setInterval(() => {
+      // Hold the current title for people who ask for less motion, checked
+      // each time so it follows a change to the setting
+      if (prefersReducedMotion.matches) return
+
       titles[index].classList.remove('active')
 
       if (index === titles.length - 1) {

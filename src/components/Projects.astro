@@ -897,19 +897,36 @@ const projectData = [
   // Escape closes a dialog natively; keep the page state in step
   modalInfo?.addEventListener('close', handleCloseProject)
 
-  // A click on the overlay lands on the dialog itself, outside its box
-  modalInfo?.addEventListener('click', (event) => {
-    if (event.target !== modalInfo) return
+  /**
+   * Whether a pointer event on the modal landed on the overlay around its box
+   * @param {MouseEvent} event
+   */
+  function isOutsideProject(event) {
+    if (event.target !== modalInfo) return false
 
     const box = modalInfo.getBoundingClientRect()
-    const userClickedOutsideProject =
+
+    return (
       event.clientX < box.left ||
       event.clientX > box.right ||
       event.clientY < box.top ||
       event.clientY > box.bottom
+    )
+  }
 
-    if (userClickedOutsideProject) {
+  // A click on the overlay lands on the dialog itself, outside its box. It
+  // only closes the modal if the press started there too, so dragging a text
+  // selection past the edge doesn't.
+  let pressedOutsideProject = false
+
+  modalInfo?.addEventListener('pointerdown', (event) => {
+    pressedOutsideProject = isOutsideProject(event)
+  })
+  modalInfo?.addEventListener('click', (event) => {
+    if (pressedOutsideProject && isOutsideProject(event)) {
       handleCloseProject()
     }
+
+    pressedOutsideProject = false
   })
 </script>

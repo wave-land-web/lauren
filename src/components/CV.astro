@@ -1804,12 +1804,34 @@
   const cvButtons = document.querySelectorAll('[data-cv]')
   const cvClose = cv?.querySelector('.close')
   const cvStart = cv?.querySelector<HTMLElement>('[data-cv-start]')
+  const menuButton = document.getElementById('hamburger')
+  let openedFromMenu = false
+  let pressedOutsideCV = false
+
+  /**
+   * Whether a pointer event on the CV landed on the overlay around its box
+   */
+  function isOutsideCV(event: MouseEvent) {
+    if (!cv || event.target !== cv) return false
+
+    const box = cv.getBoundingClientRect()
+
+    return (
+      event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom
+    )
+  }
 
   /**
    * On CV button click, show CV. showModal() keeps focus inside the CV until
    * it closes; focus starts at the top of the content.
    */
-  function handleOpenCV() {
+  function handleOpenCV(event: Event) {
+    // The mobile menu closes on the same click, hiding the button that opened the CV
+    openedFromMenu = (event.currentTarget as HTMLElement).closest('.mobile-nav-overlay') !== null
+
     cv?.classList.add('active')
     body?.setAttribute('data-overlay-displayed', 'true')
     body?.setAttribute('data-cv-displayed', 'true')
@@ -1829,6 +1851,12 @@
     body?.setAttribute('data-cv-displayed', 'false')
 
     if (cv?.open) cv.close()
+
+    // That button is hidden now, so focus goes to the menu button instead
+    if (openedFromMenu) {
+      openedFromMenu = false
+      menuButton?.focus()
+    }
   }
 
   // Event Listeners
@@ -1838,19 +1866,17 @@
   // Escape closes a dialog natively; keep the page state in step
   cv?.addEventListener('close', handleCloseCV)
 
-  // A click on the overlay lands on the dialog itself, outside its box
+  // A click on the overlay lands on the dialog itself, outside its box. It
+  // only closes the CV if the press started there too, so dragging a text
+  // selection past the edge doesn't.
+  cv?.addEventListener('pointerdown', (event) => {
+    pressedOutsideCV = isOutsideCV(event)
+  })
   cv?.addEventListener('click', (event) => {
-    if (event.target !== cv) return
-
-    const box = cv.getBoundingClientRect()
-    const userClickedOutsideCV =
-      event.clientX < box.left ||
-      event.clientX > box.right ||
-      event.clientY < box.top ||
-      event.clientY > box.bottom
-
-    if (userClickedOutsideCV) {
+    if (pressedOutsideCV && isOutsideCV(event)) {
       handleCloseCV()
     }
+
+    pressedOutsideCV = false
   })
 </script>
