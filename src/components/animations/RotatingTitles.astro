@@ -64,9 +64,13 @@
 
 <script>
   const titles = document.querySelectorAll('.titles p')
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
   function animateTitles() {
     let index = 0
+
+    // Leave the first title in place for people who ask for less motion
+    if (prefersReducedMotion.matches) return
 
     setInterval(() => {
       titles[index].classList.remove('active')

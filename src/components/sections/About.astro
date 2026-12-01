@@ -10,12 +10,12 @@ import currentlyImage from '../../assets/currently.png'
 
 <section class="about site-section">
   <div class="categories">
-    <button data-category="childhood">Childhood</button>
-    <button data-category="college">College</button>
-    <button data-category="teaching">Teaching</button>
-    <button data-category="graduate-school">Graduate School</button>
-    <button data-category="postdoctoral">Postdoctoral</button>
-    <button class="active" data-category="currently">Currently</button>
+    <button data-category="childhood" aria-pressed="false">Childhood</button>
+    <button data-category="college" aria-pressed="false">College</button>
+    <button data-category="teaching" aria-pressed="false">Teaching</button>
+    <button data-category="graduate-school" aria-pressed="false">Graduate School</button>
+    <button data-category="postdoctoral" aria-pressed="false">Postdoctoral</button>
+    <button class="active" data-category="currently" aria-pressed="true">Currently</button>
   </div>
 
   <div class="post" data-category="childhood">
@@ -216,10 +216,14 @@ import currentlyImage from '../../assets/currently.png'
       const categoryName = category.getAttribute('data-category')
       const activePost = document.querySelector(`.post[data-category="${categoryName}"]`)
 
-      categories.forEach((category) => category.classList.remove('active'))
+      categories.forEach((category) => {
+        category.classList.remove('active')
+        category.setAttribute('aria-pressed', 'false')
+      })
       posts.forEach((post) => post.classList.remove('active'))
 
       category.classList.add('active')
+      category.setAttribute('aria-pressed', 'true')
       activePost?.classList.add('active')
     })
   })

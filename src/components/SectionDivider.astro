@@ -21,7 +21,6 @@ const { title, imageUrl, isArrow, description } = Astro.props
 
 <style>
   .divider {
-    scroll-margin-top: 111px;
     position: relative;
     z-index: -1;
     min-height: 50vh;
@@ -35,6 +34,12 @@ const { title, imageUrl, isArrow, description } = Astro.props
   }
 
   @media only screen and (max-device-width: 1366px) {
+    .divider {
+      background-attachment: scroll;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
     .divider {
       background-attachment: scroll;
     }

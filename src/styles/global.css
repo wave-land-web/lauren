@@ -68,6 +68,9 @@ html {
   box-sizing: border-box;
   scroll-behavior: smooth;
 
+  /* Keep anchor targets and keyboard focus clear of the fixed nav */
+  scroll-padding-top: 111px;
+
   /* Scrollbar */
   scrollbar-color: var(--color-light-pink) var(--color-white);
   scrollbar-width: thin;
@@ -188,6 +191,28 @@ button {
   padding: 10rem 1rem;
 }
 
+/* Hidden until it receives keyboard focus */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 3;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-cooper-bold);
+  color: var(--color-white);
+  background: var(--color-black);
+  border-radius: 0.5rem;
+  transform: translateY(-200%);
+}
+
+.skip-link:hover {
+  color: var(--color-white);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
 .site-cta {
   display: inline-block;
   margin: 0 auto;
@@ -221,12 +246,27 @@ button {
 
 /* Animations */
 
-.aos-fade,
-.aol-fade {
+.aos-fade {
   opacity: 0;
   transition: opacity var(--transition-long);
 
   &.active {
     opacity: 1;
+  }
+}
+
+/* Reduced motion: no smooth scrolling, fades or slides */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
