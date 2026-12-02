@@ -7,7 +7,7 @@ import graduateSchoolImage from '../../assets/graduate-school.png'
 import postdoctoralImage from '../../assets/postdoctoral.png'
 ---
 
-<section class="about site-section">
+<section class="about section narrow text-center">
   <!-- Before the chapters are drawn, so only the open one ever shows. Without
        JavaScript this never runs, and every chapter is laid out to read. -->
   <script is:inline>
@@ -15,11 +15,11 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
   </script>
 
   <div class="chapters" role="tablist" aria-label="Chapters">
-    <button role="tab" id="tab-childhood" aria-controls="childhood" aria-selected="true">Childhood</button>
-    <button role="tab" id="tab-college" aria-controls="college" aria-selected="false" tabindex="-1">College</button>
-    <button role="tab" id="tab-teaching" aria-controls="teaching" aria-selected="false" tabindex="-1">Teaching</button>
-    <button role="tab" id="tab-graduate-school" aria-controls="graduate-school" aria-selected="false" tabindex="-1">Graduate School</button>
-    <button role="tab" id="tab-postdoctoral" aria-controls="postdoctoral" aria-selected="false" tabindex="-1">Postdoctoral</button>
+    <button class="chip text-label" role="tab" id="tab-childhood" aria-controls="childhood" aria-selected="true">Childhood</button>
+    <button class="chip text-label" role="tab" id="tab-college" aria-controls="college" aria-selected="false" tabindex="-1">College</button>
+    <button class="chip text-label" role="tab" id="tab-teaching" aria-controls="teaching" aria-selected="false" tabindex="-1">Teaching</button>
+    <button class="chip text-label" role="tab" id="tab-graduate-school" aria-controls="graduate-school" aria-selected="false" tabindex="-1">Graduate School</button>
+    <button class="chip text-label" role="tab" id="tab-postdoctoral" aria-controls="postdoctoral" aria-selected="false" tabindex="-1">Postdoctoral</button>
   </div>
 
   <div
@@ -40,9 +40,9 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       well. I always felt challenged and compelled by questions I explored in dance and STEM spaces
       separately and was encouraged to pursue dance as a hobby and STEM as a career.
     </p>
-    <div class="site-actions">
-      <button class="site-cta" data-chapter="college">Next: College</button>
-      <a class="site-cta secondary" href="/cv/">View CV</a>
+    <div class="actions">
+      <button class="button" data-chapter="college">Next: College</button>
+      <a class="button secondary" href="/cv/">View CV</a>
     </div>
   </div>
   <div
@@ -74,9 +74,9 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       >. This intensive dance environment allowed me to begin to see dance making as a form of
       research in its own right that could also be generative to other disciplines.
     </p>
-    <div class="site-actions">
-      <button class="site-cta" data-chapter="teaching">Next: Teaching</button>
-      <a class="site-cta secondary" href="/cv/">View CV</a>
+    <div class="actions">
+      <button class="button" data-chapter="teaching">Next: Teaching</button>
+      <a class="button secondary" href="/cv/">View CV</a>
     </div>
   </div>
   <div
@@ -99,9 +99,9 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       how to engage students' full bodies and selves in their learning led me to apply to graduate
       school.
     </p>
-    <div class="site-actions">
-      <button class="site-cta" data-chapter="graduate-school">Next: Graduate School</button>
-      <a class="site-cta secondary" href="/cv/">View CV</a>
+    <div class="actions">
+      <button class="button" data-chapter="graduate-school">Next: Graduate School</button>
+      <a class="button secondary" href="/cv/">View CV</a>
     </div>
   </div>
   <div
@@ -130,9 +130,9 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
         learning, design, and analysis</a
       >.
     </p>
-    <div class="site-actions">
-      <button class="site-cta" data-chapter="postdoctoral">Next: Postdoctoral</button>
-      <a class="site-cta secondary" href="/cv/">View CV</a>
+    <div class="actions">
+      <button class="button" data-chapter="postdoctoral">Next: Postdoctoral</button>
+      <a class="button secondary" href="/cv/">View CV</a>
     </div>
   </div>
   <div
@@ -168,9 +168,9 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       for designing expressive and expansive learning environments, which informs my research
       bringing dance and STEM disciplines together in syncretic ways.
     </p>
-    <div class="site-actions">
-      <a class="site-cta" href="/#currently">See what I'm doing now</a>
-      <a class="site-cta secondary" href="/cv/">View CV</a>
+    <div class="actions">
+      <a class="button" href="/#currently">See what I'm doing now</a>
+      <a class="button secondary" href="/cv/">View CV</a>
     </div>
   </div>
 </section>
@@ -178,14 +178,8 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
 
 
 <style>
-  .about {
-    max-width: var(--measure);
-    margin: auto;
-    text-align: center;
-  }
-
-  /* Chapter tabs: grey pills, the open one pink. No pill is ever left on a row
-     by itself: a phone gets two columns with the last pill across both… */
+  /* Chapter tabs. No tab is ever left on a row by itself: a phone gets two
+     columns with the last tab across both… */
   .chapters {
     position: relative;
     z-index: 1;
@@ -197,20 +191,14 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     margin-bottom: calc(var(--space-xl) + var(--space-md));
   }
 
-  .chapters button {
-    padding: var(--space-xs);
-    font-size: var(--size-sm);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--color-black);
-    background-color: var(--color-grey);
-    border: none;
-    border-radius: var(--radius-sm);
-    transition: all var(--transition-normal);
+  /* Narrow columns: less padding and tighter capitals, so "Graduate School"
+     keeps to one line on most phones */
+  .chapters .chip {
+    padding-inline: var(--space-2xs);
+    letter-spacing: 0.04em;
   }
 
-  .chapters button:last-child:nth-child(odd) {
+  .chapters .chip:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 
@@ -218,37 +206,26 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
      fits, even past the reading column */
   @media (min-width: 640px) {
     .chapters {
-      display: block;
       left: 50%;
+      display: block;
       width: max-content;
       max-width: calc(100vw - 2 * var(--gutter));
-      transform: translateX(-50%);
       text-wrap: balance;
+      transform: translateX(-50%);
     }
 
-    .chapters button {
+    .chapters .chip {
       margin: var(--space-2xs);
-      padding: var(--space-xs) var(--space-sm);
-      font-size: var(--size-base);
-      letter-spacing: 2px;
+      padding-inline: var(--space-sm);
+      letter-spacing: var(--tracking-wide);
     }
-  }
-
-  .chapters button:hover {
-    background-color: var(--color-grey-dark);
-  }
-
-  .chapters button[aria-selected='true'] {
-    color: var(--color-white);
-    background-color: var(--color-pink);
-    box-shadow: var(--box-shadow-normal);
   }
 
   .chapter p:not(:last-child) {
     margin-bottom: var(--space-sm);
   }
 
-  .chapter .site-actions {
+  .chapter .actions {
     margin-top: var(--space-xl);
   }
 
@@ -258,13 +235,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
   }
 
   .about[data-tabs] .chapter[data-active] {
-    animation: chapter-in var(--transition-normal);
-  }
-
-  @keyframes chapter-in {
-    from {
-      opacity: 0;
-    }
+    animation: fade-in var(--transition);
   }
 
   /* The chapter is focused when "Next" opens it, to carry on reading from its top */

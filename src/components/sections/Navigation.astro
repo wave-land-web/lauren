@@ -58,7 +58,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
         <div class="middle"></div>
         <div class="bottom"></div>
       </button>
-      <div id="mobile-nav-overlay" class="mobile-nav-overlay">
+      <div id="mobile-nav-overlay" class="mobile-nav-overlay surface">
         <ul class="mobile-nav-items">
           {
             pages.map(({ href, label }) => (
@@ -96,42 +96,48 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
 </nav>
 
 <style>
+  /* The menu bar: fixed, white, and frosted once the page scrolls under it.
+     It holds still while pages fade (see Motion in global.css). */
   nav {
     position: fixed;
     top: 0;
-    left: 0;
     right: 0;
-    z-index: 2;
+    left: 0;
+    z-index: var(--layer-menu);
     padding: var(--gutter);
     background-color: var(--color-white);
-    box-shadow: 0 0 8px var(--color-box-shadow);
-    transition: var(--transition-long);
+    box-shadow: 0 0 var(--space-xs) var(--color-shadow);
+    transition: background-color var(--transition-slow);
+    view-transition-name: menu;
   }
 
   nav.scrolled {
     background-color: var(--color-white-frosted);
     -webkit-backdrop-filter: saturate(180%) blur(5px);
     backdrop-filter: saturate(180%) blur(5px);
-    transition: var(--transition-long);
   }
 
   .wrapper {
-    width: 100%;
-    max-width: var(--max-width);
-    margin: auto;
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    max-width: var(--width-page);
+    margin: auto;
   }
 
   .site-name {
     width: 200px;
-    margin: 0;
-    font-family: var(--font-cooper-bold);
-    font-size: var(--size-xl);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
     line-height: 1.1;
     text-wrap: balance;
+  }
+
+  /* Menu links stay one size, so the menu always fits its row */
+  li {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
   }
 
   li,
@@ -140,37 +146,29 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     align-items: center;
   }
 
-  .wrapper a {
-    transition: all var(--transition-normal);
-  }
-
-  .wrapper a:hover {
-    color: var(--color-pink);
-  }
-
-  li {
-    font-family: var(--font-cooper-bold);
-  }
-
+  /* Menu links are the one plain link: black, pink under the pointer, and
+     pink for the page you're on */
   a {
-    text-decoration: none;
     color: var(--color-black);
+    text-decoration: none;
+    transition:
+      color var(--transition),
+      background-color var(--transition);
   }
 
-  /* The page you're on is pink */
+  a:hover,
   a[aria-current='page'] {
     color: var(--color-pink);
   }
 
   [data-icon] {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: var(--icon-sm);
+    height: var(--icon-sm);
   }
 
   /* Scrolled, the bar takes on a little of whatever is under it. The deeper
      pink keeps the current page readable over photos and the blue. */
-  nav.scrolled :is(.desktop-items, .desktop-icons) a:hover,
-  nav.scrolled :is(.desktop-items, .desktop-icons) a[aria-current='page'] {
+  nav.scrolled :is(.desktop-items, .desktop-icons) :is(a:hover, a[aria-current='page']) {
     color: var(--color-pink-deep);
   }
 
@@ -178,58 +176,49 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
 
   .desktop-items,
   .desktop-icons {
-    gap: var(--space-lg);
     display: none;
-    list-style: none;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
   }
 
   @media (min-width: 1024px) {
     .desktop-items,
     .desktop-icons {
       display: flex;
-      flex-wrap: wrap;
     }
-  }
 
-  /* Mobile */
-
-  .mobile-nav {
-    display: block;
-  }
-
-  @media (min-width: 1024px) {
     .mobile-nav {
       display: none;
     }
   }
 
-  .mobile-nav a {
-    color: var(--color-white);
-    transition: all var(--transition-normal);
-  }
+  /* Phone: a hamburger that opens the menu over the whole screen */
 
   .hamburger {
     position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    width: 2rem;
-    height: 2rem;
-    z-index: 2;
+    justify-content: center;
+    width: var(--icon-md);
+    height: var(--icon-md);
+    padding: 0;
     background-color: transparent;
-    border: none;
-    cursor: pointer;
+    border: 0;
   }
 
-  .hamburger .top,
-  .hamburger .middle,
-  .hamburger .bottom {
-    width: 1.5rem;
+  /* Its three lines fold into a cross */
+  .hamburger div {
+    width: var(--icon-sm);
     height: 2px;
     background: var(--color-black);
-    border-radius: 1rem;
-    transition: all 0.8s cubic-bezier(0.34, -0.26, 0.28, 1.25);
+    border-radius: var(--radius-pill);
+    transition:
+      transform var(--duration-slow) var(--ease-spring),
+      opacity var(--duration-slow) var(--ease-spring),
+      visibility var(--duration-slow) var(--ease-spring),
+      background-color var(--transition);
   }
 
   .hamburger .top {
@@ -240,9 +229,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     transform: translateY(4px);
   }
 
-  .hamburger.active .top,
-  .hamburger.active .middle,
-  .hamburger.active .bottom {
+  .hamburger.active div {
     background: var(--color-white);
   }
 
@@ -264,24 +251,36 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100vh;
-    opacity: 0;
-    visibility: hidden;
-    overflow: auto;
     z-index: -1;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: var(--space-xl);
-    background: var(--color-blue);
-    transition: all var(--transition-normal);
+    width: 100%;
+    height: 100vh;
+    height: 100dvh; /* the screen that's left once a phone's own bars are showing */
+    overflow: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--transition),
+      visibility var(--transition);
   }
 
   .hamburger.active + .mobile-nav-overlay {
-    opacity: 1;
-    visibility: visible;
     z-index: 1;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Its links settle into place as it opens */
+  .mobile-nav-overlay ul {
+    translate: 0 var(--space-sm);
+    transition: translate var(--transition);
+  }
+
+  .hamburger.active + .mobile-nav-overlay ul {
+    translate: 0;
   }
 
   .mobile-nav-items {
@@ -292,36 +291,32 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
   }
 
   .mobile-nav-items li {
-    font-size: var(--size-xl);
-    line-height: normal;
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
   }
 
   .mobile-nav-icons {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     gap: var(--space-xs);
   }
 
   .mobile-nav-icons li {
-    font-family: var(--font-cooper-light);
-    font-size: var(--size-lg);
-  }
-
-  .mobile-nav-icons .cv-link {
-    font-family: var(--font-cooper-bold);
+    font-size: var(--text-lg);
   }
 
   /* On the blue menu pink text would vanish, so color goes behind the words
-     instead: pink for the page you're on, a shadow for the one you point at */
+     instead: pink for the page you're on, a shade for the one you point at */
   .mobile-nav a {
     padding: var(--space-2xs) var(--space-sm);
+    color: var(--color-white);
     border-radius: var(--radius-sm);
   }
 
   .mobile-nav a:hover {
     color: var(--color-white);
-    background-color: var(--color-overlay);
+    background-color: var(--color-shade);
   }
 
   .mobile-nav a[aria-current='page'] {
@@ -330,8 +325,8 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
   }
 
   .mobile-nav-icons [data-icon] {
-    width: 2rem;
-    height: 2rem;
+    width: var(--icon-md);
+    height: var(--icon-md);
   }
 </style>
 

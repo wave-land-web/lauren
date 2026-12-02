@@ -1,5 +1,5 @@
 ---
-import ProjectCard from './ProjectCard.astro'
+import OpenCard from './OpenCard.astro'
 
 const projectData = [
   {
@@ -753,20 +753,30 @@ const projectData = [
 
 <div class="projects">
   <h2>Projects</h2>
-  <div class="tab-container">
-    <button class="tab active" data-type="all" aria-pressed="true">/All</button>
-    <button class="tab" data-type="current" aria-pressed="false">/Current</button>
-    <button class="tab" data-type="previous" aria-pressed="false">/Previous</button>
+  <div class="filters" role="group" aria-label="Show projects">
+    <button class="tab chip text-label" data-type="all" aria-pressed="true">All</button>
+    <button class="tab chip text-label" data-type="current" aria-pressed="false">Current</button>
+    <button class="tab chip text-label" data-type="previous" aria-pressed="false">Previous</button>
   </div>
 
   <div class="project-container">
     {
       // Build project cards
-      projectData.map((project) => <ProjectCard project={project} />)
+      projectData.map(({ id, type, title, description }) => (
+        <OpenCard
+          class="project active"
+          data-type={type}
+          data-id={id}
+          icon={id}
+          title={title}
+          description={description}
+          action="View project"
+        />
+      ))
     }
 
-    <dialog class="modal-info" aria-label="Project details">
-      <button class="close" aria-label="Close project">
+    <dialog class="modal-info card" aria-label="Project details">
+      <button class="close icon-button" aria-label="Close project">
         <!-- TODO: why isn't this working? -->
         <!-- <Icon name="close" /> -->
         <svg
@@ -790,48 +800,30 @@ const projectData = [
 </div>
 
 <style>
-  /* Project container styles */
-
-  .projects {
-    position: relative;
-    width: 100%;
-    max-width: var(--max-width);
-    margin: 0 auto;
-  }
-
   .projects h2 {
     margin-bottom: var(--space-sm);
   }
 
-  .tab-container {
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
     margin-bottom: var(--space-lg);
-  }
-
-  .tab {
-    margin-right: var(--space-sm);
-    padding: 0;
-    font-size: var(--size-lg);
-    background-color: transparent;
-    border: none;
-    transition: all var(--transition-normal);
-    cursor: pointer;
-  }
-
-  @media (min-width: 768px) {
-    .tab {
-      font-size: var(--size-xl);
-    }
-  }
-
-  .tab:hover,
-  .tab.active {
-    color: var(--color-pink);
   }
 
   .project-container {
     display: grid;
-    grid-template-columns: 1fr;
     gap: var(--space-lg);
+  }
+
+  /* The filters show and hide the cards; one that's shown fades in */
+  .project-container :global(.project) {
+    display: none;
+  }
+
+  .project-container :global(.project.active) {
+    display: grid;
+    animation: fade-in var(--transition);
   }
 
   @media (min-width: 768px) {
@@ -842,102 +834,73 @@ const projectData = [
 </style>
 
 <style is:inline>
-  /* Modal styles */
+  /* A project, opened: a .card in the middle of the screen. Global, because
+     its content is written in by script. */
 
   .modal-info {
     /* A <dialog> for its focus handling. These reset the browser's dialog
        styles; it stays rendered while closed so it can fade in and out. */
-    display: block;
-    bottom: auto;
-    width: auto;
-    height: auto;
-    max-width: none;
-    margin: 0;
-    color: inherit;
-
     position: fixed;
+    top: 50%;
+    right: var(--gutter);
+    bottom: auto;
+    left: var(--gutter);
+    z-index: -100;
+    display: block;
+    width: auto;
+    max-width: 40rem;
+    height: auto;
+    max-height: 90%;
+    margin: 0 auto;
+    overflow: auto;
     visibility: hidden;
     opacity: 0;
-    z-index: -100;
-    top: 50%;
-    left: 1rem;
-    right: 1rem;
-    max-height: 90%;
-    overflow: auto;
-    transform: translate(0, -45%);
-    transition: all var(--transition-normal);
-    background-color: var(--color-white);
-    padding: var(--space-md);
-    border: 1px solid var(--color-black);
-    border-radius: var(--radius-card);
-    box-shadow: var(--box-shadow-normal);
+    transform: translateY(-45%);
+    transition:
+      opacity var(--transition),
+      transform var(--transition),
+      visibility var(--transition);
   }
 
-  @media (min-width: 768px) {
-    .modal-info {
-      left: 50%;
-      transform: translate(-50%, -45%);
-      width: 100%;
-      max-width: 600px;
-      padding: var(--space-lg);
-    }
-  }
-
+  /* It fades in, rising a little */
   .modal-info.active {
+    z-index: 1000;
     visibility: visible;
     opacity: 1;
-    z-index: 1000;
-    transform: translate(0, -50%);
+    transform: translateY(-50%);
 
     /* Visible from the first frame, so focus can move in as it opens */
     transition:
-      all var(--transition-normal),
+      opacity var(--transition),
+      transform var(--transition),
       visibility 0s;
   }
 
-  /* The page overlay (body:after) is the backdrop */
+  /* The page overlay (body::after) is the backdrop */
   .modal-info::backdrop {
     background: transparent;
   }
 
-  @media (min-width: 768px) {
-    .modal-info.active {
-      transform: translate(-50%, -50%);
-    }
-  }
-
-  .close {
+  .modal-info .close {
     position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: transparent;
-    padding: 0.75rem;
-    border: 1px solid var(--color-black);
-    border-radius: 50%;
+    top: var(--space-md);
+    right: var(--space-md);
   }
 
-  .close:hover {
-    background-color: var(--color-black);
-  }
-
-  .close svg {
+  .modal-info .close svg {
     width: 1rem;
     height: 1rem;
-    stroke: var(--color-black);
   }
 
-  .close:hover path {
-    stroke: var(--color-white);
+  .modal-info .close:hover {
+    color: var(--color-white);
+    background-color: var(--color-black);
   }
 
   .modal-html {
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
-    padding: var(--space-sm) 0;
     overflow-wrap: break-word;
   }
 
@@ -946,29 +909,17 @@ const projectData = [
     outline: none;
   }
 
+  /* Clear of the close button */
   .modal-html h2 {
-    font-size: var(--size-base);
-    max-width: 275px;
-  }
-
-  @media (min-width: 576px) {
-    .modal-html h2 {
-      font-size: var(--size-lg);
-      max-width: none;
-    }
+    min-height: 3rem;
+    padding-right: calc(3rem + var(--space-sm));
+    font-size: var(--text-lg);
   }
 
   .modal-html .links {
     display: flex;
-    gap: var(--space-sm);
-  }
-
-  .modal-html a {
-    color: var(--color-pink);
-  }
-
-  .modal-html a:hover {
-    color: var(--color-pink-deep);
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-sm);
   }
 </style>
 
@@ -988,12 +939,7 @@ const projectData = [
     const eventTarget = e.target
     const tabName = eventTarget.getAttribute('data-type')
 
-    tabs.forEach((tab) => {
-      tab.classList.remove('active')
-      tab.setAttribute('aria-pressed', 'false')
-    })
-    eventTarget.classList.add('active')
-    eventTarget.setAttribute('aria-pressed', 'true')
+    tabs.forEach((tab) => tab.setAttribute('aria-pressed', `${tab === eventTarget}`))
 
     projects.forEach((project) => {
       const projectName = project.getAttribute('data-type')

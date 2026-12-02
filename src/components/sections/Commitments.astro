@@ -1,7 +1,7 @@
-<section class="commitments site-section">
+<section class="commitments section narrow">
   <div class="content">
-    <h2>Over the past few decades...</h2>
-    <div class="content-body">
+    <h2 class="text-heading text-center">Over the past few decades...</h2>
+    <div class="content-body surface purple">
       <p>
         The field of the Learning Sciences has experienced generational shifts, from regarding
         conceptualizations of learning as an individual phenomenon to recognizing learning as a
@@ -20,8 +20,8 @@
   </div>
 
   <div class="content">
-    <h2>Engaging Identities as Opportunities for Praxis</h2>
-    <div class="content-body">
+    <h2 class="text-heading text-center">Engaging Identities as Opportunities for Praxis</h2>
+    <div class="content-body surface purple">
       <p>
         As a sociocultural theorist of learning, I am acutely aware of the ways (felt and perceived)
         identities shape how we see, understand, and engage in the world. My multifacated identities
@@ -75,8 +75,8 @@
   </div>
 
   <div class="content">
-    <h2>Privileging Artistic Ways of Knowing</h2>
-    <div class="content-body">
+    <h2 class="text-heading text-center">Privileging Artistic Ways of Knowing</h2>
+    <div class="content-body surface purple">
       <p>
         My history and identity as a dance artist informs my political commitment to positioning
         dance as a form of research and dancers as collaborative research partners. Dance has too
@@ -103,8 +103,8 @@
   </div>
 
   <div class="content">
-    <h2>Fostering Collectivity & Care</h2>
-    <div class="content-body">
+    <h2 class="text-heading text-center">Fostering Collectivity & Care</h2>
+    <div class="content-body surface purple">
       <p>
         In centering choreographic inquiry processes such as the practice of “physical research”
         that the dancers I collaborate with engage in (Vogelstein, ISLS, 2021), I also center
@@ -141,40 +141,28 @@
 </section>
 
 <style>
-  .content {
-    max-width: var(--measure);
-    margin: 0 auto var(--space-xl);
-  }
-
-  .content:last-child {
-    margin-bottom: 0;
+  /* Each commitment: a heading over a purple block */
+  .content:not(:last-child) {
+    margin-bottom: var(--space-xl);
   }
 
   .content h2 {
     padding: 0 var(--space-sm) var(--space-md);
-    font-size: var(--size-lg);
-    text-align: center;
-  }
-
-  .content p {
-    font-size: var(--size-md);
-    text-align: center;
-  }
-
-  @media (min-width: 768px) {
-    .content p {
-      text-align: left;
-    }
-  }
-
-  .content p:not(:last-child) {
-    margin-bottom: var(--space-lg);
   }
 
   .content-body {
     padding: var(--space-card);
-    color: var(--color-white);
-    background-color: var(--color-purple);
+    text-align: center;
     border-radius: var(--radius-card);
+  }
+
+  @media (min-width: 768px) {
+    .content-body {
+      text-align: left;
+    }
+  }
+
+  .content-body p:not(:last-child) {
+    margin-bottom: var(--space-lg);
   }
 </style>

@@ -1,5 +1,5 @@
 ---
-import LinkCard from '../components/LinkCard.astro'
+import OpenCard from '../components/OpenCard.astro'
 import Currently from '../components/sections/Currently.astro'
 import Header from '../components/sections/Header.astro'
 import Layout from '../layouts/Layout.astro'
@@ -22,13 +22,13 @@ import { pages } from '../site'
   <Header />
   <main>
     <Currently />
-    <section class="explore">
+    <section class="explore section wide">
       <h2>Explore</h2>
       <ul>
         {
           pages.map(({ href, label, blurb }) => (
             <li>
-              <LinkCard href={href} title={label} description={blurb} />
+              <OpenCard href={href} title={label} description={blurb} />
             </li>
           ))
         }
@@ -38,10 +38,9 @@ import { pages } from '../site'
 </Layout>
 
 <style>
+  /* Follows straight on from Currently */
   .explore {
-    max-width: 1200px;
-    margin: auto;
-    padding: 0 var(--gutter) var(--space-section);
+    padding-top: 0;
   }
 
   h2 {

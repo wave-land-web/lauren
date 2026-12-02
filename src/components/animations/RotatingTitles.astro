@@ -1,10 +1,11 @@
 <div class="titles">
-  <p data-index="1" class="active">Learning Scientist</p>
-  <p data-index="2">Dancer</p>
-  <p data-index="3">Collaborator</p>
+  <p data-index="1" class="text-label active">Learning Scientist</p>
+  <p data-index="2" class="text-label">Dancer</p>
+  <p data-index="3" class="text-label">Collaborator</p>
 </div>
 
 <style>
+  /* Three tags, one at a time: each drops in as the last one fades */
   .titles {
     position: relative;
     height: 5.5rem;
@@ -14,49 +15,49 @@
     position: absolute;
     top: -50%;
     left: 50%;
-    transform: translateX(-50%);
-    opacity: 0;
-    visibility: hidden;
-    padding: var(--space-xs) var(--space-sm);
-    font-size: clamp(var(--size-sm), 2.5vh, var(--size-md));
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-weight: 600;
-    color: var(--color-white);
-    border-radius: var(--radius-sm);
-    transition: var(--transition-long);
     width: 90%;
     max-width: 450px;
+    padding: var(--space-xs) var(--space-sm);
+    font-size: clamp(var(--text-xs), 2.5vh, 1.25rem);
+    color: var(--color-white);
+    border-radius: var(--radius-sm);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition:
+      top var(--transition-slow),
+      transform var(--transition-slow),
+      opacity var(--transition-slow),
+      visibility var(--transition-slow);
+  }
+
+  .titles p.active {
+    top: 50%;
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, -50%);
   }
 
   @media (min-width: 1024px) {
     .titles p {
       left: 0;
-      transform: none;
       width: auto;
+      transform: none;
     }
-  }
 
-  .titles p.active {
-    top: 50%;
-    transform: translate(-50%, -50%);
-    opacity: 1;
-    visibility: visible;
-  }
-
-  @media (min-width: 1024px) {
     .titles p.active {
-      transform: translate(0, -50%);
+      transform: translateY(-50%);
     }
   }
 
   .titles p[data-index='1'] {
     background-color: var(--color-pink);
   }
+
   .titles p[data-index='2'] {
-    color: var(--color-white);
     background-color: var(--color-black);
   }
+
   .titles p[data-index='3'] {
     background-color: var(--color-green-light);
   }

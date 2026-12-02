@@ -8,7 +8,7 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
 
 <header>
   <Navigation />
-  <div id="content" class="content aos-fade">
+  <div id="content" class="content">
     <div class="signature">
       <Picture
         src={curvedName}
@@ -28,7 +28,7 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
     <div class="info">
       <RotatingTitles />
       <div class="description">
-        <p>
+        <p class="text-lead">
           I am an Assistant Professor of Technology, Media, & Learning at Teachers College,
           Columbia University.
         </p>
@@ -51,26 +51,34 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
     background: var(--color-blue);
   }
 
-  p {
-    font-size: var(--size-base);
-  }
-
   @media (min-width: 1024px) {
     .content {
-      max-width: var(--max-width);
-      margin: 0 auto;
       display: flex;
       justify-content: space-evenly;
       gap: var(--space-lg);
+      max-width: var(--width-page);
+      margin: 0 auto;
     }
   }
 
+  /* The one thing on the site that moves by itself: the hero arrives, the
+     words a beat after the portrait */
+  .signature,
+  .info {
+    animation: fade-in var(--transition-slow) both;
+  }
+
+  .info {
+    animation-name: rise-in;
+    animation-delay: 0.15s;
+  }
+
   .signature {
-    height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
     align-items: center;
+    justify-content: flex-end;
+    height: 100vh;
   }
 
   .signature .image-one {
@@ -78,22 +86,19 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
     max-width: 450px;
   }
 
-  @media (max-height: 700px) {
-    .signature .image-one {
-      max-width: 39vh;
-    }
-  }
-
   .signature .image-two {
     max-width: 300px;
   }
 
   @media (max-height: 700px) {
+    .signature .image-one,
     .signature .image-two {
       max-width: 39vh;
     }
   }
 
+  /* White under the portrait on a phone, white type on the blue beside it on
+     a wide screen */
   .info {
     align-self: center;
     padding: var(--space-xl) var(--space-lg);
@@ -115,17 +120,7 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
     margin: 0 auto;
   }
 
-  .description p:not(:last-of-type) {
+  .text-lead {
     margin-bottom: var(--space-sm);
-    font-size: var(--size-md);
   }
 </style>
-
-<script>
-  function handleFadeInOnLoad() {
-    const content = document.querySelector('.content')
-    content?.classList.add('active')
-  }
-
-  window.addEventListener('load', handleFadeInOnLoad)
-</script>

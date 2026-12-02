@@ -1,4 +1,4 @@
-<section class="choreography site-section">
+<section class="choreography section">
   <div class="project">
     <div class="video-wrapper">
       <iframe
@@ -8,7 +8,7 @@
         loading="lazy"
         allowfullscreen></iframe>
     </div>
-    <h2>I think I heard you say that once. (2013)</h2>
+    <h2 class="text-heading">I think I heard you say that once. (2013)</h2>
     <p>
       This process explored two things: (1) how to bring the comfort in moving together in the
       studio onto a stage with an audience and (2) how to weave episodic like attributes like the
@@ -24,7 +24,7 @@
         loading="lazy"
         allowfullscreen></iframe>
     </div>
-    <h2>Hawaii (2017)</h2>
+    <h2 class="text-heading">Hawaii (2017)</h2>
     <p>This process explored opposite dynamics both simultaneously and separately.</p>
   </div>
   <div class="project">
@@ -36,7 +36,7 @@
         loading="lazy"
         allowfullscreen></iframe>
     </div>
-    <h2>The Walk to the Front is Complicated (2014)</h2>
+    <h2 class="text-heading">The Walk to the Front is Complicated (2014)</h2>
     <p>This process explored variation in repetition as tied to changes in experience.</p>
   </div>
   <div class="project">
@@ -48,7 +48,7 @@
         loading="lazy"
         allowfullscreen></iframe>
     </div>
-    <h2>QED (2013)</h2>
+    <h2 class="text-heading">QED (2013)</h2>
     <p>
       This process explored how to physicalize <a
         href="https://arxiv.org/pdf/1408.4353.pdf"
@@ -66,21 +66,19 @@
         loading="lazy"
         allowfullscreen></iframe>
     </div>
-    <h2>Seriously? (2012)</h2>
+    <h2 class="text-heading">Seriously? (2012)</h2>
     <p>This process explored a choreographic definition of humor as the unexpected.</p>
   </div>
 </section>
 
 <style>
+  /* One video per row on a phone, two from a tablet up. Videos run to the
+     edges of their column; the words keep the gutter. */
   .choreography {
-    width: 100%;
-    max-width: var(--max-width);
-    margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr;
     gap: var(--space-xl) var(--space-sm);
-    padding-left: 0;
-    padding-right: 0;
+    max-width: var(--width-page);
+    padding-inline: 0;
   }
 
   @media (min-width: 768px) {
@@ -101,26 +99,18 @@
   }
 
   .video-wrapper {
-    position: relative;
-    padding-bottom: 56.25%;
-    height: 0;
-    overflow: hidden;
-    width: 100%;
+    aspect-ratio: 16 / 9;
     margin-bottom: var(--space-sm);
   }
 
   .video-wrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
+    display: block;
     width: 100%;
     height: 100%;
     border: 0;
   }
 
   .project h2 {
-    font-size: var(--size-lg);
-    line-height: 1.3;
     margin-bottom: var(--space-xs);
   }
 </style>

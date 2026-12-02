@@ -43,10 +43,10 @@ import { email, pages, scholar } from '../../site'
       </ul>
     </div>
   </div>
-  <p class="footer-text">
+  <p class="footer-text text-small">
     &copy; <span id="copyright">{new Date().getFullYear()}</span> laurenvogelstein.com. All rights reserved.
   </p>
-  <p class="footer-text">
+  <p class="footer-text text-small">
     Website by
     <a href="https://wavelandweb.com" target="_blank" rel="noopener noreferrer">
       Wave Land Web <Icon name="arrow-top-right" /></a
@@ -55,32 +55,21 @@ import { email, pages, scholar } from '../../site'
 </footer>
 
 <style>
+  /* Links are black here: pink is too faint on the wash */
   footer {
+    --link: var(--color-black);
+
     padding: var(--space-lg);
-    background: linear-gradient(
-      -45deg,
-      var(--color-purple-wash) 25%,
-      var(--color-pink-wash)
-    );
-  }
-
-  a {
-    color: var(--color-black);
-    text-decoration: underline;
-  }
-
-  /* The deeper pink: the lighter one is too faint on the footer's wash */
-  a:hover {
-    color: var(--color-pink-deep);
+    background: linear-gradient(-45deg, var(--color-purple-wash) 25%, var(--color-pink-wash));
   }
 
   .wrapper {
-    max-width: var(--measure);
-    margin: 0 auto var(--space-md);
     display: flex;
-    justify-content: space-between;
     flex-wrap: wrap;
+    justify-content: space-between;
     gap: var(--space-lg);
+    max-width: var(--width-text);
+    margin: 0 auto var(--space-md);
   }
 
   .footer-section {
@@ -89,7 +78,7 @@ import { email, pages, scholar } from '../../site'
 
   .footer-section h2 {
     margin-bottom: var(--space-sm);
-    font-size: initial;
+    font-size: inherit;
   }
 
   .site-map li {
@@ -103,9 +92,8 @@ import { email, pages, scholar } from '../../site'
   }
 
   .icons svg {
-    width: 1.5rem;
-    height: 1.5rem;
-    color: var(--color-black);
+    width: var(--icon-sm);
+    height: var(--icon-sm);
   }
 
   .footer-text {
@@ -116,21 +104,14 @@ import { email, pages, scholar } from '../../site'
     display: inline-flex;
     align-items: center;
     gap: var(--space-2xs);
-    text-decoration: none;
-    transition: var(--transition-normal);
   }
 
-  .footer-text a:hover [data-icon='arrow-top-right'] {
-    stroke: var(--color-pink-deep);
-  }
-
-  .footer-text [data-icon='arrow-top-right'] {
+  .footer-text [data-icon] {
     width: 0.5rem;
     height: 0.5rem;
-    stroke: var(--color-black);
-    stroke-width: 2;
+    stroke: currentColor;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: var(--transition-normal);
+    stroke-width: 2;
   }
 </style>

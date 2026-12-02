@@ -4,7 +4,7 @@ import currentlyImage from '../../assets/currently.jpg'
 import Block from '../Block.astro'
 ---
 
-<section class="currently site-section" id="currently">
+<section class="currently section wide" id="currently">
   <h2>Currently</h2>
   <div class="intro">
     <Picture
@@ -14,7 +14,7 @@ import Block from '../Block.astro'
       sizes="(min-width: 1232px) 690px, (min-width: 1024px) 58vw, calc(100vw - 2rem)"
       alt="A large group of people standing close together and smiling in a seminar room, in front of a projector screen"
     />
-    <p>
+    <p class="text-lead">
       I am an Assistant Professor of Technology, Media, & Learning at Teachers College, Columbia
       University. In this role, I work on my research, teach graduate classes, and advise doctoral
       students.
@@ -29,7 +29,7 @@ import Block from '../Block.astro'
         fun analyzing learning as an embodied, social, and artistic accomplishment. You can
         <a href="/research/">read more about research I've been involved in here</a>.
       </p>
-      <a slot="actions" class="site-cta secondary" href="/research/">See my research</a>
+      <a slot="actions" class="button secondary small" href="/research/">See my research</a>
     </Block>
 
     <Block title="Teaching" color="green">
@@ -43,7 +43,7 @@ import Block from '../Block.astro'
         foreground embodiment. I am also currently developing a micro-ethnographic video-based
         methods course that will begin in the 2027-2028 school year.
       </p>
-      <a slot="actions" class="site-cta secondary" href="/teaching/">How I teach</a>
+      <a slot="actions" class="button secondary small" href="/teaching/">How I teach</a>
     </Block>
 
     <Block title="Advising" color="purple">
@@ -57,7 +57,7 @@ import Block from '../Block.astro'
         College. If you are interested, please check out
         <a href="/lab/#prospective-students">my prospective students page</a>.
       </p>
-      <a slot="actions" class="site-cta secondary" href="/lab/#prospective-students"
+      <a slot="actions" class="button secondary small" href="/lab/#prospective-students"
         >For prospective students</a
       >
     </Block>
@@ -65,20 +65,15 @@ import Block from '../Block.astro'
 </section>
 
 <style>
-  .currently {
-    max-width: 1200px;
-    margin: auto;
-  }
-
-  h2 {
+  .currently > h2 {
     margin-bottom: var(--space-lg);
   }
 
   /* Photo, then the opening line. Side by side when there's room. */
   .intro {
     display: grid;
-    gap: var(--space-lg);
     align-items: center;
+    gap: var(--space-lg);
     margin-bottom: var(--space-xl);
   }
 
@@ -92,11 +87,7 @@ import Block from '../Block.astro'
   .intro img {
     width: 100%;
     border-radius: var(--radius-card);
-    box-shadow: var(--box-shadow-normal);
-  }
-
-  .intro p {
-    font-size: var(--size-block-title);
+    box-shadow: var(--shadow);
   }
 
   /* One role under the other on a phone, side by side when there's room */

@@ -6,8 +6,8 @@ const pdf = '/files/lauren-vogelstein-cv.pdf'
 ---
 
 <PageLayout href="/cv/">
-  <section class="cv site-section">
-    <p class="intro">
+  <section class="cv section narrow">
+    <p class="intro text-lead text-center">
       I study how embodied theories of learning, informed by the expressive and artistic practices
       of dancers and choreographers, can reframe what is learned in STEM environments, how it can be
       learned collectively, and who is involved in expanding the pedagogical implications of this
@@ -15,12 +15,12 @@ const pdf = '/files/lauren-vogelstein-cv.pdf'
       in order to better design expansive STEM learning environments for students.
     </p>
     <div class="full">
-      <a class="site-cta" href={pdf}>Full CV (PDF)</a>
+      <a class="button" href={pdf}>Full CV (PDF)</a>
       <p>15 pages: publications, presentations, grants, teaching and service.</p>
     </div>
 
     <div class="card">
-      <h2>Current Position</h2>
+      <h2 class="text-heading">Current Position</h2>
       <div class="entry">
         <div class="space-between">
           <h3>Teachers College, Columbia University</h3>
@@ -31,7 +31,7 @@ const pdf = '/files/lauren-vogelstein-cv.pdf'
     </div>
 
     <div class="card">
-      <h2>Previous Positions</h2>
+      <h2 class="text-heading">Previous Positions</h2>
       <div class="entry">
         <div class="space-between">
           <h3>Teachers College, Columbia University</h3>
@@ -85,7 +85,7 @@ const pdf = '/files/lauren-vogelstein-cv.pdf'
     </div>
 
     <div class="card">
-      <h2>Education</h2>
+      <h2 class="text-heading">Education</h2>
       <div class="entry">
         <div class="space-between">
           <h3>Vanderbilt University</h3>
@@ -126,9 +126,9 @@ const pdf = '/files/lauren-vogelstein-cv.pdf'
 
     <div class="contact">
       <h2>Get in touch</h2>
-      <div class="site-actions">
-        <a class="site-cta" href={`mailto:${email}`}>Email me</a>
-        <a class="site-cta secondary" href={scholar} target="_blank" rel="noopener noreferrer"
+      <div class="actions">
+        <a class="button" href={`mailto:${email}`}>Email me</a>
+        <a class="button secondary" href={scholar} target="_blank" rel="noopener noreferrer"
           >Google Scholar</a
         >
       </div>
@@ -137,15 +137,8 @@ const pdf = '/files/lauren-vogelstein-cv.pdf'
 </PageLayout>
 
 <style>
-  .cv {
-    max-width: var(--measure);
-    margin: auto;
-  }
-
   .intro {
     margin-bottom: var(--space-lg);
-    font-size: var(--size-block-title);
-    text-align: center;
   }
 
   /* The one way to the whole CV, with what's in it */
@@ -157,29 +150,22 @@ const pdf = '/files/lauren-vogelstein-cv.pdf'
     text-align: center;
   }
 
-  /* Outlined, like the research project cards */
   .card {
     display: grid;
     gap: var(--space-lg);
     margin-bottom: var(--space-lg);
-    padding: var(--space-card);
     overflow-wrap: break-word;
-    border: 1px solid var(--color-black);
-    border-radius: var(--radius-card);
-    box-shadow: var(--box-shadow-normal);
-  }
-
-  h2 {
-    font-size: var(--size-lg);
-  }
-
-  h3 {
-    font-size: var(--size-base);
   }
 
   .entry {
     display: grid;
     gap: var(--space-xs);
+  }
+
+  /* A place's name: bold, at the size of the text around it */
+  .entry h3 {
+    font-size: inherit;
+    line-height: inherit;
   }
 
   /* Name and date: date under the name on a phone, beside it when there's room */
@@ -205,7 +191,5 @@ const pdf = '/files/lauren-vogelstein-cv.pdf'
 
   .contact h2 {
     margin-bottom: var(--space-lg);
-    font-size: var(--size-section-title);
   }
-
 </style>

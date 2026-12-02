@@ -1,7 +1,9 @@
 ---
 /**
  * A solid block of color with its title set into a notch at the top corner:
- * the site's way of holding a passage of text. White text on every color.
+ * the site's way of holding a passage of text. A .surface, so its text, links
+ * and keyboard focus are white on every color. Buttons inside are
+ * .button.secondary.small.
  */
 export interface Props {
   title: string
@@ -13,8 +15,8 @@ const { title, color = 'blue', headingLevel = 3 } = Astro.props
 const Heading = `h${headingLevel}` as const
 ---
 
-<div class:list={['block', color]}>
-  <Heading class="block-title">{title}</Heading>
+<div class:list={['block surface', color]}>
+  <Heading class="block-title text-heading">{title}</Heading>
   <div class="block-body">
     <slot />
   </div>
@@ -31,29 +33,14 @@ const Heading = `h${headingLevel}` as const
   .block {
     display: flex;
     flex-direction: column;
-    color: var(--color-white);
-    background-color: var(--block-color);
     border-radius: var(--radius-card);
-  }
-
-  .blue {
-    --block-color: var(--color-blue);
-  }
-
-  .green {
-    --block-color: var(--color-green);
-  }
-
-  .purple {
-    --block-color: var(--color-purple);
   }
 
   /* The notch: the title sits on the page color, cut into the block's corner */
   .block-title {
     align-self: flex-start;
     padding: var(--space-xs) var(--space-card) var(--space-sm);
-    font-size: var(--size-block-title);
-    line-height: 1.2;
+    color: var(--color-black);
     background-color: var(--color-white);
     border-radius: 0 0 var(--radius-card) 0;
   }
@@ -64,14 +51,6 @@ const Heading = `h${headingLevel}` as const
 
   .block-body :global(p:not(:last-child)) {
     margin-bottom: var(--space-sm);
-  }
-
-  .block-body :global(a) {
-    color: var(--color-white);
-  }
-
-  .block-body :global(a:hover) {
-    text-decoration-thickness: 2px;
   }
 
   /* Actions sit at the bottom, so they line up across blocks of unequal length */
@@ -85,10 +64,5 @@ const Heading = `h${headingLevel}` as const
 
   .block:not(:has(.block-actions)) .block-body {
     padding-bottom: var(--space-card);
-  }
-
-  .block-actions :global(.site-cta) {
-    margin: 0;
-    font-size: var(--size-base);
   }
 </style>

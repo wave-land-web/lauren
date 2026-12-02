@@ -1,0 +1,318 @@
+---
+/**
+ * The design system on one page: every token and every shared piece from
+ * src/styles/global.css, drawn with the real thing. Not in the menu, the site
+ * map or search results. Check it after changing global.css.
+ */
+import Block from '../components/Block.astro'
+import OpenCard from '../components/OpenCard.astro'
+import Navigation from '../components/sections/Navigation.astro'
+import Layout from '../layouts/Layout.astro'
+
+const white = '#fffafa'
+
+// WCAG contrast between two hex colors
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+const contrast = (a: string, b: string) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return ((hi + 0.05) / (lo + 0.05)).toFixed(1)
+}
+
+// Colors that carry white text, or are used as text on the page
+const colors = [
+  { token: '--color-black', hex: '#000000', use: 'Text, outlines, a card under the pointer' },
+  { token: '--color-blue', hex: '#4e74a1', use: 'The hero, banners, blocks' },
+  { token: '--color-blue-deep', hex: '#00264d', use: "The RESET Lab logo's own blue" },
+  { token: '--color-green', hex: '#283700', use: 'Teaching' },
+  { token: '--color-purple', hex: '#5f688f', use: 'Commitments, advising' },
+  { token: '--color-pink', hex: '#d02f6b', use: 'Actions, links, the current page or tab' },
+  { token: '--color-pink-deep', hex: '#ba0038', use: 'Hover' },
+  { token: '--color-green-light', hex: '#597600', use: 'One hero tag' },
+  { token: '--color-grey-text', hex: '#6b6b6b', use: 'Quiet text' },
+]
+
+// Backgrounds and decoration: no white text on these
+const quiet = [
+  { token: '--color-white', use: 'The page' },
+  { token: '--color-grey', use: 'Tabs, placeholders' },
+  { token: '--color-grey-dark', use: 'A tab under the pointer' },
+  { token: '--color-pink-light', use: 'Decoration only' },
+]
+
+const sizes = [
+  { token: '--text-3xl', use: 'Page titles', cls: 'text-display' },
+  { token: '--text-2xl', use: 'Section titles', cls: 'text-title' },
+  { token: '--text-xl', use: 'The site name, the phone menu', cls: 'text-title', style: 'font-size: var(--text-xl)' },
+  { token: '--text-lg', use: 'Headings, opening lines, buttons', cls: 'text-heading' },
+  { token: '--text-md', use: 'Body', cls: '' },
+  { token: '--text-sm', use: 'The menu, small print', cls: 'text-small' },
+  { token: '--text-xs', use: 'Labels', cls: 'text-label' },
+]
+
+const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
+---
+
+<Layout
+  title="Design system · Lauren Vogelstein"
+  description="The colors, type, spacing and shared pieces this site is built from."
+  noindex
+>
+  <header>
+    <Navigation />
+  </header>
+  <main id="content" class="ds section wide">
+    <h1 class="text-title">Design system</h1>
+    <p class="text-lead">
+      Everything the site is built from, drawn with the real thing. The values live in
+      <code>src/styles/global.css</code>; change one there and it changes here and everywhere.
+    </p>
+
+    <section>
+      <h2 class="text-heading">Color</h2>
+      <p>
+        Each of these carries white text, or is used as text on the page. The number is its
+        contrast with the page white; 4.5 or more passes WCAG AA.
+      </p>
+      <ul class="swatches">
+        {
+          colors.map(({ token, hex, use }) => (
+            <li>
+              <div class="swatch" style={`background: var(${token})`}>
+                {contrast(hex, white)}
+              </div>
+              <code>{token}</code>
+              <span class="text-small">{use}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p>Backgrounds and decoration. No white text on these, and never as text.</p>
+      <ul class="swatches">
+        {
+          quiet.map(({ token, use }) => (
+            <li>
+              <div class="swatch quiet" style={`background: var(${token})`} />
+              <code>{token}</code>
+              <span class="text-small">{use}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="text-heading">Text</h2>
+      <p>
+        One typeface, Cooper, in Light and Bold. Seven sizes; the larger ones grow with the
+        screen.
+      </p>
+      <ul class="rows">
+        {
+          sizes.map(({ token, use, cls, style }) => (
+            <li>
+              <span class={cls} style={style}>
+                {cls === 'text-label' ? 'Childhood' : 'Embodied learning'}
+              </span>
+              <span class="text-small">
+                <code>{token}</code> {use}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="text-lead">
+        A lead: the opening line of a page or a section, a size up from the text that follows it.
+      </p>
+      <p>
+        Body text, with <strong>real bold</strong> and <a href="#content">a link</a>. Links are
+        colored and underlined, so they never rely on color alone.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="text-heading">Buttons</h2>
+      <p>One button, a second for the action beside it, and a small size for inside blocks.</p>
+      <div class="actions start">
+        <a class="button" href="#content">Main action</a>
+        <a class="button secondary" href="#content">Second action</a>
+        <a class="button small" href="#content">Small</a>
+        <a class="button secondary small" href="#content">Small second</a>
+        <button class="icon-button" aria-label="Round icon button">
+          <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M7.5 18h21M18 7.5 28.5 18 18 28.5"></path>
+          </svg>
+        </button>
+      </div>
+      <p>Tabs and filters: one of a set, pink when chosen.</p>
+      <div class="actions start">
+        <button class="chip text-label" aria-pressed="true">Chosen</button>
+        <button class="chip text-label" aria-pressed="false">Not chosen</button>
+        <button class="chip text-label" aria-pressed="false">Another</button>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-heading">Surfaces and cards</h2>
+      <p>
+        A surface is a block of color with white text. Links and keyboard focus inside it turn
+        white by themselves.
+      </p>
+      <div class="grid">
+        <Block title="Blue" color="blue">
+          <p>The default surface, with <a href="#content">a link</a>.</p>
+          <a slot="actions" class="button secondary small" href="#content">Action</a>
+        </Block>
+        <Block title="Green" color="green">
+          <p>Teaching, with <a href="#content">a link</a>.</p>
+          <a slot="actions" class="button secondary small" href="#content">Action</a>
+        </Block>
+        <Block title="Purple" color="purple">
+          <p>Commitments and advising, with <a href="#content">a link</a>.</p>
+          <a slot="actions" class="button secondary small" href="#content">Action</a>
+        </Block>
+      </div>
+      <p>
+        A card is an outlined box. One that opens a page or a project turns black under the pointer
+        or the keyboard, and its arrow leans forward.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>A card</h3>
+          <p>For a group of facts, like a position on the CV.</p>
+        </div>
+        <OpenCard href="#content" title="A card that opens" description="The whole card is the target." />
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-heading">Space and shape</h2>
+      <ul class="rows">
+        {
+          spaces.map((name) => (
+            <li>
+              <div class="bar" style={`width: var(--space-${name})`} />
+              <code>--space-{name}</code>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="actions start">
+        <div class="shape" style="border-radius: var(--radius-sm)"><code>--radius-sm</code></div>
+        <div class="shape" style="border-radius: var(--radius-card)"><code>--radius-card</code></div>
+        <div class="shape" style="border-radius: var(--radius-pill)"><code>--radius-pill</code></div>
+        <div class="shape" style="box-shadow: var(--shadow); border-color: transparent">
+          <code>--shadow</code>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-heading">Motion</h2>
+      <p>
+        Motion answers something you did: a hover, a press, a tab opening, a page changing. Pages
+        fade into one another while the menu holds still. The only thing that moves by itself is
+        the home page's opening. All of it switches off for people who ask for less motion.
+      </p>
+      <ul class="rows">
+        <li><code>--transition</code> <span class="text-small">0.3s. Hovers, presses, fades.</span></li>
+        <li>
+          <code>--transition-slow</code>
+          <span class="text-small">0.8s. The hero, the menu bar, a photo drawing closer.</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .ds {
+    padding-top: calc(var(--nav-height) + var(--space-xl));
+  }
+
+  .ds > .text-lead {
+    max-width: var(--width-text);
+    margin-top: var(--space-sm);
+  }
+
+  section {
+    display: grid;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: var(--border);
+  }
+
+  section > p {
+    max-width: var(--width-text);
+  }
+
+  code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: var(--text-xs);
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: var(--space-md);
+  }
+
+  .swatches li {
+    display: grid;
+    gap: var(--space-2xs);
+    line-height: var(--leading-tight);
+  }
+
+  .swatch {
+    display: grid;
+    place-items: center;
+    height: var(--icon-lg);
+    font-weight: var(--weight-bold);
+    color: var(--color-white);
+    border-radius: var(--radius-sm);
+  }
+
+  .swatch.quiet {
+    border: var(--border);
+  }
+
+  .rows {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .rows li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-md);
+  }
+
+  .bar {
+    height: var(--space-sm);
+    background: var(--color-pink);
+  }
+
+  .actions.start {
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .shape {
+    display: grid;
+    place-items: center;
+    padding: var(--space-md);
+    border: var(--border);
+  }
+</style>

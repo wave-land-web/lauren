@@ -5,8 +5,8 @@ import { email } from '../../site'
 import Block from '../Block.astro'
 ---
 
-<section class="lab site-section">
-  <div class="part logo">
+<section class="lab section narrow">
+  <div class="part logo surface deep">
     <Picture
       src={logo}
       formats={['avif', 'webp']}
@@ -17,17 +17,17 @@ import Block from '../Block.astro'
   </div>
 
   <div class="part">
-    <h2>Goals</h2>
+    <h2 class="text-heading text-center">Goals</h2>
     <p class="to-come">To come from Lauren: a short summary of the lab's goals.</p>
   </div>
 
   <div class="part">
-    <h2>2026-2027</h2>
+    <h2 class="text-heading text-center">2026-2027</h2>
     <p class="to-come">To come from Lauren: what the lab is doing this year.</p>
   </div>
 
   <div class="part">
-    <h2>Students</h2>
+    <h2 class="text-heading text-center">Students</h2>
     <p class="to-come">To come from Lauren: a photo and a short bio for each student in the lab.</p>
   </div>
 
@@ -38,38 +38,26 @@ import Block from '../Block.astro'
         at Teachers College.
       </p>
       <p class="to-come">To come from Lauren: what prospective doctoral students should know.</p>
-      <a slot="actions" class="site-cta secondary" href={`mailto:${email}`}>Email me</a>
+      <a slot="actions" class="button secondary small" href={`mailto:${email}`}>Email me</a>
     </Block>
   </div>
 </section>
 
 <style>
-  .lab {
-    max-width: var(--measure);
-    margin: auto;
-  }
-
   .part:not(:last-child) {
     margin-bottom: var(--space-xl);
   }
 
-  /* Headings as on Commitments: small, bold, centered over what they introduce */
+  /* Headings as on Commitments: centered over what they introduce */
   .part > h2 {
-    padding: var(--space-card);
-    font-size: var(--size-lg);
-    text-align: center;
-  }
-
-  .part p {
-    font-size: var(--size-md);
+    padding: 0 var(--space-sm) var(--space-md);
   }
 
   /* The logo's own blue, carried out to the edges of a card */
   .logo {
     padding: var(--space-card);
-    background-color: var(--color-blue-deep);
     border-radius: var(--radius-card);
-    box-shadow: var(--box-shadow-normal);
+    box-shadow: var(--shadow);
   }
 
   .logo img {
@@ -79,7 +67,6 @@ import Block from '../Block.astro'
   /* Stands in for content that hasn't arrived. Remove with the last one. */
   .to-come {
     padding: var(--space-card);
-    font-size: var(--size-base) !important;
     text-align: center;
     color: var(--color-grey-text);
     background-color: var(--color-grey);

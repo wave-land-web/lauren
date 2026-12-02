@@ -1,85 +1,63 @@
 ---
+/**
+ * The banner a page opens with: its title over a black and white photo (or the
+ * plain blue), coming to a point at the bottom.
+ */
 export interface Props {
   title: string
   imageUrl?: string
-  isArrow?: boolean
+  /** A line under the title */
   description?: string
-  /** The banner is the page's title (an h1), and sits under the fixed menu */
-  isPageTitle?: boolean
 }
 
-const { title, imageUrl, isArrow, description, isPageTitle } = Astro.props
-const Heading = isPageTitle ? 'h1' : 'h2'
+const { title, imageUrl, description } = Astro.props
 ---
 
-<div
-  id={title.toLowerCase()}
-  class:list={['divider', { arrow: isArrow, 'page-title': isPageTitle }]}
-  style={imageUrl && `background-image: url(${imageUrl});`}
->
-  {imageUrl && <div class="scrim" />}
-  <Heading class="title">{title}</Heading>
-  {description && <p>{description}</p>}
+<div class="banner surface" style={imageUrl && `background-image: url(${imageUrl});`}>
+  {imageUrl && <div class="shade" />}
+  <h1 class="title">{title}</h1>
+  {description && <p class="text-lead">{description}</p>}
 </div>
 
 <style>
-  .divider {
+  .banner {
     position: relative;
     z-index: -1;
-    min-height: 50vh;
-    padding: 0 var(--gutter);
-    background-color: var(--color-blue);
-    background-size: cover;
-    background-position: center;
-    background-attachment: scroll;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: var(--color-white);
+    min-height: calc(50vh + var(--nav-height));
+    padding: var(--nav-height) var(--gutter) 0; /* clears the fixed menu */
+    text-align: center;
+    background-position: center;
+    background-size: cover;
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
   }
 
   /* The photo stays put while the page scrolls: wide screens only, and only
      for people who haven't asked for less motion */
   @media (min-device-width: 1367px) and (prefers-reduced-motion: no-preference) {
-    .divider {
+    .banner {
       background-attachment: fixed;
     }
   }
 
-  .arrow {
-    clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
-  }
-
-  /* Clears the fixed menu */
-  .page-title {
-    padding-top: var(--nav-height);
-  }
-
   /* Darkens a photo so the white type reads. The plain blue doesn't need it. */
-  .scrim {
+  .shade {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     z-index: -1;
-    width: 100%;
-    height: 100%;
-    background: var(--color-black);
-    opacity: 0.2;
+    background: var(--color-shade);
   }
 
   .title {
-    font-size: var(--size-page-title);
-    text-align: center;
-    text-shadow: var(--text-shadow-title);
-    color: var(--color-white);
+    text-shadow: var(--shadow-title);
   }
 
   p {
     max-width: 700px;
     padding: var(--space-sm);
-    font-size: var(--size-block-title);
-    text-align: center;
-    text-shadow: var(--text-shadow-body);
+    text-shadow: var(--shadow-text);
   }
 </style>

@@ -22,13 +22,7 @@ const next = nextAfter(href)
     <Navigation />
   </header>
   <main id="content">
-    <SectionDivider
-      title={label}
-      imageUrl={banner?.src}
-      description={lede}
-      isArrow={true}
-      isPageTitle={true}
-    />
+    <SectionDivider title={label} imageUrl={banner?.src} description={lede} />
     <slot />
     {next && <PageEnd next={next} />}
   </main>

@@ -14,53 +14,38 @@ const { title, image, alt, headingLevel } = Astro.props
 const Title = headingLevel ? (`h${headingLevel}` as const) : 'p'
 ---
 
-<div class="card">
-  <Title class="card-title">{title}</Title>
+<div class="image-card surface">
+  <Title class="image-card-title text-title">{title}</Title>
   <Picture src={image} formats={['avif', 'webp']} alt={alt} />
 </div>
 
 <style>
-  img {
-    height: auto;
-  }
-
-  .card {
+  /* A cut-out photo standing on a block of blue, its title across the middle */
+  .image-card {
     position: relative;
-    margin-bottom: var(--space-lg);
-    width: 100%;
     height: clamp(200px, 50vw, 275px);
-    background-color: var(--color-blue);
+    margin-bottom: var(--space-lg);
     border-radius: var(--radius-card);
-    box-shadow: var(--box-shadow-normal);
+    box-shadow: var(--shadow);
   }
 
-  .card-title {
+  .image-card-title {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
     z-index: 1;
-    font-size: var(--size-xl);
-    line-height: normal;
-    font-family: var(--font-cooper-bold);
-    text-transform: uppercase;
-    text-shadow: var(--text-shadow-title);
     text-align: center;
-    color: var(--color-white);
+    text-shadow: var(--shadow-title);
+    text-transform: uppercase;
+    transform: translate(-50%, -50%);
   }
 
-  @media (min-width: 1024px) {
-    .card-title {
-      font-size: var(--size-xxl);
-    }
-  }
-
-  .card img {
+  .image-card img {
     position: absolute;
     bottom: 0;
     left: 50%;
     max-width: clamp(200px, 50vw, 275px);
+    filter: drop-shadow(var(--shadow));
     transform: translateX(-50%);
-    filter: drop-shadow(var(--box-shadow-normal));
   }
 </style>

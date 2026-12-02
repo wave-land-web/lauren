@@ -15,15 +15,11 @@ const { next } = Astro.props
 const photo = next.image && (await getImage({ src: next.image }))
 ---
 
-<aside
-  class="page-end"
-  aria-label="Next page"
-  style={photo && `background-image: url(${photo.src});`}
->
-  {photo && <div class="scrim" />}
-  <p class="label">Next</p>
-  <h2 class="title">{next.label}</h2>
-  <a class="site-cta" href={next.href}>Go to {next.label}</a>
+<aside class="page-end surface" aria-label="Next page">
+  {photo && <div class="photo" style={`background-image: url(${photo.src});`} />}
+  <p class="text-lead">Next</p>
+  <h2 class="text-display">{next.label}</h2>
+  <a class="button" href={next.href}>Go to {next.label}</a>
 </aside>
 
 <style>
@@ -37,48 +33,62 @@ const photo = next.image && (await getImage({ src: next.image }))
     align-items: center;
     justify-content: center;
     gap: var(--space-xs);
-    min-height: 40vh;
+    min-height: calc(40vh + var(--notch) + 2 * var(--space-xl));
     padding: calc(var(--notch) + var(--space-xl)) var(--gutter) var(--space-xl);
-    color: var(--color-white);
-    background-color: var(--color-blue);
-    background-size: cover;
-    background-position: center;
+    text-align: center;
 
-    /* The page above comes to a point, the way each section's banner does */
+    /* Keeps the photo inside the banner when it grows */
+    overflow: hidden;
+
+    /* The page above comes to a point, the way each page's banner does */
     clip-path: polygon(0 0, 50% var(--notch), 100% 0, 100% 100%, 0 100%);
   }
 
-  /* Darkens a photo so the white type reads. The plain blue doesn't need it. */
-  .scrim {
+  /* The next page's photo, darkened so the white type reads. It draws a
+     little closer while you point at the banner. */
+  .photo {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--color-black);
-    opacity: 0.3;
+    background-position: center;
+    background-size: cover;
+    transition: transform var(--transition-slow);
   }
 
-  .label {
-    font-size: var(--size-block-title);
-    text-shadow: var(--text-shadow-body);
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-shade);
   }
 
-  .title {
+  .page-end:hover .photo {
+    transform: scale(1.03);
+  }
+
+  p {
+    text-shadow: var(--shadow-text);
+  }
+
+  h2 {
     margin-bottom: var(--space-sm);
-    font-size: var(--size-page-title);
-    line-height: 1.1;
-    text-align: center;
-    text-shadow: var(--text-shadow-title);
-    color: var(--color-white);
+    text-shadow: var(--shadow-title);
   }
 
-  /* The whole banner is the link's target */
-  .site-cta::after {
+  /* The whole banner is the link's target. The button doesn't give when
+     pressed here: a transform would shrink that target to the button itself
+     mid-click. */
+  .button::after {
     content: '';
     position: absolute;
     inset: 0;
   }
 
-  .page-end:hover .site-cta {
-    background: var(--color-pink-deep);
+  .button:active {
+    transform: none;
+  }
+
+  .page-end:hover .button {
+    background-color: var(--color-pink-deep);
   }
 </style>
