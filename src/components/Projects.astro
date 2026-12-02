@@ -1,4 +1,5 @@
 ---
+import { Icon } from 'astro-icon/components'
 import OpenCard from './OpenCard.astro'
 
 const projectData = [
@@ -754,14 +755,13 @@ const projectData = [
 <div class="projects">
   <h2>Projects</h2>
   <div class="filters" role="group" aria-label="Show projects">
-    <button class="tab chip text-label" data-type="all" aria-pressed="true">All</button>
-    <button class="tab chip text-label" data-type="current" aria-pressed="false">Current</button>
-    <button class="tab chip text-label" data-type="previous" aria-pressed="false">Previous</button>
+    <button class="filter chip text-label" data-type="all" aria-pressed="true">All</button>
+    <button class="filter chip text-label" data-type="current" aria-pressed="false">Current</button>
+    <button class="filter chip text-label" data-type="previous" aria-pressed="false">Previous</button>
   </div>
 
   <div class="project-container">
     {
-      // Build project cards
       projectData.map(({ id, type, title, description }) => (
         <OpenCard
           class="project active"
@@ -773,29 +773,18 @@ const projectData = [
         />
       ))
     }
-
-    <dialog class="modal-info card" aria-label="Project details">
-      <button class="close icon-button" aria-label="Close project">
-        <!-- TODO: why isn't this working? -->
-        <!-- <Icon name="close" /> -->
-        <svg
-          aria-hidden="true"
-          width="159"
-          height="184"
-          viewBox="0 0 159 184"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          ><path d="M15 15L143.269 168.451" stroke-width="10" stroke-linecap="round"></path><path
-            d="M15 168.455L143.263 15"
-            stroke-width="10"
-            stroke-linecap="round"></path></svg
-        >
-      </button>
-      <div class="modal-html" tabindex="-1">
-        <!-- Modal content goes here -->
-      </div>
-    </dialog>
   </div>
+
+  <!-- One dialog for every project: the script fills it with the one opened.
+       A native modal <dialog>: the browser keeps focus inside, closes it on
+       Escape, hands focus back to the card, and the form closes it without
+       script. -->
+  <dialog class="project-dialog card" aria-label="Project details">
+    <form method="dialog">
+      <button class="close icon-button" aria-label="Close project"><Icon name="close" /></button>
+    </form>
+    <div class="project-details" tabindex="-1"></div>
+  </dialog>
 </div>
 
 <style>
@@ -815,6 +804,12 @@ const projectData = [
     gap: var(--space-lg);
   }
 
+  @media (min-width: 768px) {
+    .project-container {
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    }
+  }
+
   /* The filters show and hide the cards; one that's shown fades in */
   .project-container :global(.project) {
     display: none;
@@ -825,97 +820,103 @@ const projectData = [
     animation: fade-in var(--transition);
   }
 
-  @media (min-width: 768px) {
-    .project-container {
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  /* The dialog: a .card in the middle of the screen, over a shaded, blurred
+     page. It fades in rising a little, and leaves the same way, quicker. */
+  .project-dialog {
+    --fade: var(--duration-fast) var(--ease);
+
+    width: 100%;
+    max-width: min(40rem, 100% - 2 * var(--gutter));
+    max-height: 90%;
+    opacity: 0;
+    translate: 0 var(--space-sm);
+    transition:
+      opacity var(--fade),
+      translate var(--fade);
+  }
+
+  .project-dialog::backdrop {
+    background: var(--color-shade);
+    -webkit-backdrop-filter: saturate(180%) blur(5px);
+    backdrop-filter: saturate(180%) blur(5px);
+    opacity: 0;
+    transition: opacity var(--fade);
+  }
+
+  .project-dialog[open] {
+    --fade: var(--transition);
+  }
+
+  .project-dialog[open],
+  .project-dialog[open]::backdrop {
+    opacity: 1;
+    translate: 0;
+  }
+
+  /* Where it starts from each time it opens */
+  @starting-style {
+    .project-dialog[open],
+    .project-dialog[open]::backdrop {
+      opacity: 0;
+    }
+
+    .project-dialog[open] {
+      translate: 0 var(--space-sm);
     }
   }
-</style>
 
-<style is:inline>
-  /* A project, opened: a .card in the middle of the screen. Global, because
-     its content is written in by script. */
-
-  .modal-info {
-    /* A <dialog> for its focus handling. These reset the browser's dialog
-       styles; it stays rendered while closed so it can fade in and out. */
-    position: fixed;
-    top: 50%;
-    right: var(--gutter);
-    bottom: auto;
-    left: var(--gutter);
-    z-index: -100;
-    display: block;
-    width: auto;
-    max-width: 40rem;
-    height: auto;
-    max-height: 90%;
-    margin: 0 auto;
-    overflow: auto;
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-45%);
-    transition:
-      opacity var(--transition),
-      transform var(--transition),
-      visibility var(--transition);
+  /* Closing: stay on screen, on top, until the fade has finished. Browsers
+     that can't keep it on top (no `overlay`) close it at once instead. */
+  @supports (overlay: auto) {
+    .project-dialog,
+    .project-dialog::backdrop {
+      transition:
+        opacity var(--fade),
+        translate var(--fade),
+        overlay var(--fade) allow-discrete,
+        display var(--fade) allow-discrete;
+    }
   }
 
-  /* It fades in, rising a little */
-  .modal-info.active {
-    z-index: 1000;
-    visibility: visible;
-    opacity: 1;
-    transform: translateY(-50%);
-
-    /* Visible from the first frame, so focus can move in as it opens */
-    transition:
-      opacity var(--transition),
-      transform var(--transition),
-      visibility 0s;
-  }
-
-  /* The page overlay (body::after) is the backdrop */
-  .modal-info::backdrop {
-    background: transparent;
-  }
-
-  .modal-info .close {
+  .close {
     position: absolute;
     top: var(--space-md);
     right: var(--space-md);
   }
 
-  .modal-info .close svg {
+  .close :global(svg) {
     width: 1rem;
     height: 1rem;
+    stroke-linecap: round;
+    stroke-width: 10;
   }
 
-  .modal-info .close:hover {
+  .close:hover {
     color: var(--color-white);
     background-color: var(--color-black);
   }
 
-  .modal-html {
+  /* The project's write-up arrives as HTML from the script */
+  .project-details {
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
     overflow-wrap: break-word;
   }
 
-  /* Where focus lands when the modal opens: a starting point, not a control */
-  .modal-html:focus {
+  /* Where focus lands when the dialog opens: a starting point, not a control */
+  .project-details:focus {
     outline: none;
   }
 
   /* Clear of the close button */
-  .modal-html h2 {
+  .project-details :global(h2) {
     min-height: 3rem;
     padding-right: calc(3rem + var(--space-sm));
     font-size: var(--text-lg);
   }
 
-  .modal-html .links {
+  .project-details :global(.links) {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xs) var(--space-sm);
@@ -923,85 +924,44 @@ const projectData = [
 </style>
 
 <script define:vars={{ projectData }}>
-  const body = document.querySelector('body')
-  const tabs = document.querySelectorAll('.tab')
+  const filters = document.querySelectorAll('.filter')
   const projects = document.querySelectorAll('.project')
-  const modalInfo = document.querySelector('.modal-info')
-  const modalHtml = document.querySelector('.modal-html')
-  const modalClose = document.querySelector('.modal-info .close')
+  const dialog = document.querySelector('.project-dialog')
+  const details = document.querySelector('.project-details')
 
-  /**
-   * On tab click, show/hide projects based on tab type
-   * @param {Event} e
-   */
-  function handleTabClick(e) {
-    const eventTarget = e.target
-    const tabName = eventTarget.getAttribute('data-type')
+  // A filter shows the projects of its type
+  filters.forEach((filter) => {
+    filter.addEventListener('click', () => {
+      const type = filter.dataset.type
 
-    tabs.forEach((tab) => tab.setAttribute('aria-pressed', `${tab === eventTarget}`))
-
-    projects.forEach((project) => {
-      const projectName = project.getAttribute('data-type')
-
-      project.classList.remove('active')
-
-      if (projectName === tabName || tabName === 'all') {
-        project.classList.add('active')
-      }
+      filters.forEach((other) => other.setAttribute('aria-pressed', `${other === filter}`))
+      projects.forEach((project) => {
+        project.classList.toggle('active', type === 'all' || project.dataset.type === type)
+      })
     })
-  }
+  })
 
-  /**
-   * On project click, show modal with project details. showModal() keeps
-   * focus inside the modal until it closes; focus starts at the content.
-   * @param {Event} e
-   */
-  function handleProjectClick(e) {
-    const projectId = e.target.closest('div[data-id]')?.getAttribute('data-id')
-    const project = projectData.find((project) => project.id === projectId)
+  // A card opens its project in the dialog, starting from the top
+  projects.forEach((card) => {
+    card.addEventListener('click', () => {
+      const project = projectData.find((project) => project.id === card.dataset.id)
+      if (!project?.modalHtml) return
 
-    if (!project?.modalHtml) return
+      details.innerHTML = project.modalHtml
+      dialog.setAttribute('aria-label', project.title)
+      dialog.showModal()
+      dialog.scrollTop = 0
+      details.focus({ preventScroll: true })
+    })
+  })
 
-    modalHtml.innerHTML = project.modalHtml
-    modalInfo?.setAttribute('aria-label', project.title)
-    modalInfo?.classList.add('active')
+  // A click on the shaded page around the dialog closes it. Such a click lands
+  // on the dialog itself, outside its box; it only counts if the press started
+  // there too, so dragging a text selection past the edge doesn't close it.
+  const isOutside = (event) => {
+    if (event.target !== dialog) return false
 
-    body?.setAttribute('data-overlay-displayed', 'true')
-
-    if (!modalInfo?.open) {
-      modalInfo?.showModal()
-      modalHtml?.focus({ preventScroll: true })
-    }
-  }
-
-  /**
-   * Close project modal. close() hands focus back to the project's button.
-   */
-  function handleCloseProject() {
-    if (!modalInfo?.classList.contains('active')) return
-
-    modalInfo.classList.remove('active')
-    body?.setAttribute('data-overlay-displayed', 'false')
-
-    if (modalInfo.open) modalInfo.close()
-  }
-
-  // Event Listeners
-  tabs.forEach((tab) => tab.addEventListener('click', handleTabClick))
-  projects.forEach((cta) => cta.addEventListener('click', handleProjectClick))
-  modalClose?.addEventListener('click', handleCloseProject)
-
-  // Escape closes a dialog natively; keep the page state in step
-  modalInfo?.addEventListener('close', handleCloseProject)
-
-  /**
-   * Whether a pointer event on the modal landed on the overlay around its box
-   * @param {MouseEvent} event
-   */
-  function isOutsideProject(event) {
-    if (event.target !== modalInfo) return false
-
-    const box = modalInfo.getBoundingClientRect()
+    const box = dialog.getBoundingClientRect()
 
     return (
       event.clientX < box.left ||
@@ -1011,19 +971,14 @@ const projectData = [
     )
   }
 
-  // A click on the overlay lands on the dialog itself, outside its box. It
-  // only closes the modal if the press started there too, so dragging a text
-  // selection past the edge doesn't.
-  let pressedOutsideProject = false
+  let pressedOutside = false
 
-  modalInfo?.addEventListener('pointerdown', (event) => {
-    pressedOutsideProject = isOutsideProject(event)
+  dialog.addEventListener('pointerdown', (event) => {
+    pressedOutside = isOutside(event)
   })
-  modalInfo?.addEventListener('click', (event) => {
-    if (pressedOutsideProject && isOutsideProject(event)) {
-      handleCloseProject()
-    }
+  dialog.addEventListener('click', (event) => {
+    if (pressedOutside && isOutside(event)) dialog.close()
 
-    pressedOutsideProject = false
+    pressedOutside = false
   })
 </script>

@@ -27,7 +27,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     role="tabpanel"
     id="childhood"
     aria-labelledby="tab-childhood"
-    tabindex="0" data-active
+    tabindex="-1" data-active
   >
     <ImageCard
       title="Childhood"
@@ -50,7 +50,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     role="tabpanel"
     id="college"
     aria-labelledby="tab-college"
-    tabindex="0"
+    tabindex="-1"
   >
     <ImageCard
       title="College"
@@ -84,7 +84,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     role="tabpanel"
     id="teaching"
     aria-labelledby="tab-teaching"
-    tabindex="0"
+    tabindex="-1"
   >
     <ImageCard
       title="Teaching"
@@ -109,7 +109,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     role="tabpanel"
     id="graduate-school"
     aria-labelledby="tab-graduate-school"
-    tabindex="0"
+    tabindex="-1"
   >
     <ImageCard
       title="Graduate School"
@@ -140,7 +140,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     role="tabpanel"
     id="postdoctoral"
     aria-labelledby="tab-postdoctoral"
-    tabindex="0"
+    tabindex="-1"
   >
     <ImageCard
       title="Postdoctoral"
@@ -238,7 +238,8 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     animation: fade-in var(--transition);
   }
 
-  /* The chapter is focused when "Next" opens it, to carry on reading from its top */
+  /* The chapter is focused when "Next" opens it, to carry on reading from its
+     top. Only the script can focus it (tabindex -1), so no ring is lost. */
   .chapter:focus {
     outline: none;
   }
@@ -272,6 +273,11 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     chapters.forEach((chapter) => chapter.toggleAttribute('data-active', chapter.id === id))
     history.replaceState(null, '', `#${id}`)
 
+    // Scrolling to a chapter stops at the tabs above it, whether this script
+    // does the scrolling or the browser does, following a link to the chapter
+    const tabsAbove = chapter.getBoundingClientRect().top - tabList!.getBoundingClientRect().top
+    chapter.style.scrollMarginTop = `${tabsAbove}px`
+
     return chapter
   }
 
@@ -299,14 +305,14 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
   document.querySelectorAll<HTMLElement>('.chapter [data-chapter]').forEach((button) => {
     button.addEventListener('click', () => {
       const chapter = openChapter(button.dataset.chapter!)
-      tabList?.scrollIntoView()
+      chapter?.scrollIntoView()
       chapter?.focus({ preventScroll: true })
     })
   })
 
   // A link to a chapter (/about/#college) opens it, on arrival or while here
   function openChapterInAddress() {
-    if (openChapter(location.hash.slice(1))) tabList?.scrollIntoView()
+    openChapter(location.hash.slice(1))?.scrollIntoView()
   }
 
   openChapterInAddress()

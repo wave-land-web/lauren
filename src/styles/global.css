@@ -109,7 +109,7 @@
   --radius-round: 50%;
   --border: 1px solid var(--color-black);
   --focus-ring: 3px;
-  --tap: 2.75rem; /* the smallest thing you can press */
+  --tap: 2.75rem; /* the least height of anything pressed with a finger */
 
   --icon-sm: 1.5rem;
   --icon-md: 2rem;
@@ -122,6 +122,7 @@
 
   /* Motion */
   --duration: 0.3s;
+  --duration-fast: 0.15s; /* leaving is quicker than arriving */
   --duration-slow: 0.8s;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, -0.26, 0.28, 1.25);
@@ -216,28 +217,9 @@ button {
   outline-offset: var(--focus-ring);
 }
 
-/* The page behind an open dialog or the phone menu */
-body[data-overlay-displayed='true'] {
+/* The page holds still behind an open dialog or the phone menu */
+body:has(dialog[open], .hamburger[aria-expanded='true']) {
   overflow: hidden;
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  visibility: hidden;
-  opacity: 0;
-  background: var(--color-shade);
-  transition:
-    opacity var(--transition),
-    visibility var(--transition);
-}
-
-body[data-overlay-displayed='true']::after {
-  visibility: visible;
-  opacity: 1;
-  -webkit-backdrop-filter: saturate(180%) blur(5px);
-  backdrop-filter: saturate(180%) blur(5px);
 }
 
 /* ------------------------------------------------------------------ 3. Text */
@@ -428,6 +410,13 @@ a:hover {
     color var(--transition),
     background-color var(--transition),
     box-shadow var(--transition);
+}
+
+/* Under a finger it grows to the press size */
+@media (pointer: coarse) {
+  .chip {
+    min-height: var(--tap);
+  }
 }
 
 .chip:hover {

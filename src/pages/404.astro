@@ -18,7 +18,9 @@ import Layout from '../layouts/Layout.astro'
 </Layout>
 
 <style>
+  /* No banner on this page, so the content clears the fixed menu itself */
   .not-found {
+    padding-top: calc(var(--nav-height) + var(--space-xl));
     display: flex;
     flex-direction: column;
     justify-content: center;

@@ -28,7 +28,10 @@ const { title, imageUrl, description } = Astro.props
     align-items: center;
     justify-content: center;
     min-height: calc(50vh + var(--nav-height));
-    padding: var(--nav-height) var(--gutter) 0; /* clears the fixed menu */
+
+    /* Clear of the fixed menu above, and of the point below, which cuts a
+       fifth of the banner's height off at the sides */
+    padding: var(--nav-height) var(--gutter) calc((50vh + var(--nav-height)) / 5);
     text-align: center;
     background-position: center;
     background-size: cover;
