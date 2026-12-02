@@ -62,7 +62,7 @@
   */
   --color-black: #000000;
   --color-white: #fffafa;
-  --color-white-transparent: #ffffff50;
+  --color-white-frosted: #fffafae6; /* the menu bar once you scroll: mostly solid, so the menu reads over photos and the blue */
   --color-grey: #f5f5f5;
   --color-grey-dark: #e5e5e5;
   --color-grey-text: #6b6b6b;

@@ -109,7 +109,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
   }
 
   nav.scrolled {
-    background-color: var(--color-white-transparent);
+    background-color: var(--color-white-frosted);
     -webkit-backdrop-filter: saturate(180%) blur(5px);
     backdrop-filter: saturate(180%) blur(5px);
     transition: var(--transition-long);
@@ -165,6 +165,13 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
   [data-icon] {
     width: 1.5rem;
     height: 1.5rem;
+  }
+
+  /* Scrolled, the bar takes on a little of whatever is under it. The deeper
+     pink keeps the current page readable over photos and the blue. */
+  nav.scrolled :is(.desktop-items, .desktop-icons) a:hover,
+  nav.scrolled :is(.desktop-items, .desktop-icons) a[aria-current='page'] {
+    color: var(--color-pink-deep);
   }
 
   /* Desktop */
@@ -308,6 +315,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
   /* On the blue menu pink text would vanish, so hover underlines and the page
      you're on is a pink pill, like the open tab on About */
   .mobile-nav a:hover {
+    color: var(--color-white);
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.3em;
