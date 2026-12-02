@@ -5,18 +5,15 @@ import Block from '../Block.astro'
 ---
 
 <section class="currently site-section" id="currently">
+  <h2>Currently</h2>
   <div class="intro">
-    <!-- The About chapters' blue card, made to hold a full photo instead of a cut-out -->
-    <div class="frame">
-      <h2>Currently</h2>
-      <Picture
-        src={currentlyImage}
-        formats={['avif', 'webp']}
-        widths={[400, 800, 1200, 1600]}
-        sizes="(min-width: 832px) 768px, calc(100vw - 4rem)"
-        alt="A large group of people standing close together and smiling in a seminar room, in front of a projector screen"
-      />
-    </div>
+    <Picture
+      src={currentlyImage}
+      formats={['avif', 'webp']}
+      widths={[400, 800, 1200, 1600]}
+      sizes="(min-width: 1232px) 690px, (min-width: 1024px) 58vw, calc(100vw - 2rem)"
+      alt="A large group of people standing close together and smiling in a seminar room, in front of a projector screen"
+    />
     <p>
       I am an Assistant Professor of Technology, Media, & Learning at Teachers College, Columbia
       University. In this role, I work on my research, teach graduate classes, and advise doctoral
@@ -73,48 +70,39 @@ import Block from '../Block.astro'
     margin: auto;
   }
 
+  h2 {
+    margin-bottom: var(--space-lg);
+  }
+
+  /* Photo, then the opening line. Side by side when there's room. */
   .intro {
-    max-width: var(--measure);
-    margin: 0 auto var(--space-lg);
-    text-align: center;
+    display: grid;
+    gap: var(--space-lg);
+    align-items: center;
+    margin-bottom: var(--space-xl);
+  }
+
+  @media (min-width: 1024px) {
+    .intro {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--space-xl);
+    }
+  }
+
+  .intro img {
+    width: 100%;
+    border-radius: var(--radius-card);
+    box-shadow: var(--box-shadow-normal);
   }
 
   .intro p {
     font-size: var(--size-block-title);
   }
 
-  .frame {
-    margin-bottom: var(--space-md);
-    padding: var(--space-sm);
-    background-color: var(--color-blue);
-    border-radius: var(--radius-card);
-    box-shadow: var(--box-shadow-normal);
-  }
-
-  .frame h2 {
-    padding: var(--space-xs) 0 var(--space-sm);
-    font-size: var(--size-xl);
-    line-height: normal;
-    text-transform: uppercase;
-    text-shadow: 2px 2px 0 var(--color-black);
-    color: var(--color-white);
-  }
-
-  @media (min-width: 1024px) {
-    .frame h2 {
-      font-size: var(--size-xxl);
-    }
-  }
-
-  .frame img {
-    width: 100%;
-    border-radius: calc(var(--radius-card) - var(--space-xs));
-  }
-
   /* One role under the other on a phone, side by side when there's room */
   .roles {
     display: grid;
-    gap: var(--space-md);
+    gap: var(--space-lg);
   }
 
   @media (min-width: 1024px) {

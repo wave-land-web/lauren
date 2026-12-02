@@ -52,7 +52,7 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
   }
 
   p {
-    font-size: clamp(var(--size-sm), 5vw, var(--size-base));
+    font-size: var(--size-base);
   }
 
   @media (min-width: 1024px) {
@@ -61,7 +61,7 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
       margin: 0 auto;
       display: flex;
       justify-content: space-evenly;
-      gap: 2rem;
+      gap: var(--space-lg);
     }
   }
 
@@ -96,14 +96,14 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
 
   .info {
     align-self: center;
-    padding: 4rem 2rem;
+    padding: var(--space-xl) var(--space-lg);
     text-align: center;
     background-color: var(--color-white);
   }
 
   @media (min-width: 1024px) {
     .info {
-      padding: 4rem 1rem;
+      padding: var(--space-xl) var(--gutter);
       text-align: left;
       color: var(--color-white);
       background-color: transparent;
@@ -116,7 +116,7 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
   }
 
   .description p:not(:last-of-type) {
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-sm);
     font-size: var(--size-md);
   }
 </style>

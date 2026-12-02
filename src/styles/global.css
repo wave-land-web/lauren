@@ -41,11 +41,13 @@
   --size-block-title: clamp(var(--size-md), 1rem + 1vw, var(--size-lg));
 
   /* Space: small screens first, opening up on larger ones */
+  --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
   --space-sm: 1rem;
-  --space-md: 2rem;
-  --space-lg: clamp(3rem, 8vw, 4rem);
-  --space-xl: clamp(4rem, 10vw, 8rem);
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: clamp(3rem, 8vw, 4rem); /* between the parts of a page */
+  --space-card: clamp(1.25rem, 5vw, 2rem); /* padding inside a card or block */
   --space-section: clamp(3.5rem, 8vw, 6rem); /* above and below a page's content */
 
   /* Shape */
@@ -69,7 +71,6 @@
   --color-navy: #00264d; /* the RESET Lab logo's background */
   --color-green: #283700;
   --color-green-light: #597600;
-  --color-green-pale: #e3e9d2; /* decoration */
   --color-purple: #5f688f;
   --color-purple-wash: #848dad50; /* decoration */
   --color-pink: #d02f6b; /* buttons, active states, links */
@@ -84,7 +85,15 @@
   --transition-normal: 0.3s ease-in-out;
   --transition-long: 1s ease-in-out;
 
+  /* Shadow */
   --box-shadow-normal: 0.25rem 0.25rem 0.5rem var(--color-box-shadow);
+  --text-shadow-title: 2px 2px 0 var(--color-black); /* white titles over photos and color */
+  --text-shadow-body: 1px 1px 0 var(--color-black);
+
+  /*
+    Breakpoints (media queries can't read variables): 640px two columns,
+    768px tablet, 1024px desktop menu and three columns.
+  */
 }
 
 html,
@@ -219,11 +228,11 @@ button {
   top: 0.5rem;
   left: 0.5rem;
   z-index: 3;
-  padding: 0.5rem 1rem;
+  padding: var(--space-xs) var(--space-sm);
   font-family: var(--font-cooper-bold);
   color: var(--color-white);
   background: var(--color-black);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   transform: translateY(-200%);
 }
 
@@ -239,7 +248,7 @@ button {
 .site-cta {
   display: inline-block;
   margin: 0 auto;
-  padding: 1rem 1.5rem;
+  padding: var(--space-sm) var(--space-md);
   font-family: var(--font-cooper-light);
   font-size: var(--size-block-title);
   font-weight: 700;

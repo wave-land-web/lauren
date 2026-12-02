@@ -38,7 +38,7 @@ const photo = next.image && (await getImage({ src: next.image }))
     justify-content: center;
     gap: var(--space-xs);
     min-height: 40vh;
-    padding: calc(var(--notch) + var(--space-lg)) var(--gutter) var(--space-lg);
+    padding: calc(var(--notch) + var(--space-xl)) var(--gutter) var(--space-xl);
     color: var(--color-white);
     background-color: var(--color-blue);
     background-size: cover;
@@ -58,7 +58,7 @@ const photo = next.image && (await getImage({ src: next.image }))
 
   .label {
     font-size: var(--size-block-title);
-    text-shadow: 1px 1px 0 var(--color-black);
+    text-shadow: var(--text-shadow-body);
   }
 
   .title {
@@ -66,7 +66,7 @@ const photo = next.image && (await getImage({ src: next.image }))
     font-size: var(--size-page-title);
     line-height: 1.1;
     text-align: center;
-    text-shadow: 2px 2px 0 var(--color-black);
+    text-shadow: var(--text-shadow-title);
     color: var(--color-white);
   }
 

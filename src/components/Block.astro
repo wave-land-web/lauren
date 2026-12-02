@@ -51,7 +51,7 @@ const Heading = `h${headingLevel}` as const
   /* The notch: the title sits on the page color, cut into the block's corner */
   .block-title {
     align-self: flex-start;
-    padding: var(--space-xs) var(--space-md) var(--space-sm);
+    padding: var(--space-xs) var(--space-card) var(--space-sm);
     font-size: var(--size-block-title);
     line-height: 1.2;
     background-color: var(--color-white);
@@ -59,7 +59,7 @@ const Heading = `h${headingLevel}` as const
   }
 
   .block-body {
-    padding: var(--space-md) var(--space-md) 0;
+    padding: var(--space-card) var(--space-card) 0;
   }
 
   .block-body :global(p:not(:last-child)) {
@@ -80,11 +80,11 @@ const Heading = `h${headingLevel}` as const
     flex-wrap: wrap;
     gap: var(--space-sm);
     margin-top: auto;
-    padding: var(--space-md);
+    padding: var(--space-card);
   }
 
   .block:not(:has(.block-actions)) .block-body {
-    padding-bottom: var(--space-md);
+    padding-bottom: var(--space-card);
   }
 
   .block-actions :global(.site-cta) {

@@ -142,18 +142,16 @@
 
 <style>
   .content {
-    max-width: 800px;
-    margin: 0 auto 4rem;
+    max-width: var(--measure);
+    margin: 0 auto var(--space-xl);
   }
 
-  @media (min-width: 768px) {
-    .content {
-      margin-bottom: 8rem;
-    }
+  .content:last-child {
+    margin-bottom: 0;
   }
 
   .content h2 {
-    padding: 2rem;
+    padding: 0 var(--space-sm) var(--space-md);
     font-size: var(--size-lg);
     text-align: center;
   }
@@ -170,13 +168,13 @@
   }
 
   .content p:not(:last-child) {
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-lg);
   }
 
   .content-body {
-    padding: 2rem;
+    padding: var(--space-card);
     color: var(--color-white);
     background-color: var(--color-purple);
-    border-radius: 1.25rem;
+    border-radius: var(--radius-card);
   }
 </style>

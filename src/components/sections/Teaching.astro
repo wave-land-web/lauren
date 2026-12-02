@@ -57,16 +57,19 @@
 
 <style>
   .content {
-    max-width: 800px;
-    margin: 0 auto 4rem;
+    max-width: var(--measure);
+    margin: 0 auto var(--space-xl);
   }
 
   @media (min-width: 768px) {
     .content {
-      margin-bottom: 8rem;
       background-color: var(--color-green);
-      border-radius: 1.25rem;
+      border-radius: var(--radius-card);
     }
+  }
+
+  .content:last-child {
+    margin-bottom: 0;
   }
 
   .content p {
@@ -76,14 +79,14 @@
   @media (min-width: 768px) {
     .content p {
       text-align: initial;
-      padding: 2rem;
+      padding: var(--space-card);
     }
   }
 
   /* Title text */
 
   .content p:first-of-type {
-    padding: 2rem;
+    padding: var(--space-card);
     font-size: var(--size-lg);
     font-weight: bold;
   }
@@ -92,20 +95,21 @@
     .content p:first-of-type {
       float: left;
       max-width: 375px;
-      margin: 0 2rem 1rem 0;
+      margin: 0 var(--space-lg) var(--space-sm) 0;
       text-align: center;
       background-color: var(--color-white);
-      border-radius: 1rem 0 1rem 0;
+      /* Square where it meets the block's own corner, so no green shows around it */
+      border-radius: 0 0 var(--radius-card) 0;
     }
   }
 
   .content p:nth-child(2) span {
-    border-radius: 1.25rem;
+    border-radius: var(--radius-card);
   }
 
   .content p span {
     display: inline-block;
-    padding: 2rem;
+    padding: var(--space-card);
     font-size: var(--size-md);
     background-color: var(--color-green);
     color: var(--color-white);

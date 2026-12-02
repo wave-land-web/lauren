@@ -33,7 +33,6 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       title="Childhood"
       headingLevel={2}
       image={childhoodImage}
-      theme="blue"
       alt="Lauren as a child in a purple dance costume and ballet slippers, one arm raised"
     />
     <p>
@@ -57,7 +56,6 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       title="College"
       headingLevel={2}
       image={collegeImage}
-      theme="blue"
       alt="Lauren dancing during her college years"
     />
     <p>
@@ -92,7 +90,6 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       title="Teaching"
       headingLevel={2}
       image={teachingImage}
-      theme="blue"
       alt="Lauren wearing a GoPro camera during her dissertation research"
     />
     <p>
@@ -118,7 +115,6 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       title="Graduate School"
       headingLevel={2}
       image={graduateSchoolImage}
-      theme="blue"
       alt="Lauren and her professors at Northwestern University"
     />
     <p>
@@ -150,7 +146,6 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       title="Postdoctoral"
       headingLevel={2}
       image={postdoctoralImage}
-      theme="blue"
       alt="Lauren and three colleagues on either side of a research poster at a conference"
     />
     <p>
@@ -189,29 +184,54 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     text-align: center;
   }
 
-  /* Chapter tabs: grey pills, the open one pink */
+  /* Chapter tabs: grey pills, the open one pink. No pill is ever left on a row
+     by itself: a phone gets two columns with the last pill across both… */
   .chapters {
     position: relative;
     z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: var(--space-xs);
 
     /* Room for the cut-out, which stands taller than its card */
-    margin-bottom: var(--space-lg);
+    margin-bottom: calc(var(--space-xl) + var(--space-md));
   }
 
   .chapters button {
-    padding: var(--space-xs) var(--space-sm);
+    padding: var(--space-xs);
+    font-size: var(--size-sm);
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     color: var(--color-black);
     background-color: var(--color-grey);
     border: none;
     border-radius: var(--radius-sm);
     transition: all var(--transition-normal);
+  }
+
+  .chapters button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* …a wider screen balances the rows, and one row takes over as soon as it
+     fits, even past the reading column */
+  @media (min-width: 640px) {
+    .chapters {
+      display: block;
+      left: 50%;
+      width: max-content;
+      max-width: calc(100vw - 2 * var(--gutter));
+      transform: translateX(-50%);
+      text-wrap: balance;
+    }
+
+    .chapters button {
+      margin: var(--space-2xs);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--size-base);
+      letter-spacing: 2px;
+    }
   }
 
   .chapters button:hover {
@@ -229,7 +249,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
   }
 
   .chapter .site-actions {
-    margin-top: var(--space-lg);
+    margin-top: var(--space-xl);
   }
 
   /* One chapter at a time, fading in as it opens */
