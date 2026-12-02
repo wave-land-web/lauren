@@ -67,8 +67,10 @@
   --color-grey-dark: #e5e5e5;
   --color-grey-text: #6b6b6b;
 
-  --color-blue: #4f71a2;
-  --color-navy: #00264d; /* the RESET Lab logo's background */
+  /* One blue family. The site blue is the RESET Lab logo's blue at the same hue
+     and strength, lightened as far as white text allows: oklch(0.55 0.083 253) */
+  --color-blue: #4e74a1;
+  --color-blue-deep: #00264d; /* the RESET Lab logo's own blue: oklch(0.27 0.083 253) */
   --color-green: #283700;
   --color-green-light: #597600;
   --color-purple: #5f688f;

@@ -20,7 +20,7 @@ const photo = next.image && (await getImage({ src: next.image }))
   aria-label="Next page"
   style={photo && `background-image: url(${photo.src});`}
 >
-  <div class="scrim"></div>
+  {photo && <div class="scrim" />}
   <p class="label">Next</p>
   <h2 class="title">{next.label}</h2>
   <a class="site-cta" href={next.href}>Go to {next.label}</a>
@@ -48,6 +48,7 @@ const photo = next.image && (await getImage({ src: next.image }))
     clip-path: polygon(0 0, 50% var(--notch), 100% 0, 100% 100%, 0 100%);
   }
 
+  /* Darkens a photo so the white type reads. The plain blue doesn't need it. */
   .scrim {
     position: absolute;
     inset: 0;
