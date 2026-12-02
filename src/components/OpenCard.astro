@@ -1,11 +1,12 @@
 ---
 /**
- * A card that opens something: a page (give it an href) or whatever the page's
- * script does with a click (leave the href out, and it holds a button). Used
- * for the pages on Home and the projects on Research.
+ * A card that opens something: a page when it has an href, otherwise whatever
+ * the page's script does with a click. The pages on Home and the projects on
+ * Research are both this card.
  *
- * The whole card is the target. It has three states and no others: at rest,
- * black under the pointer, and black with a ring under keyboard focus.
+ * Its title is the link or button, stretched over the whole card. Three
+ * states: at rest, black under the pointer, black with a ring under the
+ * keyboard.
  */
 import type { HTMLAttributes } from 'astro/types'
 import { Icon } from 'astro-icon/components'
@@ -13,77 +14,77 @@ import { Icon } from 'astro-icon/components'
 export interface Props extends HTMLAttributes<'div'> {
   title: string
   description: string
-  /** The page it opens. Without one, the card holds a button instead. */
+  /** The page it opens. Without one, the title is a button. */
   href?: string
   /** An icon from src/icons, shown above the title */
   icon?: string
-  /** What the button does, for screen readers: "View project" */
-  action?: string
 }
 
-const { title, description, href, icon, action = 'Open', class: className, ...attributes } = Astro.props
+const { title, description, href, icon, class: className, ...attributes } = Astro.props
+const Target = href ? 'a' : 'button'
 ---
 
 <div class:list={['open-card card', className]} {...attributes}>
-  {icon && <Icon name={icon} class="open-card-icon" />}
-  <h3>{href ? <a class="target" href={href}>{title}</a> : title}</h3>
+  {icon && <Icon name={icon} class="icon" />}
+  <h3><Target class="target" href={href}>{title}</Target></h3>
   <p>{description}</p>
-  {
-    href ? (
-      <span class="icon-button" aria-hidden="true">
-        <Icon name="arrow-right" />
-      </span>
-    ) : (
-      <button class="target icon-button" aria-label={`${action}: ${title}`}>
-        <Icon name="arrow-right" />
-      </button>
-    )
-  }
+  <span class="icon-button" aria-hidden="true"><Icon name="arrow-right" /></span>
 </div>
 
 <style>
-  /* Title across the top, the description under it, and the arrow in the
-     bottom corner however tall the card is stretched */
+  /* Icon, title, then the description with the arrow in the bottom corner,
+     however tall the card is stretched */
   .open-card {
-    --link: currentColor;
-    --link-hover: currentColor;
-
     position: relative;
     display: grid;
-    grid-template-rows: auto 1fr;
-    grid-template-columns: 1fr auto;
-    align-items: start;
-    gap: var(--space-xs) var(--space-sm);
+    grid-template:
+      'icon icon' auto
+      'title title' auto
+      'text arrow' 1fr
+      / 1fr auto;
+    column-gap: var(--space-sm);
     height: 100%;
     transition:
       color var(--transition),
       background-color var(--transition);
   }
 
-  .open-card:has(.open-card-icon) {
-    grid-template-rows: auto auto 1fr;
-  }
-
-  .icon-button {
-    align-self: end;
-  }
-
-  .open-card-icon {
-    grid-column: 1 / -1;
+  .icon {
+    grid-area: icon;
     width: var(--icon-lg);
     height: var(--icon-lg);
-    margin-bottom: var(--space-xs);
+    margin-bottom: var(--space-sm);
   }
 
   h3 {
-    grid-column: 1 / -1;
+    grid-area: title;
+    margin-bottom: var(--space-xs);
   }
 
-  a {
+  p {
+    grid-area: text;
+  }
+
+  .icon-button {
+    grid-area: arrow;
+    align-self: end;
+    transition: transform var(--transition);
+  }
+
+  /* The title looks like a title whether it's a link or a button, and takes
+     the card's color as it changes. (A color transition of its own would lag
+     a beat behind the card's and flicker.) */
+  .target {
+    padding: 0;
+    color: inherit;
+    text-align: start;
     text-decoration: none;
+    background: none;
+    border: 0;
+    transition: none;
   }
 
-  /* The whole card is the target, whichever it holds */
+  /* It covers the whole card */
   .target::after {
     content: '';
     position: absolute;
@@ -91,23 +92,18 @@ const { title, description, href, icon, action = 'Open', class: className, ...at
     border-radius: var(--radius-card);
   }
 
-  /* Under the pointer or the keyboard: black, and the arrow leans the way
-     you're going. (The arrow moves, not its button: moving the button would
-     shrink the target to the button.) */
+  /* Under the pointer or the keyboard: black, and the arrow moves the way
+     you're going */
   .open-card:is(:hover, :has(:focus-visible)) {
     color: var(--color-white);
     background-color: var(--color-black);
   }
 
-  .icon-button :global(svg) {
-    transition: transform var(--transition);
-  }
-
-  .open-card:is(:hover, :has(:focus-visible)) .icon-button :global(svg) {
+  .open-card:is(:hover, :has(:focus-visible)) .icon-button {
     transform: translateX(var(--space-2xs));
   }
 
-  /* Keyboard focus rings the card, not the link or button inside it */
+  /* Keyboard focus rings the card, not the title inside it */
   .target:focus-visible {
     outline: none;
   }
