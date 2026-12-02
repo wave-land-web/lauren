@@ -187,6 +187,13 @@ ul {
   list-style: none;
 }
 
+/*
+  Links
+  - In the menu and footer: plain, pink on hover, pink for the page you're on.
+  - In running text: pink and underlined, so they don't rely on color alone.
+  - On a block of color: white and underlined (set in Block.astro).
+  - Actions are buttons (.site-cta), and a card that links is a whole-card link.
+*/
 a {
   text-decoration: none;
   color: var(--color-pink);
@@ -197,12 +204,26 @@ a:hover {
   color: var(--color-pink-deep);
 }
 
-/* A link in the page's running text is underlined, so it doesn't rely on color
-   alone. Not the menu or footer, which style their own links. */
 main p a:not([class]) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+}
+
+main p a:not([class]):hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Keyboard focus looks the same on every link and button: a black ring, white
+   where the surface behind it is dark */
+:focus-visible {
+  outline: 3px solid var(--color-black);
+  outline-offset: 3px;
+}
+
+:where(header > .content, .mobile-nav-overlay, .block, .page-end, .content-body, .teaching)
+  :focus-visible {
+  outline-color: var(--color-white);
 }
 
 img {

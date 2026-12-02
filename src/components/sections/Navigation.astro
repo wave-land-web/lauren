@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components'
-import { pages } from '../../site'
+import { email, pages, scholar } from '../../site'
 
 const withoutSlash = (path: string) => path.replace(/\/$/, '')
 const currentPath = withoutSlash(Astro.url.pathname)
@@ -29,13 +29,13 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     <ul class="desktop-icons">
       <li><a href="/cv/" aria-current={current('/cv/')}>CV</a></li>
       <li>
-        <a href="mailto:lev2124@tc.columbia.edu" aria-label="Email">
+        <a href={`mailto:${email}`} aria-label="Email">
           <Icon name="email" />
         </a>
       </li>
       <li>
         <a
-          href="https://scholar.google.com/citations?user=Lg9Z34kAAAAJ&hl=en"
+          href={scholar}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Google Scholar"
@@ -75,13 +75,13 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
             <a class="cv-link" href="/cv/" aria-current={current('/cv/')}>CV</a>
           </li>
           <li>
-            <a href="mailto:lev2124@tc.columbia.edu" aria-label="Email">
+            <a href={`mailto:${email}`} aria-label="Email">
               <Icon name="email" />
             </a>
           </li>
           <li>
             <a
-              href="https://scholar.google.com/citations?user=Lg9Z34kAAAAJ&hl=en"
+              href={scholar}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Google Scholar"
@@ -157,10 +157,9 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     color: var(--color-black);
   }
 
+  /* The page you're on is pink */
   a[aria-current='page'] {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.3em;
+    color: var(--color-pink);
   }
 
   [data-icon] {
@@ -306,10 +305,20 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     font-family: var(--font-cooper-bold);
   }
 
+  /* On the blue menu pink text would vanish, so hover underlines and the page
+     you're on is a pink pill, like the open tab on About */
   .mobile-nav a:hover {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.3em;
+  }
+
+  .mobile-nav a[aria-current='page'] {
+    padding: 0 var(--space-sm);
+    color: var(--color-white);
+    text-decoration: none;
+    background-color: var(--color-pink);
+    border-radius: var(--radius-sm);
   }
 
   .mobile-nav-icons [data-icon] {

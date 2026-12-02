@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components'
-import { pages } from '../../site'
+import { email, pages, scholar } from '../../site'
 ---
 
 <footer id="footer">
@@ -20,19 +20,19 @@ import { pages } from '../../site'
     </div>
     <div class="footer-section">
       <h2>Contact Me:</h2>
-      <p>Email: lev2124@tc.columbia.edu</p>
+      <p><a href={`mailto:${email}`}>{email}</a></p>
     </div>
     <div class="footer-section">
       <h2>Connect with me:</h2>
       <ul class="icons">
         <li>
-          <a href="mailto:lev2124@tc.columbia.edu" aria-label="Email">
+          <a href={`mailto:${email}`} aria-label="Email">
             <Icon name="email" />
           </a>
         </li>
         <li>
           <a
-            href="https://scholar.google.com/citations?user=Lg9Z34kAAAAJ&hl=en"
+            href={scholar}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Google Scholar"
@@ -69,8 +69,9 @@ import { pages } from '../../site'
     text-decoration: underline;
   }
 
+  /* The deeper pink: the lighter one is too faint on the footer's wash */
   a:hover {
-    color: var(--color-pink);
+    color: var(--color-pink-deep);
   }
 
   .wrapper {
@@ -120,7 +121,7 @@ import { pages } from '../../site'
   }
 
   .footer-text a:hover [data-icon='arrow-top-right'] {
-    stroke: var(--color-pink);
+    stroke: var(--color-pink-deep);
   }
 
   .footer-text [data-icon='arrow-top-right'] {
