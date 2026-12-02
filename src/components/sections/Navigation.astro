@@ -288,7 +288,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-lg);
+    gap: var(--space-md);
   }
 
   .mobile-nav-items li {
@@ -300,7 +300,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: var(--space-lg);
+    gap: var(--space-xs);
   }
 
   .mobile-nav-icons li {
@@ -312,21 +312,21 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     font-family: var(--font-cooper-bold);
   }
 
-  /* On the blue menu pink text would vanish, so hover underlines and the page
-     you're on is a pink pill, like the open tab on About */
+  /* On the blue menu pink text would vanish, so color goes behind the words
+     instead: pink for the page you're on, a shadow for the one you point at */
+  .mobile-nav a {
+    padding: var(--space-2xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+  }
+
   .mobile-nav a:hover {
     color: var(--color-white);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.3em;
+    background-color: var(--color-overlay);
   }
 
   .mobile-nav a[aria-current='page'] {
-    padding: 0 var(--space-sm);
     color: var(--color-white);
-    text-decoration: none;
     background-color: var(--color-pink);
-    border-radius: var(--radius-sm);
   }
 
   .mobile-nav-icons [data-icon] {
