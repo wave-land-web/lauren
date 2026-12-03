@@ -94,8 +94,10 @@
   --space-section: clamp(3.5rem, 8vw, 6rem); /* above and below a page's content */
   --gutter: 1rem; /* between content and the edge of the screen */
 
-  /* Widths: three, one for each kind of thing, centered on the same line */
-  --width-frame: 1440px; /* the menu and the opening: the site's frame */
+  /* Widths: three, one for each kind of thing, centered on the same line.
+     The frame lines up with the page until the screen fits all of it, so the
+     menu is either flush with the content or clearly wider, never just off. */
+  --width-frame: var(--width-page); /* the menu and the opening: the site's frame */
   --width-page: 1200px; /* a page's content: cards, photos, videos, side by side */
   --width-text: 800px; /* a comfortable reading column */
   --nav-height: 111px;
@@ -149,8 +151,16 @@
 
   /*
     Breakpoints (media queries can't read variables): 640px two columns,
-    768px tablet, 1024px desktop menu and three columns.
+    768px tablet, 1024px desktop menu and three columns, 1472px the full
+    frame.
   */
+}
+
+/* The frame at full width once 1440px and the gutters fit */
+@media (min-width: 1472px) {
+  :root {
+    --width-frame: 1440px;
+  }
 }
 
 /* ------------------------------------------------------------------ 2. Base */
