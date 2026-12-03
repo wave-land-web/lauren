@@ -61,8 +61,8 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
       <div id="mobile-nav-overlay" class="mobile-nav-overlay surface">
         <ul class="mobile-nav-items">
           {
-            pages.map(({ href, label }) => (
-              <li>
+            pages.map(({ href, label }, i) => (
+              <li style={`--i: ${i}`}>
                 <a href={href} aria-current={current(href)}>
                   {label}
                 </a>
@@ -70,7 +70,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
             ))
           }
         </ul>
-        <ul class="mobile-nav-icons">
+        <ul class="mobile-nav-icons" style={`--i: ${pages.length}`}>
           <li>
             <a class="cv-link" href={cv.href} aria-current={current(cv.href)}>{cv.label}</a>
           </li>
@@ -210,6 +210,22 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     padding: 0;
     background-color: transparent;
     border: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Its focus ring sits inside it, so the screen's edge doesn't cut it off,
+     and turns white over the open menu's blue */
+  .hamburger:focus-visible {
+    outline-offset: calc(-1 * var(--focus-ring));
+  }
+
+  .hamburger.active {
+    --focus: var(--color-white);
+  }
+
+  /* The page holds still under the open menu */
+  :global(html:has(.hamburger.active)) {
+    overflow: hidden;
   }
 
   /* Its three lines fold into a cross */
@@ -276,14 +292,22 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     opacity: 1;
   }
 
-  /* Its links settle into place as it opens */
-  .mobile-nav-overlay ul {
+  /* Its links rise into place one after another as it opens, and go with
+     it at once as it closes */
+  .mobile-nav-overlay :is(.mobile-nav-items li, .mobile-nav-icons) {
+    opacity: 0;
     translate: 0 var(--space-sm);
-    transition: translate var(--duration-reveal) var(--ease-out);
+    transition:
+      opacity var(--duration),
+      translate var(--duration);
   }
 
-  .hamburger.active + .mobile-nav-overlay ul {
-    translate: 0;
+  .hamburger.active + .mobile-nav-overlay :is(.mobile-nav-items li, .mobile-nav-icons) {
+    opacity: 1;
+    translate: none;
+    transition-duration: var(--duration-reveal);
+    transition-timing-function: var(--ease-out);
+    transition-delay: calc(var(--i) * var(--stagger) / 2);
   }
 
   /* Auto margins center the two lists when there's room, and let the menu
@@ -314,16 +338,19 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
   }
 
   /* On the blue menu pink text would vanish, so color goes behind the words
-     instead: pink for the page you're on, a shade for the one you point at */
+     instead: pink for the page you're on, a shade for the one you point at
+     (only with a pointer: a tap would leave it behind) */
   .mobile-nav a {
     padding: var(--space-2xs) var(--space-sm);
     color: var(--color-white);
     border-radius: var(--radius-sm);
   }
 
-  .mobile-nav a:hover {
-    color: var(--color-white);
-    background-color: var(--color-shade);
+  @media (hover: hover) {
+    .mobile-nav a:hover {
+      color: var(--color-white);
+      background-color: var(--color-shade);
+    }
   }
 
   .mobile-nav a[aria-current='page'] {
