@@ -1,6 +1,6 @@
 {/* A tab stop, so the keyboard or a tap can hold the titles still as a
     resting pointer does */}
-<div class="titles" tabindex="0">
+<div class="titles" tabindex="0" role="group" aria-label="My roles, held still while focused">
   <p data-index="1" class="text-label active">Learning Scientist</p>
   <p data-index="2" class="text-label">Dancer</p>
   <p data-index="3" class="text-label">Collaborator</p>
@@ -120,6 +120,7 @@
   // A touch screen doesn't always take back the hover and focus a tap gave,
   // so a tap or click anywhere else lets the titles go
   document.addEventListener('pointerdown', (event) => {
+    if (!hovered && !focused) return
     if (box.contains(event.target as Node)) return
 
     box.blur()
