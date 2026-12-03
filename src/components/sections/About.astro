@@ -170,6 +170,26 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       <a class="button secondary" href="/cv/">View CV</a>
     </div>
   </div>
+
+  <!-- A link to a chapter (/about/#college) opens it here, before the page is
+       first drawn, so Childhood never shows first. The script below does the
+       rest: the address, the scrolling, the keys. -->
+  <script is:inline>
+    {
+      const about = document.currentScript.parentElement
+      const open = about.querySelector(`.chapter[id="${CSS.escape(location.hash.slice(1))}"]`)
+      if (open) {
+        about.querySelectorAll('.chapter').forEach((chapter) => {
+          chapter.toggleAttribute('data-active', chapter === open)
+        })
+        about.querySelectorAll('[role="tab"]').forEach((tab) => {
+          const selected = tab.getAttribute('aria-controls') === open.id
+          tab.setAttribute('aria-selected', `${selected}`)
+          tab.tabIndex = selected ? 0 : -1
+        })
+      }
+    }
+  </script>
 </section>
 
 

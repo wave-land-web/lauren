@@ -19,7 +19,9 @@ const { next } = Astro.props
     /* A real image, not a CSS background, so it waits to load until the reader
        is near the end of the page. The sizes allow for the crop: for the
        parallax the photo is taller than the banner by about a third of the
-       screen, so it's drawn wider than the screen, by most on a phone. */
+       screen, so it's drawn wider than the screen, by most on a phone. With
+       less motion it's the banner's own size, drawn about 600px wide on a
+       phone. (Firefox, without the parallax, still gets the larger photo.) */
     next.image && (
       <div class="photo">
         <Picture
@@ -27,7 +29,7 @@ const { next } = Astro.props
           formats={['avif']}
           fallbackFormat="webp"
           widths={[960, 1440, next.image.width]}
-          sizes="max(100vw, calc(1000px + 60vh))"
+          sizes="(prefers-reduced-motion: reduce) max(100vw, 600px), max(100vw, calc(1000px + 60vh))"
           alt=""
         />
       </div>

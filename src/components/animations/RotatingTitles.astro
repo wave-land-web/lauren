@@ -113,7 +113,12 @@
   }
 
   box.addEventListener('mouseenter', () => hold({ hovered: true }))
-  box.addEventListener('mouseleave', () => hold({ hovered: false }))
+  box.addEventListener('mouseleave', () => {
+    // A mouse click focuses the titles too: that hold goes with the mouse.
+    // Only the keyboard's focus keeps holding them.
+    if (!box.matches(':focus-visible')) box.blur()
+    hold({ hovered: false })
+  })
   box.addEventListener('focus', () => hold({ focused: true }))
   box.addEventListener('blur', () => hold({ focused: false }))
 
