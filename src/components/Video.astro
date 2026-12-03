@@ -60,11 +60,22 @@ const player = video.vimeo
 </div>
 
 <style>
-  /* The player's shape, and black behind the still while it loads */
+  /* The player's shape, rounded like the site's photos and cards, and black
+     behind the still while it loads */
   .video {
     position: relative;
     aspect-ratio: 16 / 9;
     background-color: var(--color-black);
+    border-radius: var(--radius-card);
+  }
+
+  /* Everything inside takes the same corners, rather than being clipped to
+     them, so the keyboard's focus ring around the still isn't cut off */
+  .play,
+  .play picture,
+  .play img,
+  .video :global(iframe) {
+    border-radius: inherit;
   }
 
   .play {
