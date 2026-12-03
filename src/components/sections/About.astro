@@ -7,7 +7,7 @@ import graduateSchoolImage from '../../assets/graduate-school.png'
 import postdoctoralImage from '../../assets/postdoctoral.png'
 ---
 
-<section class="about section narrow text-center">
+<section class="about section narrow text-center lsa">
   <!-- Before the chapters are drawn, so only the open one ever shows. Without
        JavaScript this never runs, and every chapter is laid out to read. -->
   <script is:inline>
@@ -251,7 +251,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
      when the reader opens it, so nothing moves as the page loads. */
   @media (prefers-reduced-motion: no-preference) {
     .about[data-opened] .chapter[data-active] :global(.image-card img) {
-      animation: fade-in var(--duration-slow) var(--ease-out);
+      animation: fade-in var(--duration-reveal) var(--ease-out);
     }
 
     .about[data-opened] .chapter[data-active] :global(.image-card-title) {
@@ -260,17 +260,18 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
 
     .about[data-opened] .chapter[data-active] p,
     .about[data-opened] .chapter[data-active] .actions {
-      animation: rise-in var(--duration-slow) var(--ease-out) 0.08s both;
+      animation: rise-in var(--duration-reveal) var(--ease-out) both;
+      animation-delay: var(--stagger);
     }
 
     .about[data-opened] .chapter[data-active] .actions {
-      animation-delay: 0.16s;
+      animation-delay: calc(2 * var(--stagger));
     }
   }
 
   /* The last chapter's photo, laid over the new one as it fades out */
   .about[data-opened] .chapter[data-active] :global(.image-card img.leaving) {
-    animation: fade-out var(--duration-slow) var(--ease-out) forwards;
+    animation: fade-out var(--duration-reveal) var(--ease-out) forwards;
   }
 
   @keyframes fade-out {

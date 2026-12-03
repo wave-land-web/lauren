@@ -219,9 +219,9 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     background: var(--color-black);
     border-radius: var(--radius-pill);
     transition:
-      transform var(--duration-slow) var(--ease-spring),
-      opacity var(--duration-slow) var(--ease-spring),
-      visibility var(--duration-slow) var(--ease-spring),
+      transform var(--duration) var(--ease-spring),
+      opacity var(--duration) var(--ease-spring),
+      visibility var(--duration) var(--ease-spring),
       background-color var(--transition);
   }
 
@@ -238,7 +238,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
   }
 
   .hamburger.active .top {
-    transform: translateY(2px) rotate(405deg);
+    transform: translateY(2px) rotate(45deg);
   }
 
   .hamburger.active .middle {
@@ -248,7 +248,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
   }
 
   .hamburger.active .bottom {
-    transform: translateY(-2px) rotate(-405deg);
+    transform: translateY(-2px) rotate(-45deg);
   }
 
   .mobile-nav-overlay {
@@ -279,7 +279,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
   /* Its links settle into place as it opens */
   .mobile-nav-overlay ul {
     translate: 0 var(--space-sm);
-    transition: translate var(--transition);
+    transition: translate var(--duration-reveal) var(--ease-out);
   }
 
   .hamburger.active + .mobile-nav-overlay ul {

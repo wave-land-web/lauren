@@ -7,7 +7,8 @@
 </div>
 
 <style>
-  /* Three tags, one at a time: each drops in as the last one fades */
+  /* Three tags, one at a time: each drops in from above as the last one
+     carries on down and fades. Waiting above, showing, leaving below. */
   .titles {
     position: relative;
     height: 5.5rem;
@@ -15,7 +16,7 @@
 
   .titles p {
     position: absolute;
-    top: -50%;
+    top: 50%;
     left: 50%;
     width: 90%;
     max-width: 450px;
@@ -25,29 +26,29 @@
     border-radius: var(--radius-sm);
     visibility: hidden;
     opacity: 0;
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
+    translate: 0 calc(-1 * var(--space-md));
     transition:
-      top var(--transition-slow),
-      transform var(--transition-slow),
-      opacity var(--transition-slow),
-      visibility var(--transition-slow);
+      translate var(--duration-reveal) var(--ease-out),
+      opacity var(--duration-reveal) var(--ease-out),
+      visibility var(--duration-reveal);
   }
 
   .titles p.active {
-    top: 50%;
     visibility: visible;
     opacity: 1;
-    transform: translate(-50%, -50%);
+    translate: none;
+  }
+
+  .titles p.leaving {
+    translate: 0 var(--space-md);
+    transition-duration: var(--duration);
   }
 
   @media (min-width: 1024px) {
     .titles p {
       left: 0;
       width: auto;
-      transform: none;
-    }
-
-    .titles p.active {
       transform: translateY(-50%);
     }
   }
@@ -96,7 +97,9 @@
     // each time so it follows a change to the setting
     if (prefersReducedMotion.matches) return
 
-    titles[index].classList.remove('active')
+    // The one that left last time goes back to wait above, unseen
+    titles.forEach((title) => title.classList.remove('leaving'))
+    titles[index].classList.replace('active', 'leaving')
     index = (index + 1) % titles.length
     titles[index].classList.add('active')
   }

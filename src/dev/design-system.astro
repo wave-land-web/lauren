@@ -237,25 +237,39 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
       <h2 class="text-heading">Motion</h2>
       <p>
         Motion answers something you did: a hover, a press, a tab opening, a page changing, a
-        scroll. Pages fade into one another while the menu holds still, and a banner's photo trails
-        the page as it scrolls by. The only thing that moves by itself is
-        the home page's opening. All of it switches off for people who ask for less motion.
+        scroll. Things enter one way, fading in as they rise a little: a page's title as it opens,
+        a section as it scrolls into view (<code>.lsa</code>, once), an About chapter's words. Pages
+        fade into one another while the menu holds still, and a banner's photo trails the page as
+        it scrolls by. Nothing loops but the home page's titles. All of it switches off for people
+        who ask for less motion.
       </p>
       <ul class="rows">
         <li><code>--transition</code> <span class="text-small">0.3s. Hovers, presses, fades.</span></li>
         <li>
-          <code>--transition-slow</code>
-          <span class="text-small">0.8s. The hero, the menu bar, a photo drawing closer.</span>
+          <code>--duration-reveal</code>
+          <span class="text-small">0.7s, on <code>--ease-out</code>. Anything entering.</span>
+        </li>
+        <li>
+          <code>--stagger</code>
+          <span class="text-small">0.1s. Between things entering together: set <code>--i</code> on each.</span>
         </li>
         <li>
           <code>--ease-out</code>
-          <span class="text-small">Something arriving: an About chapter's photo fading in, its words sliding up.</span>
+          <span class="text-small">Arriving: quick off the mark, a long soft landing.</span>
+        </li>
+        <li>
+          <code>--transition-slow</code>
+          <span class="text-small">0.8s. The menu bar frosting over.</span>
         </li>
         <li>
           <code>--parallax</code>
           <span class="text-small">0.3. A banner's photo moves at 70% of the scroll.</span>
         </li>
       </ul>
+      <div class="grid">
+        <div class="card lsa"><h3>Revealed on scroll</h3><p>A card with <code>.lsa</code>.</p></div>
+        <div class="card lsa" style="--i: 1"><h3>A beat later</h3><p>The next, with <code>--i: 1</code>.</p></div>
+      </div>
     </section>
   </main>
 </Layout>

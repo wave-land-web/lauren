@@ -65,16 +65,17 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
     }
   }
 
-  /* The one thing on the site that moves by itself: the hero arrives, the
-     words a beat after the portrait */
-  .signature,
-  .info {
-    animation: fade-in var(--transition-slow) both;
-  }
+  /* The opening: the portrait fades in, the words rise in a beat after it */
+  @media (prefers-reduced-motion: no-preference) {
+    .signature,
+    .info {
+      animation: fade-in var(--duration-reveal) var(--ease-out) both;
+    }
 
-  .info {
-    animation-name: rise-in;
-    animation-delay: 0.15s;
+    .info {
+      animation-name: rise-in;
+      animation-delay: calc(1.5 * var(--stagger));
+    }
   }
 
   .signature {

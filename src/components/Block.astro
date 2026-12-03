@@ -5,17 +5,19 @@
  * and keyboard focus are white on every color. Buttons inside are
  * .button.secondary.small.
  */
-export interface Props {
+import type { HTMLAttributes } from 'astro/types'
+
+export interface Props extends HTMLAttributes<'div'> {
   title: string
   color?: 'blue' | 'green' | 'purple'
   headingLevel?: 2 | 3
 }
 
-const { title, color = 'blue', headingLevel = 3 } = Astro.props
+const { title, color = 'blue', headingLevel = 3, class: className, ...attributes } = Astro.props
 const Heading = `h${headingLevel}` as const
 ---
 
-<div class:list={['block surface', color]}>
+<div class:list={['block surface', color, className]} {...attributes}>
   <Heading class="block-title text-heading">{title}</Heading>
   <div class="block-body">
     <slot />

@@ -23,6 +23,52 @@ const socialImageAlt = 'Lauren Vogelstein dancing outdoors, laughing, one arm ra
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
 
+    {/* Scroll reveals (.lsa in global.css), the same as wavelandweb.com's. In
+        the head, so it runs before the first frame. Content is hidden only
+        once this runs (lsa-on), so the page shows without JavaScript. Arriving
+        by a page's crossfade, reveals already on screen show at once, so they
+        don't fade in a second time after it. Then each reveals once, as its
+        top passes 90% of the screen, however tall it is. */}
+    <script is:inline>
+      document.documentElement.classList.add('lsa-on')
+
+      function revealOnScreen() {
+        document.querySelectorAll('.lsa').forEach((el) => {
+          if (el.getBoundingClientRect().top < innerHeight) el.classList.add('active')
+        })
+      }
+
+      window.addEventListener('pagereveal', (event) => {
+        if (!event.viewTransition) return
+        const root = document.documentElement
+        root.classList.add('vt-arrival')
+        revealOnScreen()
+        event.viewTransition.finished.finally(() => root.classList.remove('vt-arrival'))
+      })
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const elements = document.querySelectorAll('.lsa')
+        if (document.documentElement.classList.contains('vt-arrival')) revealOnScreen()
+
+        if (!('IntersectionObserver' in window)) {
+          elements.forEach((el) => el.classList.add('active'))
+          return
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return
+              entry.target.classList.add('active')
+              observer.unobserve(entry.target)
+            })
+          },
+          { rootMargin: '0px 0px -10% 0px' },
+        )
+        elements.forEach((el) => observer.observe(el))
+      })
+    </script>
+
     <!-- SEO -->
     <title>{title}</title>
     <meta name="description" content={description} />

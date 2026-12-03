@@ -70,8 +70,8 @@ const person = {
       <h2>Explore</h2>
       <ul>
         {
-          pages.map(({ href, label, blurb }) => (
-            <li>
+          pages.map(({ href, label, blurb }, i) => (
+            <li class="lsa" style={`--i: ${i % 3}`}>
               <OpenCard href={href} title={label} description={blurb} />
             </li>
           ))
