@@ -965,6 +965,9 @@ const projectData = [
 
       details.innerHTML = project.modalHtml
       dialog.setAttribute('aria-label', project.title)
+      // The dialog hands focus back to whatever had it, so give it to the
+      // card's title first: a click elsewhere on the card focuses nothing
+      card.querySelector('.target')?.focus({ preventScroll: true })
       dialog.showModal()
       dialog.scrollTop = 0
       details.focus({ preventScroll: true })
