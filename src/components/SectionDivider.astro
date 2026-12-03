@@ -27,25 +27,39 @@ const photo =
 
 <style>
   .banner {
+    /* The point at the bottom: a fifth of the banner's least height */
+    --point: calc((50vh + var(--nav-height)) / 5);
+
+    /* The least room between the words and the menu above them: less on a
+       short screen, where the banner would otherwise fill it */
+    --air: clamp(var(--space-md), 6vh, var(--space-xl));
+
     position: relative;
     z-index: -1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: var(--space-sm);
     min-height: calc(50vh + var(--nav-height));
 
-    /* Clear of the fixed menu above, and of the point below, which cuts a
-       fifth of the banner's height off at the sides. The same air is added
-       top and bottom, so a long line under the title can't touch the menu and
-       a short banner's title stays in the middle. */
-    padding: calc(var(--nav-height) + var(--space-md)) var(--gutter)
-      calc((50vh + var(--nav-height)) / 5 + var(--space-md));
+    /* The words sit in the middle of the photo you can see, which runs from
+       the fixed menu down into the point: half the point counts as room
+       under them. They never go lower than where the point begins, so its
+       sloping edges can't cut a long line. */
+    padding: calc(var(--nav-height) + var(--air)) var(--gutter)
+      max(var(--point) / 2 + var(--air), var(--point));
     text-align: center;
     background-image: var(--photo-fallback);
     background-position: center;
     background-size: cover;
-    clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - var(--point)),
+      50% 100%,
+      0 calc(100% - var(--point))
+    );
   }
 
   @supports (background-image: image-set(url('photo.avif') type('image/avif'))) {
@@ -76,7 +90,7 @@ const photo =
 
   p {
     max-width: 700px;
-    padding: var(--space-sm);
+    padding-inline: var(--space-sm);
     text-shadow: var(--shadow-text);
   }
 </style>
