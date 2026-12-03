@@ -100,7 +100,7 @@
   --width-frame: var(--width-page); /* the menu and the opening: the site's frame */
   --width-page: 1200px; /* a page's content: cards, photos, videos, side by side */
   --width-text: 800px; /* a comfortable reading column */
-  --nav-height: 111px;
+  --nav-height: 6.95rem; /* the menu bar: the name on two lines, and its padding */
 
   /* Shape */
   --radius-sm: 0.5rem;

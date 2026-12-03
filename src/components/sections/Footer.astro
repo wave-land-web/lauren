@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components'
-import { email, pages, scholar } from '../../site'
+import { cv, email, pages, scholar } from '../../site'
 ---
 
 <footer id="footer">
@@ -15,7 +15,7 @@ import { email, pages, scholar } from '../../site'
             </li>
           ))
         }
-        <li><a href="/cv/">CV</a></li>
+        <li><a href={cv.href}>{cv.label}</a></li>
       </ul>
     </div>
     <div class="footer-section">

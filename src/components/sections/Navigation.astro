@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components'
-import { email, pages, scholar } from '../../site'
+import { cv, email, pages, scholar } from '../../site'
 
 const withoutSlash = (path: string) => path.replace(/\/$/, '')
 const currentPath = withoutSlash(Astro.url.pathname)
@@ -27,7 +27,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
       }
     </ul>
     <ul class="desktop-icons">
-      <li><a href="/cv/" aria-current={current('/cv/')}>CV</a></li>
+      <li><a href={cv.href} aria-current={current(cv.href)}>{cv.label}</a></li>
       <li>
         <a href={`mailto:${email}`} aria-label="Email">
           <Icon aria-hidden="true" name="email" />
@@ -72,7 +72,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
         </ul>
         <ul class="mobile-nav-icons">
           <li>
-            <a class="cv-link" href="/cv/" aria-current={current('/cv/')}>CV</a>
+            <a class="cv-link" href={cv.href} aria-current={current(cv.href)}>{cv.label}</a>
           </li>
           <li>
             <a href={`mailto:${email}`} aria-label="Email">
