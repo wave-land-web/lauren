@@ -1,0 +1,90 @@
+<div class="titles">
+  <p data-index="1" class="text-label active">Learning Scientist</p>
+  <p data-index="2" class="text-label">Dancer</p>
+  <p data-index="3" class="text-label">Collaborator</p>
+</div>
+
+<style>
+  /* Three tags, one at a time: each drops in as the last one fades */
+  .titles {
+    position: relative;
+    height: 5.5rem;
+  }
+
+  .titles p {
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    width: 90%;
+    max-width: 450px;
+    padding: var(--space-xs) var(--space-sm);
+    font-size: clamp(var(--text-xs), 2.5vh, 1.25rem);
+    color: var(--color-white);
+    border-radius: var(--radius-sm);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition:
+      top var(--transition-slow),
+      transform var(--transition-slow),
+      opacity var(--transition-slow),
+      visibility var(--transition-slow);
+  }
+
+  .titles p.active {
+    top: 50%;
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  @media (min-width: 1024px) {
+    .titles p {
+      left: 0;
+      width: auto;
+      transform: none;
+    }
+
+    .titles p.active {
+      transform: translateY(-50%);
+    }
+  }
+
+  .titles p[data-index='1'] {
+    background-color: var(--color-pink);
+  }
+
+  .titles p[data-index='2'] {
+    background-color: var(--color-black);
+  }
+
+  .titles p[data-index='3'] {
+    background-color: var(--color-green-light);
+  }
+</style>
+
+<script>
+  const titles = document.querySelectorAll('.titles p')
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+  function animateTitles() {
+    let index = 0
+
+    setInterval(() => {
+      // Hold the current title for people who ask for less motion, checked
+      // each time so it follows a change to the setting
+      if (prefersReducedMotion.matches) return
+
+      titles[index].classList.remove('active')
+
+      if (index === titles.length - 1) {
+        index = 0
+      } else {
+        index++
+      }
+
+      titles[index].classList.add('active')
+    }, 3000)
+  }
+  animateTitles()
+</script>
