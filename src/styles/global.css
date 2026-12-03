@@ -141,6 +141,7 @@
   --duration-slow: 0.8s;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, -0.26, 0.28, 1.25);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* arriving: quick off the mark, a long soft landing */
   --transition: var(--duration) var(--ease);
   --transition-slow: var(--duration-slow) var(--ease);
   --parallax: 0.3; /* how far a banner's photo trails the page as you scroll: 0 moves with it, 1 holds still */

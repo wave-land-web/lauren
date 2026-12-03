@@ -203,9 +203,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-xs);
-
-    /* Room for the cut-out, which stands taller than its card */
-    margin-bottom: calc(var(--space-xl) + var(--space-md));
+    margin-bottom: var(--space-md);
   }
 
   /* Narrow columns: less padding, so "Graduate School" keeps to one line */
@@ -243,13 +241,44 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     margin-top: var(--space-xl);
   }
 
-  /* One chapter at a time, fading in as it opens */
+  /* One chapter at a time */
   .about[data-tabs] .chapter:not([data-active]) {
     display: none;
   }
 
-  .about[data-tabs] .chapter[data-active] {
-    animation: fade-in var(--transition);
+  /* Opening one: the card holds still while its cut-out stands up out of it,
+     the title changes over, and the words settle in under them. Only when
+     the reader opens it, so nothing moves as the page loads. */
+  @media (prefers-reduced-motion: no-preference) {
+    .about[data-opened] .chapter[data-active] :global(.image-card img) {
+      animation: stand-up var(--duration-slow) var(--ease-out);
+    }
+
+    .about[data-opened] .chapter[data-active] :global(.image-card-title) {
+      animation: fade-in var(--transition);
+    }
+
+    .about[data-opened] .chapter[data-active] p,
+    .about[data-opened] .chapter[data-active] .actions {
+      animation: rise-in var(--duration-slow) var(--ease-out) 0.08s both;
+    }
+
+    .about[data-opened] .chapter[data-active] .actions {
+      animation-delay: 0.16s;
+    }
+  }
+
+  /* Up from behind the card's bottom edge, which it's clipped to as it comes */
+  @keyframes stand-up {
+    from {
+      opacity: 0;
+      clip-path: inset(-50% -50% 35% -50%);
+      translate: -50% 35%;
+    }
+
+    to {
+      clip-path: inset(-50% -50% 0 -50%);
+    }
   }
 
   /* The chapter is focused when "Next" opens it, to carry on reading from its
@@ -295,8 +324,15 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     return chapter
   }
 
+  // From the reader's first opening on, chapters arrive with their motion
+  const about = document.querySelector<HTMLElement>('.about')!
+  const opened = () => (about.dataset.opened = '')
+
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => openChapter(tab.getAttribute('aria-controls')!))
+    tab.addEventListener('click', () => {
+      opened()
+      openChapter(tab.getAttribute('aria-controls')!)
+    })
 
     // Arrow keys move along the tabs, as tabs do everywhere else
     tab.addEventListener('keydown', (event) => {
@@ -320,6 +356,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
   // "Next" at the foot of a chapter opens the following one from its top
   document.querySelectorAll<HTMLElement>('.chapter [data-chapter]').forEach((button) => {
     button.addEventListener('click', () => {
+      opened()
       const chapter = openChapter(button.dataset.chapter!)
       chapter?.scrollIntoView()
       chapter?.focus({ preventScroll: true })
@@ -338,5 +375,15 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
   const returning = arrival?.type === 'reload' || arrival?.type === 'back_forward'
 
   openChapterInAddress({ scroll: !returning })
-  window.addEventListener('hashchange', () => openChapterInAddress())
+  window.addEventListener('hashchange', () => {
+    opened()
+    openChapterInAddress()
+  })
+
+  // The other chapters' photos load once the page has, so each is there to
+  // stand up the moment its chapter opens, rather than arriving after it
+  const warm = () =>
+    document.querySelectorAll<HTMLImageElement>('.chapter img').forEach((img) => (img.loading = 'eager'))
+  if (document.readyState === 'complete') warm()
+  else window.addEventListener('load', warm, { once: true })
 </script>

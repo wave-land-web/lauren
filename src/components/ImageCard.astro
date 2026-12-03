@@ -4,6 +4,7 @@ import type { ImageMetadata } from 'astro'
 
 export interface Props {
   title?: string
+  /** A cut-out, trimmed to the people in it, so it stands on its bottom edge */
   image: ImageMetadata
   alt: string
   /** Set when the title is the heading of the content that follows */
@@ -12,26 +13,35 @@ export interface Props {
 
 const { title, image, alt, headingLevel } = Astro.props
 const Title = headingLevel ? (`h${headingLevel}` as const) : 'p'
+
+// Every cut-out is drawn at the same height, a quarter taller than its card
+// (200 to 275px tall, half the screen's width between), so each is as wide as
+// its shape makes it, at most the card's width less its margins. Sizes at 1x,
+// 2x and 3x, as far as the photo goes.
+const ratio = image.width / image.height
+const widest = Math.round(275 * 1.25 * ratio)
+const widths = [...new Set([1, 2, 3].map((x) => Math.min(widest * x, image.width)))]
+const sizes = [
+  `(min-width: 550px) min(${widest}px, 100vw - 6rem)`,
+  `min(max(${Math.round(250 * ratio)}px, ${(62.5 * ratio).toFixed(2)}vw), 100vw - 6rem)`,
+].join(', ')
 ---
 
 <div class="image-card surface">
   <Title class="image-card-title text-title">{title}</Title>
-  {/* Drawn 200 to 275px wide, so three sizes cover every screen up to 3x */}
-  <Picture
-    src={image}
-    formats={['avif']}
-    fallbackFormat="webp"
-    widths={[275, 550, 825]}
-    sizes="(min-width: 550px) 275px, max(200px, 50vw)"
-    alt={alt}
-  />
+  <Picture src={image} formats={['avif']} fallbackFormat="webp" {widths} {sizes} {alt} />
 </div>
 
 <style>
-  /* A cut-out photo standing on a block of blue, its title across the middle */
+  /* A cut-out photo standing on a block of blue, its title across the middle.
+     The card leaves room above itself for the quarter that stands over it. */
   .image-card {
+    --card: clamp(200px, 50vw, 275px);
+    --stand: calc(var(--card) / 4);
+
     position: relative;
-    height: clamp(200px, 50vw, 275px);
+    height: var(--card);
+    margin-top: var(--stand);
     margin-bottom: var(--space-lg);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow);
@@ -40,20 +50,29 @@ const Title = headingLevel ? (`h${headingLevel}` as const) : 'p'
   .image-card-title {
     position: absolute;
     top: 50%;
-    left: 50%;
+    right: 0;
+    left: 0;
     z-index: 1;
+    padding-inline: var(--space-md);
     text-align: center;
     text-shadow: var(--shadow-title);
     text-transform: uppercase;
-    transform: translate(-50%, -50%);
+    text-wrap: balance;
+    translate: 0 -50%;
   }
 
+  /* Standing on the card's bottom edge. A wide group too wide for the card
+     shrinks to fit, still standing there. */
   .image-card img {
     position: absolute;
     bottom: 0;
     left: 50%;
-    max-width: clamp(200px, 50vw, 275px);
+    width: auto;
+    max-width: calc(100% - 2 * var(--space-lg));
+    height: calc(var(--card) + var(--stand));
+    object-fit: contain;
+    object-position: bottom;
     filter: var(--shadow-cutout);
-    transform: translateX(-50%);
+    translate: -50% 0;
   }
 </style>
