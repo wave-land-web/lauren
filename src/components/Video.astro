@@ -76,7 +76,9 @@ const player = video.vimeo
     place-items: center;
   }
 
-  /* The still and the player each fill the shape, whatever their own */
+  /* The still and the player each fill the shape, whatever their own. The
+     still's wrapper fills it too, so the play button is alone in the middle. */
+  .play picture,
   .play img,
   .video :global(iframe) {
     position: absolute;
