@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets'
 import Navigation from './Navigation.astro'
 import curvedName from '../../assets/curved-name.svg'
 import headshot from '../../assets/headshot.png'
-import RotatingTitles from '../animations/RotatingTitles.astro'
+import Titles from '../Titles.astro'
 ---
 
 <header>
@@ -30,7 +30,7 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
       />
     </div>
     <div class="info">
-      <RotatingTitles />
+      <Titles />
       <div class="description">
         <p class="text-lead">
           I am an Assistant Professor of Technology, Media, & Learning at Teachers College,
@@ -82,7 +82,11 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
+
+    /* The small viewport: what's left of a phone's screen with the browser's
+       bars showing, so the portrait's foot isn't under them */
     height: 100vh;
+    height: 100svh;
   }
 
   .signature .image-one {
