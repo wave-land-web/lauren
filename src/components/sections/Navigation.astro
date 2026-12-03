@@ -202,10 +202,11 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     align-items: center;
     justify-content: center;
     /* Big enough for a finger. The margin gives back what that adds, so the
-       lines stay where the smaller button had them. */
+       lines stay where the smaller button had them, and their ends line up
+       with the content's edge like the name does on the left. */
     width: var(--tap);
     height: var(--tap);
-    margin: calc((var(--icon-md) - var(--tap)) / 2);
+    margin: calc((var(--icon-md) - var(--tap)) / 2) calc((var(--icon-sm) - var(--tap)) / 2);
     padding: 0;
     background-color: transparent;
     border: 0;
