@@ -20,7 +20,7 @@ const photo =
 ---
 
 <div class="banner surface" style={photo}>
-  {image && <div class="shade" />}
+  {image && <div class="photo" />}
   <h1 class="title">{title}</h1>
   {description && <p class="text-lead">{description}</p>}
 </div>
@@ -50,9 +50,6 @@ const photo =
     padding: calc(var(--nav-height) + var(--air)) var(--gutter)
       max(var(--point) / 2 + var(--air), var(--point));
     text-align: center;
-    background-image: var(--photo-fallback);
-    background-position: center;
-    background-size: cover;
     clip-path: polygon(
       0 0,
       100% 0,
@@ -62,26 +59,54 @@ const photo =
     );
   }
 
+  /* The photo, darkened so the white type reads. The plain blue doesn't need
+     the shade. */
+  .photo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--photo-fallback);
+    background-position: center;
+    background-size: cover;
+  }
+
   @supports (background-image: image-set(url('photo.avif') type('image/avif'))) {
-    .banner {
+    .photo {
       background-image: var(--photo);
     }
   }
 
-  /* The photo stays put while the page scrolls: wide screens only, and only
-     for people who haven't asked for less motion */
-  @media (min-device-width: 1367px) and (prefers-reduced-motion: no-preference) {
-    .banner {
-      background-attachment: fixed;
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-shade-photo);
+  }
+
+  /* Parallax: as the page scrolls up, the photo trails it, moving down by
+     --parallax of every pixel scrolled. The banner starts at the top of the
+     page, so the scroll itself is the timeline, and the photo only ever
+     slides past the banner's bottom, where the point clips it. Browsers
+     without scroll-driven animations, and people who ask for less motion,
+     keep a still photo. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .photo {
+        /* Longhands: the build would fold a shorthand and the timeline into one
+           `animation`, which browsers don't read yet */
+        animation-name: banner-parallax;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
     }
   }
 
-  /* Darkens a photo so the white type reads. The plain blue doesn't need it. */
-  .shade {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--color-shade-photo);
+  @keyframes banner-parallax {
+    to {
+      translate: 0 calc(var(--parallax) * 100vh);
+    }
   }
 
   .title {

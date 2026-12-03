@@ -218,8 +218,9 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
     <section>
       <h2 class="text-heading">Motion</h2>
       <p>
-        Motion answers something you did: a hover, a press, a tab opening, a page changing. Pages
-        fade into one another while the menu holds still. The only thing that moves by itself is
+        Motion answers something you did: a hover, a press, a tab opening, a page changing, a
+        scroll. Pages fade into one another while the menu holds still, and a banner's photo trails
+        the page as it scrolls by. The only thing that moves by itself is
         the home page's opening. All of it switches off for people who ask for less motion.
       </p>
       <ul class="rows">
@@ -227,6 +228,10 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
         <li>
           <code>--transition-slow</code>
           <span class="text-small">0.8s. The hero, the menu bar, a photo drawing closer.</span>
+        </li>
+        <li>
+          <code>--parallax</code>
+          <span class="text-small">0.3. A banner's photo moves at 70% of the scroll.</span>
         </li>
       </ul>
     </section>

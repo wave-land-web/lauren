@@ -128,6 +128,7 @@
   --ease-spring: cubic-bezier(0.34, -0.26, 0.28, 1.25);
   --transition: var(--duration) var(--ease);
   --transition-slow: var(--duration-slow) var(--ease);
+  --parallax: 0.3; /* how far a banner's photo trails the page as you scroll: 0 moves with it, 1 holds still */
 
   /* Stacking */
   --layer-menu: 2;
@@ -533,7 +534,7 @@ a:hover {
 
 /*
   Motion answers something you did: a hover, a press, a tab opening, a page
-  changing. Nothing moves by itself except the home page's opening.
+  changing, a scroll. Nothing moves by itself except the home page's opening.
 */
 
 /* Pages fade into one another. The menu bar holds still while they do.

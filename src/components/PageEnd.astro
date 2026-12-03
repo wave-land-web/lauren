@@ -17,9 +17,9 @@ const { next } = Astro.props
 <aside class="page-end surface" aria-label="Next page">
   {
     /* A real image, not a CSS background, so it waits to load until the reader
-       is near the end of the page. The sizes allow for the crop: on a phone the
-       banner is taller than the photo's shape, so the photo is drawn wider
-       than the screen. */
+       is near the end of the page. The sizes allow for the crop: for the
+       parallax the photo is taller than the banner by about a third of the
+       screen, so it's drawn wider than the screen, by most on a phone. */
     next.image && (
       <div class="photo">
         <Picture
@@ -27,7 +27,7 @@ const { next } = Astro.props
           formats={['avif']}
           fallbackFormat="webp"
           widths={[960, 1440, next.image.width]}
-          sizes="(max-width: 359px) 185vw, (max-width: 479px) 160vw, (max-width: 639px) 125vw, 100vw"
+          sizes="max(100vw, calc(1000px + 60vh))"
           alt=""
         />
       </div>
@@ -44,6 +44,12 @@ const { next } = Astro.props
 
     position: relative;
     isolation: isolate;
+
+    /* The parallax's timeline: the whole screen, menu included, so the photo
+       trails by just --parallax */
+    view-timeline: --page-end;
+    view-timeline-inset: 0;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -85,6 +91,39 @@ const { next } = Astro.props
 
   .page-end:hover .photo {
     transform: scale(1.03);
+  }
+
+  /* Parallax: as the banner crosses the screen, the photo trails the page by
+     --parallax of every pixel scrolled. The photo is taller than the banner by
+     exactly as far as it travels, half above and half below, so no edge ever
+     shows. Browsers without scroll-driven animations, and people who ask for
+     less motion, keep a still photo the banner's size. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .photo {
+        inset: calc(var(--parallax) * -0.5 * (100% + 100vh)) 0;
+        /* Longhands: the build would fold a shorthand and the timeline into one
+           `animation`, which browsers don't read yet */
+        animation-name: page-end-parallax;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --page-end;
+        animation-range: cover;
+      }
+    }
+  }
+
+  /* The banner crosses the screen in its own height plus the screen's. The
+     photo travels --parallax of that, and a translate counts in the photo's
+     own (taller) height, hence the fraction. */
+  @keyframes page-end-parallax {
+    from {
+      translate: 0
+        calc(var(--parallax) / (2 * (1 + var(--parallax))) * -1 * (100% + 100vh));
+    }
+    to {
+      translate: 0 calc(var(--parallax) / (2 * (1 + var(--parallax))) * (100% + 100vh));
+    }
   }
 
   p {
