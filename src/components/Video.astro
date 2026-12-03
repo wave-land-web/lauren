@@ -6,27 +6,38 @@
  */
 import { Icon } from 'astro-icon/components'
 
-export interface Props {
-  title: string
-  /** A YouTube video's id, or a Vimeo video's id and the hash from its link */
-  youtube?: string
-  vimeo?: { id: string; hash: string }
-  /** The still's address. YouTube's own is used when this is left out. */
-  poster?: string
-}
+/** One or the other. `poster` is the still's address. */
+type Source =
+  | {
+      /** A YouTube video's id. YouTube's own still is used when none is given. */
+      youtube: string
+      vimeo?: never
+      poster?: string
+    }
+  | {
+      /** A Vimeo video's id and the hash from its link. Vimeo has no still to fall back on. */
+      vimeo: { id: string; hash: string }
+      youtube?: never
+      poster: string
+    }
 
-const { title, youtube, vimeo, poster } = Astro.props
+export type Props = { title: string } & Source
 
-const watch = youtube
-  ? `https://www.youtube.com/watch?v=${youtube}`
-  : `https://vimeo.com/${vimeo?.id}/${vimeo?.hash}`
+const video = Astro.props
+const { title } = video
+
+const watch = video.vimeo
+  ? `https://vimeo.com/${video.vimeo.id}/${video.vimeo.hash}`
+  : `https://www.youtube.com/watch?v=${video.youtube}`
 
 // Privacy: YouTube's no-cookie player, and Vimeo asked not to track
-const player = youtube
-  ? `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1`
-  : `https://player.vimeo.com/video/${vimeo?.id}?h=${vimeo?.hash}&dnt=1&autoplay=1`
+const player = video.vimeo
+  ? `https://player.vimeo.com/video/${video.vimeo.id}?h=${video.vimeo.hash}&dnt=1&autoplay=1`
+  : `https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1`
 
-const still = poster ?? `https://i.ytimg.com/vi/${youtube}/maxresdefault.jpg`
+const still = video.vimeo
+  ? video.poster
+  : (video.poster ?? `https://i.ytimg.com/vi/${video.youtube}/maxresdefault.jpg`)
 ---
 
 <div class="video">
