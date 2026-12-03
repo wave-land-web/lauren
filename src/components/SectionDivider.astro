@@ -7,16 +7,18 @@ export interface Props {
   title: string
   /** The photo's address in each format */
   image?: { avif: string; webp: string }
+  /** The spot in the photo to keep in view, as a CSS position */
+  focus?: string
   /** A line under the title */
   description?: string
 }
 
-const { title, image, description } = Astro.props
+const { title, image, focus = 'center', description } = Astro.props
 
 // AVIF where the browser takes it, WebP otherwise
 const photo =
   image &&
-  `--photo: image-set(url(${image.avif}) type('image/avif'), url(${image.webp}) type('image/webp')); --photo-fallback: url(${image.webp});`
+  `--photo: image-set(url(${image.avif}) type('image/avif'), url(${image.webp}) type('image/webp')); --photo-fallback: url(${image.webp}); --focus: ${focus};`
 ---
 
 <div class="banner surface" style={photo}>
@@ -60,14 +62,22 @@ const photo =
   }
 
   /* The photo, darkened so the white type reads. The plain blue doesn't need
-     the shade. */
+     the shade. It starts under the menu, so the photo is cropped to what you
+     can see, and its focus (Lauren) lands in that, at any screen's shape:
+     a focus 20% across the photo sits 20% across the banner. */
   .photo {
     position: absolute;
-    inset: 0;
+    inset: var(--nav-height) 0 0;
     z-index: -1;
     background-image: var(--photo-fallback);
-    background-position: center;
+    background-position: var(--focus);
     background-size: cover;
+  }
+
+  /* Behind the menu, where it frosts once the page scrolls, the banner is as
+     dark as the shaded photo rather than blue */
+  .banner:has(.photo) {
+    background-color: var(--color-black);
   }
 
   @supports (background-image: image-set(url('photo.avif') type('image/avif'))) {

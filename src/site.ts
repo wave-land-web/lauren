@@ -19,6 +19,11 @@ export interface SitePage {
   lede?: string
   /** Banner photo */
   image?: ImageMetadata
+  /** Where Lauren's face is in the banner photo, as a CSS position ('22% 18%'):
+      a spot 22% across the photo sits 22% across the banner, so it stays in
+      view however a screen crops the photo. 0% for a face at the photo's very
+      edge keeps all of it. */
+  imageFocus?: string
 }
 
 const name = 'Lauren Vogelstein'
@@ -32,6 +37,7 @@ export const pages: SitePage[] = [
     description: "Lauren Vogelstein's path from dance and mathematics to the learning sciences.",
     blurb: 'My path from dance and mathematics to the learning sciences.',
     image: bannerAbout,
+    imageFocus: '22% 18%',
   },
   {
     href: '/research/',
@@ -42,6 +48,7 @@ export const pages: SitePage[] = [
     blurb: 'Projects and publications on dance, embodiment and computation in STEM learning.',
     lede: 'I work to widen the resources made available for learning and doing STEM in order to provide spaces where youth feel the expressiveness of their joint sense-making is valued and nurtured.',
     image: bannerResearch,
+    imageFocus: '0% 30%',
   },
   {
     href: '/lab/',
@@ -60,6 +67,7 @@ export const pages: SitePage[] = [
     blurb: 'How I teach, and the commitments behind it.',
     lede: 'Continually working through what it means for learning to occur through shifts in participation in communities of practice.',
     image: bannerTeaching,
+    imageFocus: '11% 41%',
   },
   {
     href: '/commitments/',
@@ -78,6 +86,7 @@ export const pages: SitePage[] = [
     description: 'Five choreographic works by Lauren Vogelstein, 2012 to 2017, with video.',
     blurb: 'Five works from 2012 to 2017, on video.',
     image: bannerChoreography,
+    imageFocus: '0% 39%',
   },
 ]
 

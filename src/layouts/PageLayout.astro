@@ -12,7 +12,7 @@ export interface Props {
 }
 
 const { href } = Astro.props
-const { title, description, label, lede, image } = page(href)
+const { title, description, label, lede, image, imageFocus } = page(href)
 const next = nextAfter(href)
 
 // The banner photo is a CSS background, so it's made here in both formats:
@@ -43,7 +43,7 @@ const banner = image && {
     <Navigation />
   </header>
   <main id="content">
-    <SectionDivider title={label} image={banner} description={lede} />
+    <SectionDivider title={label} image={banner} focus={imageFocus} description={lede} />
     <slot />
     {next && <PageEnd next={next} />}
   </main>
