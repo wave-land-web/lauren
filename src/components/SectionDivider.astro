@@ -36,8 +36,11 @@ const photo =
     min-height: calc(50vh + var(--nav-height));
 
     /* Clear of the fixed menu above, and of the point below, which cuts a
-       fifth of the banner's height off at the sides */
-    padding: var(--nav-height) var(--gutter) calc((50vh + var(--nav-height)) / 5);
+       fifth of the banner's height off at the sides. The same air is added
+       top and bottom, so a long line under the title can't touch the menu and
+       a short banner's title stays in the middle. */
+    padding: calc(var(--nav-height) + var(--space-md)) var(--gutter)
+      calc((50vh + var(--nav-height)) / 5 + var(--space-md));
     text-align: center;
     background-image: var(--photo-fallback);
     background-position: center;
@@ -64,7 +67,7 @@ const photo =
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--color-shade);
+    background: var(--color-shade-photo);
   }
 
   .title {

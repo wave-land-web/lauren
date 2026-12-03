@@ -60,7 +60,8 @@
   --color-pink-wash: #ff5c9850; /* decoration */
   --color-purple-wash: #848dad50; /* decoration */
   --color-white-frosted: #fffafae6; /* the menu bar once you scroll */
-  --color-shade: #00000050; /* darkens what's under it: photos, the page behind a dialog */
+  --color-shade: #00000050; /* darkens the page behind a dialog or the phone menu */
+  --color-shade-photo: #0000008c; /* darkens any photo enough for white type to pass AA on it */
   --color-shadow: #0000001a;
 
   /* Type */
