@@ -837,8 +837,8 @@ const projectData = [
 
   .project-dialog::backdrop {
     background: var(--color-shade);
-    -webkit-backdrop-filter: saturate(180%) blur(5px);
-    backdrop-filter: saturate(180%) blur(5px);
+    -webkit-backdrop-filter: var(--frost);
+    backdrop-filter: var(--frost);
     opacity: 0;
     transition: opacity var(--fade);
   }
@@ -911,8 +911,8 @@ const projectData = [
 
   /* Clear of the close button */
   .project-details :global(h2) {
-    min-height: 3rem;
-    padding-right: calc(3rem + var(--space-sm));
+    min-height: var(--icon-button);
+    padding-right: calc(var(--icon-button) + var(--space-sm));
     font-size: var(--text-lg);
   }
 

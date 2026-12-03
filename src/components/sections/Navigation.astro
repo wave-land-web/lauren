@@ -113,8 +113,8 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
 
   nav.scrolled {
     background-color: var(--color-white-frosted);
-    -webkit-backdrop-filter: saturate(180%) blur(5px);
-    backdrop-filter: saturate(180%) blur(5px);
+    -webkit-backdrop-filter: var(--frost);
+    backdrop-filter: var(--frost);
   }
 
   .wrapper {
@@ -201,8 +201,11 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: var(--icon-md);
-    height: var(--icon-md);
+    /* Big enough for a finger. The margin gives back what that adds, so the
+       lines stay where the smaller button had them. */
+    width: var(--tap);
+    height: var(--tap);
+    margin: calc((var(--icon-md) - var(--tap)) / 2);
     padding: 0;
     background-color: transparent;
     border: 0;
@@ -385,4 +388,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
   window.addEventListener('resize', handleMobileNavigationOnResize)
   hamburger?.addEventListener('click', handleMobileNavigationOnClick)
   mobileNavItems.forEach((item) => item.addEventListener('click', handleMobileNavigationOnClick))
+
+  // A page can open already scrolled: a reload, or a link to a part of it
+  handleNavigationOnScroll()
 </script>

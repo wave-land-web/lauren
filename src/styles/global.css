@@ -110,11 +110,13 @@
   --icon-sm: 1.5rem;
   --icon-md: 2rem;
   --icon-lg: 5rem;
+  --icon-button: 3rem; /* the round button around an icon */
 
   /* Shadow */
   --shadow: 0.25rem 0.25rem 0.5rem var(--color-shadow);
   --shadow-title: 2px 2px 0 var(--color-black); /* white titles over photos and color */
   --shadow-text: 1px 1px 0 var(--color-black);
+  --frost: saturate(180%) blur(5px); /* blurs what's behind: the menu bar, a dialog's backdrop */
 
   /* Motion */
   --duration: 0.3s;
@@ -374,8 +376,8 @@ a:hover {
   display: grid;
   place-items: center;
   flex: none;
-  width: 3rem;
-  height: 3rem;
+  width: var(--icon-button);
+  height: var(--icon-button);
   padding: 0;
   color: inherit;
   background-color: transparent;
