@@ -246,12 +246,12 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     display: none;
   }
 
-  /* Opening one: the card holds still while its cut-out stands up out of it,
-     the title changes over, and the words settle in under them. Only when
-     the reader opens it, so nothing moves as the page loads. */
+  /* Opening one: the card holds still while the photos fade from one to the
+     other, the title changes over, and the words slide up into place. Only
+     when the reader opens it, so nothing moves as the page loads. */
   @media (prefers-reduced-motion: no-preference) {
     .about[data-opened] .chapter[data-active] :global(.image-card img) {
-      animation: stand-up var(--duration-slow) var(--ease-out);
+      animation: fade-in var(--duration-slow) var(--ease-out);
     }
 
     .about[data-opened] .chapter[data-active] :global(.image-card-title) {
@@ -268,16 +268,14 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     }
   }
 
-  /* Up from behind the card's bottom edge, which it's clipped to as it comes */
-  @keyframes stand-up {
-    from {
-      opacity: 0;
-      clip-path: inset(-50% -50% 35% -50%);
-      translate: -50% 35%;
-    }
+  /* The last chapter's photo, laid over the new one as it fades out */
+  .about[data-opened] .chapter[data-active] :global(.image-card img.leaving) {
+    animation: fade-out var(--duration-slow) var(--ease-out) forwards;
+  }
 
+  @keyframes fade-out {
     to {
-      clip-path: inset(-50% -50% 0 -50%);
+      opacity: 0;
     }
   }
 
@@ -307,6 +305,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
   function openChapter(id: string) {
     const chapter = chapters.find((chapter) => chapter.id === id)
     if (!chapter) return
+    const last = chapters.find((chapter) => chapter.hasAttribute('data-active'))
 
     tabs.forEach((tab) => {
       const selected = tab.getAttribute('aria-controls') === id
@@ -314,6 +313,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       tab.tabIndex = selected ? 0 : -1
     })
     chapters.forEach((chapter) => chapter.toggleAttribute('data-active', chapter.id === id))
+    fadeFrom(last, chapter)
     history.replaceState(null, '', `#${id}`)
 
     // Scrolling to a chapter stops at the tabs above it, whether this script
@@ -327,6 +327,30 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
   // From the reader's first opening on, chapters arrive with their motion
   const about = document.querySelector<HTMLElement>('.about')!
   const opened = () => (about.dataset.opened = '')
+
+  // The photos fade from one to the other: a copy of the last one, already
+  // loaded, lies over the new one on its card and fades out as that fades in.
+  // The cards are the same size in the same place, so the copy sits where the
+  // last photo was.
+  function fadeFrom(last: HTMLElement | undefined, next: HTMLElement) {
+    about.querySelectorAll('img.leaving').forEach((copy) => copy.remove())
+    const photo = last?.querySelector('img')
+    const card = next.querySelector('.image-card')
+    if (!photo?.currentSrc || !card || last === next || !about.hasAttribute('data-opened')) return
+
+    const copy = photo.cloneNode() as HTMLImageElement
+    copy.removeAttribute('srcset')
+    copy.removeAttribute('sizes')
+    copy.src = photo.currentSrc
+    copy.alt = ''
+    copy.classList.add('leaving')
+    card.append(copy)
+
+    // Gone when it has faded, or straight away if nothing fades it
+    const fade = copy.getAnimations()[0]
+    if (fade) fade.finished.then(() => copy.remove(), () => copy.remove())
+    else copy.remove()
+  }
 
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
