@@ -25,7 +25,7 @@ const Target = href ? 'a' : 'button'
 ---
 
 <div class:list={['open-card card', className]} {...attributes}>
-  {icon && <Icon name={icon} class="icon" />}
+  {icon && <Icon aria-hidden="true" name={icon} class="icon" />}
   <h3><Target class="target" href={href}>{title}</Target></h3>
   <p>{description}</p>
   <span class="icon-button" aria-hidden="true"><Icon name="arrow-right" /></span>
