@@ -495,6 +495,15 @@ a:hover {
 
 /* ---------------------------------------------------------------- 7. Layout */
 
+/* Everything above the footer. It lies over the footer and lifts off it at
+   the end, so the footer is revealed underneath (see Footer.astro). */
+.page {
+  position: relative;
+  z-index: 1;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-lg);
+}
+
 /* A page's content: room above and below, a gutter at the sides, centered.
    Page width, or the reading column if it says .narrow. */
 .section {
