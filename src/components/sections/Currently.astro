@@ -91,13 +91,13 @@ import Block from '../Block.astro'
     box-shadow: var(--shadow);
   }
 
-  /* One role under the other on a phone, side by side when there's room */
+  /* One role under the other, side by side once each has room for its text */
   .roles {
     display: grid;
     gap: var(--space-lg);
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1200px) {
     .roles {
       grid-template-columns: repeat(3, 1fr);
     }

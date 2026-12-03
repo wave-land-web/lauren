@@ -804,9 +804,14 @@ const projectData = [
     gap: var(--space-lg);
   }
 
+  /* From a tablet up, as many columns as fit at 400px each, and never fewer
+     than two */
   @media (min-width: 768px) {
     .project-container {
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(400px, 50% - var(--space-lg) / 2), 1fr)
+      );
     }
   }
 
