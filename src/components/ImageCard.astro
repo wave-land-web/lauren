@@ -53,7 +53,7 @@ const Title = headingLevel ? (`h${headingLevel}` as const) : 'p'
     bottom: 0;
     left: 50%;
     max-width: clamp(200px, 50vw, 275px);
-    filter: drop-shadow(var(--shadow));
+    filter: var(--shadow-cutout);
     transform: translateX(-50%);
   }
 </style>

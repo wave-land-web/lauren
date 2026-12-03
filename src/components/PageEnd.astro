@@ -146,12 +146,16 @@ const { next } = Astro.props
     }
   }
 
-  p {
+  h2 {
+    margin-bottom: var(--space-sm);
+  }
+
+  /* A soft halo lifts the words off a photo. On plain color they don't need one. */
+  .page-end:has(.photo) p {
     text-shadow: var(--shadow-text);
   }
 
-  h2 {
-    margin-bottom: var(--space-sm);
+  .page-end:has(.photo) h2 {
     text-shadow: var(--shadow-title);
   }
 

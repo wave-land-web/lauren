@@ -67,6 +67,7 @@ const player = video.vimeo
     aspect-ratio: 16 / 9;
     background-color: var(--color-black);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
   }
 
   /* Everything inside takes the same corners, rather than being clipped to
@@ -107,7 +108,7 @@ const player = video.vimeo
     color: var(--color-white);
     background-color: var(--color-pink);
     border-color: transparent;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-sm);
   }
 
   .play:is(:hover, :focus-visible) .icon-button {

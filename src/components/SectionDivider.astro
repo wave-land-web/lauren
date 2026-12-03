@@ -119,13 +119,17 @@ const photo =
     }
   }
 
-  .title {
-    text-shadow: var(--shadow-title);
-  }
-
   p {
     max-width: 700px;
     padding-inline: var(--space-sm);
+  }
+
+  /* A soft halo lifts the words off a photo. On plain color they don't need one. */
+  .banner:has(.photo) .title {
+    text-shadow: var(--shadow-title);
+  }
+
+  .banner:has(.photo) p {
     text-shadow: var(--shadow-text);
   }
 </style>

@@ -209,9 +209,13 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
         <div class="shape" style="border-radius: var(--radius-sm)"><code>--radius-sm</code></div>
         <div class="shape" style="border-radius: var(--radius-card)"><code>--radius-card</code></div>
         <div class="shape" style="border-radius: var(--radius-pill)"><code>--radius-pill</code></div>
-        <div class="shape" style="box-shadow: var(--shadow); border-color: transparent">
-          <code>--shadow</code>
-        </div>
+        {
+          ['shadow-sm', 'shadow', 'shadow-lg'].map((name) => (
+            <div class="shape" style={`box-shadow: var(--${name}); border-color: transparent`}>
+              <code>--{name}</code>
+            </div>
+          ))
+        }
       </div>
     </section>
 

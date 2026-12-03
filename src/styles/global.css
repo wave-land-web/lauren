@@ -63,7 +63,7 @@
   --color-white-frosted: #fffafae6; /* the menu bar once you scroll */
   --color-shade: #00000050; /* darkens the page behind a dialog or the phone menu */
   --color-shade-photo: #0000008c; /* darkens any photo enough for white type to pass AA on it */
-  --color-shadow: #0000001a;
+  --color-shadow: 30 26 77; /* indigo 950, as channels so each shadow sets its own opacity */
 
   /* Type */
   --font: 'Cooper', Georgia, serif;
@@ -113,10 +113,23 @@
   --icon-lg: 5rem;
   --icon-button: 3rem; /* the round button around an icon */
 
-  /* Shadow */
-  --shadow: 0.25rem 0.25rem 0.5rem var(--color-shadow);
-  --shadow-title: 2px 2px 0 var(--color-black); /* white titles over photos and color */
-  --shadow-text: 1px 1px 0 var(--color-black);
+  /* Shadow: light from straight above, tinted indigo rather than grey, and in
+     layers (a tight contact shadow, then a wider, fainter spread) the way a
+     real one falls. Higher things cast longer, softer shadows. */
+  --shadow-sm: /* things you press: buttons, the chosen chip, the menu bar */
+    0 1px 2px rgb(var(--color-shadow) / 0.08), 0 2px 6px -1px rgb(var(--color-shadow) / 0.1);
+  --shadow: /* things that rest on the page: cards, photos, videos */
+    0 1px 2px rgb(var(--color-shadow) / 0.05), 0 4px 8px -2px rgb(var(--color-shadow) / 0.07),
+    0 12px 24px -6px rgb(var(--color-shadow) / 0.1);
+  --shadow-lg: /* things that float over the page: a dialog */
+    0 2px 4px rgb(var(--color-shadow) / 0.06), 0 12px 24px -6px rgb(var(--color-shadow) / 0.12),
+    0 32px 64px -12px rgb(var(--color-shadow) / 0.2);
+  --shadow-cutout: /* a cut-out photo: a filter, so it follows the person's outline */
+    drop-shadow(0 1px 1px rgb(var(--color-shadow) / 0.15))
+    drop-shadow(0 8px 12px rgb(var(--color-shadow) / 0.2));
+  --shadow-title: /* white titles over photos and color: a soft dark halo */
+    0 1px 2px rgb(0 0 0 / 0.25), 0 2px 24px rgb(0 0 0 / 0.3);
+  --shadow-text: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 12px rgb(0 0 0 / 0.25);
   --frost: saturate(180%) blur(5px); /* blurs what's behind: the menu bar, a dialog's backdrop */
 
   /* Motion */
@@ -337,7 +350,7 @@ a:hover {
   background-color: var(--color-pink);
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
   transition:
     color var(--transition),
     background-color var(--transition),
@@ -425,7 +438,7 @@ a:hover {
 .chip:is([aria-selected='true'], [aria-pressed='true']) {
   color: var(--color-white);
   background-color: var(--color-pink);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 
 /* -------------------------------------------------------------- 6. Surfaces */
