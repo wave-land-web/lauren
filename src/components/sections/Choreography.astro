@@ -1,13 +1,10 @@
+---
+import Video from '../Video.astro'
+---
+
 <section class="choreography section">
   <div class="project">
-    <div class="video-wrapper">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/K2VHhsndGBs"
-        title="Video: I think I heard you say that once. (2013)"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        loading="lazy"
-        allowfullscreen></iframe>
-    </div>
+    <Video title="I think I heard you say that once. (2013)" youtube="K2VHhsndGBs" />
     <h2 class="text-heading">I think I heard you say that once. (2013)</h2>
     <p>
       This process explored two things: (1) how to bring the comfort in moving together in the
@@ -16,38 +13,21 @@
     </p>
   </div>
   <div class="project">
-    <div class="video-wrapper">
-      <iframe
-        src="https://player.vimeo.com/video/208358653?h=b244de2512&dnt=1"
-        title="Video: Hawaii (2017)"
-        allow="autoplay; fullscreen; picture-in-picture"
-        loading="lazy"
-        allowfullscreen></iframe>
-    </div>
+    <Video
+      title="Hawaii (2017)"
+      vimeo={{ id: '208358653', hash: 'b244de2512' }}
+      poster="https://i.vimeocdn.com/video/623694301-c1dd01bc7ab767b5ba44f4280a321b3efa875f9b220959c4bad8e1972484de09-d_1280"
+    />
     <h2 class="text-heading">Hawaii (2017)</h2>
     <p>This process explored opposite dynamics both simultaneously and separately.</p>
   </div>
   <div class="project">
-    <div class="video-wrapper">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/uKJcCuIs3rc"
-        title="Video: The Walk to the Front is Complicated (2014)"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        loading="lazy"
-        allowfullscreen></iframe>
-    </div>
+    <Video title="The Walk to the Front is Complicated (2014)" youtube="uKJcCuIs3rc" />
     <h2 class="text-heading">The Walk to the Front is Complicated (2014)</h2>
     <p>This process explored variation in repetition as tied to changes in experience.</p>
   </div>
   <div class="project">
-    <div class="video-wrapper">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/t5CXe_8BbQE"
-        title="Video: QED (2013)"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        loading="lazy"
-        allowfullscreen></iframe>
-    </div>
+    <Video title="QED (2013)" youtube="t5CXe_8BbQE" />
     <h2 class="text-heading">QED (2013)</h2>
     <p>
       This process explored how to physicalize <a
@@ -58,14 +38,11 @@
     </p>
   </div>
   <div class="project">
-    <div class="video-wrapper">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/hdl3JwTlD1U"
-        title="Video: Seriously? (2012)"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        loading="lazy"
-        allowfullscreen></iframe>
-    </div>
+    <Video
+      title="Seriously? (2012)"
+      youtube="hdl3JwTlD1U"
+      poster="https://i.ytimg.com/vi/hdl3JwTlD1U/sddefault.jpg"
+    />
     <h2 class="text-heading">Seriously? (2012)</h2>
     <p>This process explored a choreographic definition of humor as the unexpected.</p>
   </div>
@@ -98,16 +75,8 @@
     }
   }
 
-  .video-wrapper {
-    aspect-ratio: 16 / 9;
+  .project :global(.video) {
     margin-bottom: var(--space-sm);
-  }
-
-  .video-wrapper iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
   }
 
   .project h2 {
