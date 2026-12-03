@@ -94,8 +94,9 @@
   --space-section: clamp(3.5rem, 8vw, 6rem); /* above and below a page's content */
   --gutter: 1rem; /* between content and the edge of the screen */
 
-  /* Widths */
-  --width-page: 1440px;
+  /* Widths: three, one for each kind of thing, centered on the same line */
+  --width-frame: 1440px; /* the menu and the opening: the site's frame */
+  --width-page: 1200px; /* a page's content: cards, photos, videos, side by side */
   --width-text: 800px; /* a comfortable reading column */
   --nav-height: 111px;
 
@@ -485,7 +486,7 @@ a:hover {
 /* ---------------------------------------------------------------- 7. Layout */
 
 /* A page's content: room above and below, a gutter at the sides, centered.
-   As wide as the menu, unless it says .narrow. */
+   Page width, or the reading column if it says .narrow. */
 .section {
   max-width: calc(var(--section-width, var(--width-page)) + 2 * var(--gutter));
   margin-inline: auto;

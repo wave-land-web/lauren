@@ -44,14 +44,14 @@ const player = video.vimeo
 
 <div class="video">
   <a class="play" href={watch} data-player={player} data-title={`Video: ${title}`}>
-    {/* Half the page beside another from a tablet up, so drawn up to 704px
+    {/* Half the page beside another from a tablet up, so drawn up to 584px
         wide. The largest size is as big as the stills come. */}
     <Picture
       src={poster}
       formats={['avif']}
       fallbackFormat="webp"
       widths={[400, 640, 960, 1280]}
-      sizes="(min-width: 1472px) 704px, (min-width: 768px) calc(50vw - 2rem), calc(100vw - 2rem)"
+      sizes="(min-width: 1232px) 584px, (min-width: 768px) calc(50vw - 2rem), calc(100vw - 2rem)"
       alt=""
     />
     {/* Its own copy of the icon, not a reference to the first one on the page,

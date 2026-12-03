@@ -205,6 +205,20 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
           ))
         }
       </ul>
+      <ul class="rows">
+        {
+          [
+            ['frame', 'The menu and the opening'],
+            ['page', "A page's content: cards, photos, videos, side by side"],
+            ['text', 'A reading column, with .narrow'],
+          ].map(([name, use]) => (
+            <li>
+              <code>--width-{name}</code>
+              <span>{use}</span>
+            </li>
+          ))
+        }
+      </ul>
       <div class="actions start">
         <div class="shape" style="border-radius: var(--radius-sm)"><code>--radius-sm</code></div>
         <div class="shape" style="border-radius: var(--radius-card)"><code>--radius-card</code></div>
