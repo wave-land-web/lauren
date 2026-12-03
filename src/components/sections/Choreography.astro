@@ -1,10 +1,19 @@
 ---
+import hawaii from '../../assets/still-hawaii.jpg'
+import iThinkIHeardYouSayThatOnce from '../../assets/still-i-think-i-heard-you-say-that-once.jpg'
+import qed from '../../assets/still-qed.jpg'
+import seriously from '../../assets/still-seriously.jpg'
+import theWalkToTheFrontIsComplicated from '../../assets/still-the-walk-to-the-front-is-complicated.jpg'
 import Video from '../Video.astro'
 ---
 
 <section class="choreography section">
   <div class="project">
-    <Video title="I think I heard you say that once. (2013)" youtube="K2VHhsndGBs" />
+    <Video
+      title="I think I heard you say that once. (2013)"
+      youtube="K2VHhsndGBs"
+      poster={iThinkIHeardYouSayThatOnce}
+    />
     <h2 class="text-heading">I think I heard you say that once. (2013)</h2>
     <p>
       This process explored two things: (1) how to bring the comfort in moving together in the
@@ -16,18 +25,22 @@ import Video from '../Video.astro'
     <Video
       title="Hawaii (2017)"
       vimeo={{ id: '208358653', hash: 'b244de2512' }}
-      poster="https://i.vimeocdn.com/video/623694301-c1dd01bc7ab767b5ba44f4280a321b3efa875f9b220959c4bad8e1972484de09-d_1280"
+      poster={hawaii}
     />
     <h2 class="text-heading">Hawaii (2017)</h2>
     <p>This process explored opposite dynamics both simultaneously and separately.</p>
   </div>
   <div class="project">
-    <Video title="The Walk to the Front is Complicated (2014)" youtube="uKJcCuIs3rc" />
+    <Video
+      title="The Walk to the Front is Complicated (2014)"
+      youtube="uKJcCuIs3rc"
+      poster={theWalkToTheFrontIsComplicated}
+    />
     <h2 class="text-heading">The Walk to the Front is Complicated (2014)</h2>
     <p>This process explored variation in repetition as tied to changes in experience.</p>
   </div>
   <div class="project">
-    <Video title="QED (2013)" youtube="t5CXe_8BbQE" />
+    <Video title="QED (2013)" youtube="t5CXe_8BbQE" poster={qed} />
     <h2 class="text-heading">QED (2013)</h2>
     <p>
       This process explored how to physicalize <a
@@ -38,11 +51,7 @@ import Video from '../Video.astro'
     </p>
   </div>
   <div class="project">
-    <Video
-      title="Seriously? (2012)"
-      youtube="hdl3JwTlD1U"
-      poster="https://i.ytimg.com/vi/hdl3JwTlD1U/sddefault.jpg"
-    />
+    <Video title="Seriously? (2012)" youtube="hdl3JwTlD1U" poster={seriously} />
     <h2 class="text-heading">Seriously? (2012)</h2>
     <p>This process explored a choreographic definition of humor as the unexpected.</p>
   </div>
