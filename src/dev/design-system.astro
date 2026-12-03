@@ -1,8 +1,10 @@
 ---
 /**
  * The design system on one page: every token and every shared piece from
- * src/styles/global.css, drawn with the real thing. Not in the menu, the site
- * map or search results. Check it after changing global.css.
+ * src/styles/global.css, drawn with the real thing. A private reference: it
+ * exists only at /design-system/ while `npm run dev` is running, and is never
+ * built into the site (see astro.config.mjs). Check it after changing
+ * global.css.
  */
 import Block from '../components/Block.astro'
 import OpenCard from '../components/OpenCard.astro'
@@ -63,7 +65,6 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
 <Layout
   title="Design system · Lauren Vogelstein"
   description="The colors, type, spacing and shared pieces this site is built from."
-  noindex
 >
   <header>
     <Navigation />

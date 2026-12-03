@@ -12,7 +12,7 @@
   9. Motion      page fades, the shared fade-in, reduced motion
 
   Components build on these and keep only what is theirs alone. Every one of
-  them is shown on /design-system/.
+  them is shown on /design-system/ while `npm run dev` is running.
 */
 
 /* Cooper is one family with two weights, so "bold" is always the real Bold */
@@ -280,7 +280,6 @@ h5,
 
 .text-label {
   font-size: var(--text-xs);
-  font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
