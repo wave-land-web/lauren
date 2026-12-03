@@ -3,7 +3,7 @@
 
   1. Tokens      every basic value: color, type, space, shape, shadow, motion
   2. Base        how plain HTML looks
-  3. Text        the six text types
+  3. Text        the seven text types
   4. Links       one link, which takes its color from where it sits
   5. Buttons     .button, .icon-button, .chip
   6. Surfaces    .surface (a block of color), .card (an outlined box)
@@ -224,7 +224,7 @@ body:has(dialog[open], .hamburger[aria-expanded='true']) {
 /* ------------------------------------------------------------------ 3. Text */
 
 /*
-  Six text types. Headings get theirs by default; the classes are for when the
+  Seven text types. Headings get theirs by default; the classes are for when the
   right tag and the right look differ (an h2 that should read as a heading, not
   a title).
 
