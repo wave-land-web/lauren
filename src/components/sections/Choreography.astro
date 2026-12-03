@@ -58,13 +58,11 @@ import Video from '../Video.astro'
 </section>
 
 <style>
-  /* One video per row on a phone, two from a tablet up. Each project, video
-     and words alike, keeps the gutter. */
+  /* One video per row on a phone, two from a tablet up, spaced like the
+     cards on Research so the page lines up with the menu */
   .choreography {
     display: grid;
-    gap: var(--space-xl) var(--space-sm);
-    max-width: var(--width-page);
-    padding-inline: 0;
+    gap: var(--space-xl) var(--space-lg);
   }
 
   @media (min-width: 768px) {
@@ -74,7 +72,6 @@ import Video from '../Video.astro'
   }
 
   .project {
-    padding: 0 var(--gutter);
     text-align: center;
   }
 

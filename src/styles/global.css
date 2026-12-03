@@ -96,7 +96,6 @@
 
   /* Widths */
   --width-page: 1440px;
-  --width-wide: 1200px;
   --width-text: 800px; /* a comfortable reading column */
   --nav-height: 111px;
 
@@ -473,15 +472,11 @@ a:hover {
 /* ---------------------------------------------------------------- 7. Layout */
 
 /* A page's content: room above and below, a gutter at the sides, centered.
-   As wide as the page unless it says .wide or .narrow. */
+   As wide as the menu, unless it says .narrow. */
 .section {
   max-width: calc(var(--section-width, var(--width-page)) + 2 * var(--gutter));
   margin-inline: auto;
   padding: var(--space-section) var(--gutter);
-}
-
-.section.wide {
-  --section-width: var(--width-wide);
 }
 
 .section.narrow {
