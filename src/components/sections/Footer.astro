@@ -43,46 +43,72 @@ import { email, pages, scholar } from '../../site'
       </ul>
     </div>
   </div>
-  <p class="footer-text text-small">
-    &copy; <span id="copyright">{new Date().getFullYear()}</span> laurenvogelstein.com. All rights reserved.
-  </p>
-  <p class="footer-text text-small">
-    Website by
-    <a href="https://wavelandweb.com" target="_blank" rel="noopener noreferrer">
-      Wave Land Web <Icon aria-hidden="true" name="arrow-top-right" /></a
-    >
-  </p>
+  <div class="legal text-small">
+    <p>
+      &copy; <span id="copyright">{new Date().getFullYear()}</span> laurenvogelstein.com. All rights reserved.
+    </p>
+    <p>
+      Website by
+      <a href="https://wavelandweb.com" target="_blank" rel="noopener noreferrer">
+        Wave Land Web <Icon aria-hidden="true" name="arrow-top-right" /></a
+      >
+    </p>
+  </div>
 </footer>
 
 <style>
-  /* Links are black here: pink is too faint on the wash */
+  /* As wide as the page's content, and short: the site map runs across in a
+     line, and the small print sits in one row under a hairline.
+     Links are black here: pink is too faint on the wash. */
   footer {
     --link: var(--color-black);
 
-    padding: var(--space-lg);
+    padding: var(--space-lg) var(--gutter);
     background: linear-gradient(-45deg, var(--color-purple-wash) 25%, var(--color-pink-wash));
   }
 
-  .wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-lg);
-    max-width: var(--width-text);
-    margin: 0 auto var(--space-md);
+  .wrapper,
+  .legal {
+    max-width: var(--width-page);
+    margin-inline: auto;
   }
 
-  .footer-section {
-    margin-bottom: var(--space-md);
+  /* Stacked on a phone; site map, contact and connect side by side on a
+     desktop, the site map taking what's left */
+  .wrapper {
+    display: grid;
+    gap: var(--space-md) var(--space-xl);
+  }
+
+  @media (min-width: 1024px) {
+    .wrapper {
+      grid-template-columns: 1fr auto auto;
+    }
   }
 
   .footer-section h2 {
-    margin-bottom: var(--space-sm);
+    margin-bottom: var(--space-xs);
     font-size: inherit;
   }
 
-  .site-map li {
-    margin-bottom: var(--space-xs);
+  .site-map {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-md);
+  }
+
+  /* Under a finger each link grows to the press size */
+  @media (pointer: coarse) {
+    .site-map {
+      row-gap: 0;
+    }
+
+    .site-map a,
+    .icons a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--tap);
+    }
   }
 
   .icons {
@@ -96,17 +122,23 @@ import { email, pages, scholar } from '../../site'
     height: var(--icon-sm);
   }
 
-  .footer-text {
-    text-align: center;
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-md);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid rgb(var(--color-shadow) / 0.15);
   }
 
-  .footer-text a {
+  .legal a {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2xs);
   }
 
-  .footer-text [data-icon] {
+  .legal [data-icon] {
     width: 0.5rem;
     height: 0.5rem;
     stroke: currentColor;
