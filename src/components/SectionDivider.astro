@@ -5,16 +5,22 @@
  */
 export interface Props {
   title: string
-  imageUrl?: string
+  /** The photo's address in each format */
+  image?: { avif: string; webp: string }
   /** A line under the title */
   description?: string
 }
 
-const { title, imageUrl, description } = Astro.props
+const { title, image, description } = Astro.props
+
+// AVIF where the browser takes it, WebP otherwise
+const photo =
+  image &&
+  `--photo: image-set(url(${image.avif}) type('image/avif'), url(${image.webp}) type('image/webp')); --photo-fallback: url(${image.webp});`
 ---
 
-<div class="banner surface" style={imageUrl && `background-image: url(${imageUrl});`}>
-  {imageUrl && <div class="shade" />}
+<div class="banner surface" style={photo}>
+  {image && <div class="shade" />}
   <h1 class="title">{title}</h1>
   {description && <p class="text-lead">{description}</p>}
 </div>
@@ -33,9 +39,16 @@ const { title, imageUrl, description } = Astro.props
        fifth of the banner's height off at the sides */
     padding: var(--nav-height) var(--gutter) calc((50vh + var(--nav-height)) / 5);
     text-align: center;
+    background-image: var(--photo-fallback);
     background-position: center;
     background-size: cover;
     clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+  }
+
+  @supports (background-image: image-set(url('photo.avif') type('image/avif'))) {
+    .banner {
+      background-image: var(--photo);
+    }
   }
 
   /* The photo stays put while the page scrolls: wide screens only, and only

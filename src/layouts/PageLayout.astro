@@ -13,16 +13,37 @@ export interface Props {
 
 const { href } = Astro.props
 const { title, description, label, lede, image } = page(href)
-const banner = image && (await getImage({ src: image }))
 const next = nextAfter(href)
+
+// The banner photo is a CSS background, so it's made here in both formats:
+// AVIF for the browsers that take it (about half the size), WebP for the rest
+const banner = image && {
+  avif: (await getImage({ src: image, format: 'avif' })).src,
+  webp: (await getImage({ src: image, format: 'webp' })).src,
+}
 ---
 
 <Layout title={title} description={description}>
+  {
+    /* The banner photo is the largest thing on screen as the page opens, and a
+       browser only finds a CSS background once the styles are worked out. This
+       starts it loading straight away. */
+    banner && (
+      <link
+        slot="head"
+        rel="preload"
+        as="image"
+        type="image/avif"
+        href={banner.avif}
+        fetchpriority="high"
+      />
+    )
+  }
   <header>
     <Navigation />
   </header>
   <main id="content">
-    <SectionDivider title={label} imageUrl={banner?.src} description={lede} />
+    <SectionDivider title={label} image={banner} description={lede} />
     <slot />
     {next && <PageEnd next={next} />}
   </main>

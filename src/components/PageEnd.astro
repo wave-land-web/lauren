@@ -4,7 +4,7 @@
  * end. It looks like the banner that page opens with, and the page's content
  * points down into it.
  */
-import { getImage } from 'astro:assets'
+import { Picture } from 'astro:assets'
 import type { SitePage } from '../site'
 
 export interface Props {
@@ -12,11 +12,27 @@ export interface Props {
 }
 
 const { next } = Astro.props
-const photo = next.image && (await getImage({ src: next.image }))
 ---
 
 <aside class="page-end surface" aria-label="Next page">
-  {photo && <div class="photo" style={`background-image: url(${photo.src});`} />}
+  {
+    /* A real image, not a CSS background, so it waits to load until the reader
+       is near the end of the page. The sizes allow for the crop: the banner is
+       taller than the photo's shape on a narrow screen, so the photo is drawn
+       wider than the screen. */
+    next.image && (
+      <div class="photo">
+        <Picture
+          src={next.image}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[960, 1440, next.image.width]}
+          sizes="(max-width: 639px) 225vw, (max-width: 1023px) 150vw, 100vw"
+          alt=""
+        />
+      </div>
+    )
+  }
   <p class="text-lead">Next</p>
   <h2 class="text-display">{next.label}</h2>
   <a class="button" href={next.href}>Go to {next.label}</a>
@@ -50,9 +66,13 @@ const photo = next.image && (await getImage({ src: next.image }))
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-position: center;
-    background-size: cover;
     transition: transform var(--transition-slow);
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .photo::after {

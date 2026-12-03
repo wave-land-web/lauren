@@ -7,12 +7,15 @@ import Block from '../Block.astro'
 
 <section class="lab section narrow">
   <div class="part logo surface deep">
+    {/* The largest thing in view as the page opens, so it loads first */}
     <Picture
       src={logo}
-      formats={['avif', 'webp']}
+      formats={['avif']}
+      fallbackFormat="webp"
       widths={[400, 800, 1200, 1600]}
       sizes="(min-width: 832px) 800px, calc(100vw - 2rem)"
       alt="RESET: Researching Embodied Social Ensemble Technologies Lab"
+      priority
     />
   </div>
 

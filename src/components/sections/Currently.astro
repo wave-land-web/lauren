@@ -9,7 +9,8 @@ import Block from '../Block.astro'
   <div class="intro">
     <Picture
       src={currentlyImage}
-      formats={['avif', 'webp']}
+      formats={['avif']}
+      fallbackFormat="webp"
       widths={[400, 800, 1200, 1600]}
       sizes="(min-width: 1232px) 690px, (min-width: 1024px) 58vw, calc(100vw - 2rem)"
       alt="A large group of people standing close together and smiling in a seminar room, in front of a projector screen"

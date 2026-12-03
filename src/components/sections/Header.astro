@@ -17,11 +17,15 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
         loading="eager"
         class="image-one"
       />
+      {/* The largest thing on screen as Home opens, so it loads first */}
       <Picture
         src={headshot}
-        formats={['avif', 'webp']}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={[300, headshot.width]}
+        sizes="(max-height: 700px) 39vh, 300px"
         alt="Lauren Vogelstein Headshot"
-        loading="eager"
+        priority
         class="image-two"
       />
     </div>

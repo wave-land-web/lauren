@@ -16,7 +16,15 @@ const Title = headingLevel ? (`h${headingLevel}` as const) : 'p'
 
 <div class="image-card surface">
   <Title class="image-card-title text-title">{title}</Title>
-  <Picture src={image} formats={['avif', 'webp']} alt={alt} />
+  {/* Drawn 200 to 275px wide, so three sizes cover every screen up to 3x */}
+  <Picture
+    src={image}
+    formats={['avif']}
+    fallbackFormat="webp"
+    widths={[275, 550, 825]}
+    sizes="(min-width: 550px) 275px, max(200px, 50vw)"
+    alt={alt}
+  />
 </div>
 
 <style>
