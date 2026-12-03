@@ -878,10 +878,20 @@ const projectData = [
     }
   }
 
+  /* The close button stays in the dialog's top corner while a long write-up
+     scrolls under it: its form sticks to the top and takes up no room */
+  .project-dialog form {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 0;
+  }
+
   .close {
     position: absolute;
-    top: var(--space-md);
-    right: var(--space-md);
+    top: calc(var(--space-md) - var(--space-card));
+    right: calc(var(--space-md) - var(--space-card));
+    background-color: var(--color-white);
   }
 
   .close :global(svg) {
