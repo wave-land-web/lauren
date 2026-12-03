@@ -3,18 +3,62 @@ import OpenCard from '../components/OpenCard.astro'
 import Currently from '../components/sections/Currently.astro'
 import Header from '../components/sections/Header.astro'
 import Layout from '../layouts/Layout.astro'
-import { pages } from '../site'
+import { email, pages, scholar } from '../site'
+
+const description =
+  'Lauren Vogelstein is an Assistant Professor of Technology, Media, & Learning at Teachers College, Columbia University. She designs and studies STEAM learning environments where the A in STEAM is as respected as the STEM disciplines involved.'
+
+// Who the site is about, in the form search engines read (schema.org). Every
+// fact here is already on the site: the hero, the CV page and the footer.
+const site = Astro.site!.href
+const person = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${site}#website`, url: site, name: 'Lauren Vogelstein' },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${site}#profile`,
+      url: site,
+      isPartOf: { '@id': `${site}#website` },
+      mainEntity: { '@id': `${site}#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${site}#person`,
+      name: 'Lauren Vogelstein',
+      honorificSuffix: 'PhD',
+      jobTitle: 'Assistant Professor of Technology, Media, & Learning',
+      description,
+      url: site,
+      image: new URL('/og.jpg', site).href,
+      email: `mailto:${email}`,
+      worksFor: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Teachers College, Columbia University',
+        url: 'https://www.tc.columbia.edu/',
+      },
+      alumniOf: ['Vanderbilt University', 'Northwestern University', 'Fordham University'].map(
+        (name) => ({ '@type': 'CollegeOrUniversity', name }),
+      ),
+      sameAs: [scholar],
+    },
+  ],
+}
 ---
 
-<Layout
-  title="Lauren Vogelstein"
-  description="Lauren Vogelstein is an Assistant Professor of Technology, Media, & Learning at Teachers College, Columbia University. She designs and studies STEAM learning environments where the A in STEAM is as respected as the STEM disciplines involved."
->
+<Layout title="Lauren Vogelstein" description={description}>
+  <script
+    slot="head"
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(person).replaceAll('<', '\\u003c')}
+  />
+
   <!-- Links saved from the single-page site (/#research…) go to the page that section became -->
   <script is:inline>
     {
       const section = location.hash.slice(1)
-      const moved = ['about', 'research', 'teaching', 'commitments', 'choreography']
+      const moved = ['about', 'research', 'teaching', 'commitments', 'choreography', 'cv']
       if (moved.includes(section)) location.replace(`/${section}/`)
     }
   </script>

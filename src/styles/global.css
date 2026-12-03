@@ -18,9 +18,7 @@
 /* Cooper is one family with two weights, so "bold" is always the real Bold */
 @font-face {
   font-family: 'Cooper';
-  src:
-    url('/fonts/CooperBT-Light.woff2') format('woff2'),
-    url('/fonts/CooperBT-Light.woff') format('woff');
+  src: url('../assets/fonts/CooperBT-Light.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -28,9 +26,7 @@
 
 @font-face {
   font-family: 'Cooper';
-  src:
-    url('/fonts/CooperBT-Bold.woff2') format('woff2'),
-    url('/fonts/CooperBT-Bold.woff') format('woff');
+  src: url('../assets/fonts/CooperBT-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;

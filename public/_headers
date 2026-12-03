@@ -1,3 +1,9 @@
 # Fingerprinted build assets never change, so browsers can keep them
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Every response: files are only ever read as the type they're served as, and
+# links out of the site pass on its address, never the page
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
