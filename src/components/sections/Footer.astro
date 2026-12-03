@@ -67,16 +67,6 @@ import { cv, email, pages, scholar } from '../../site'
     background: linear-gradient(-45deg, var(--color-purple-wash) 25%, var(--color-pink-wash));
   }
 
-  /* It waits underneath the page, held at the bottom of the screen, and the
-     page lifts off it as you reach the end. Only where all of it fits on
-     screen: a footer taller than the window would keep its top out of sight. */
-  @media (min-height: 40rem) {
-    footer {
-      position: sticky;
-      bottom: 0;
-    }
-  }
-
   .wrapper,
   .legal {
     max-width: var(--width-page);
