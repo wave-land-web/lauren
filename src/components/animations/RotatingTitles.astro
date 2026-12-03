@@ -1,4 +1,6 @@
-<div class="titles">
+{/* A tab stop, so the keyboard or a tap can hold the titles still as a
+    resting pointer does */}
+<div class="titles" tabindex="0">
   <p data-index="1" class="text-label active">Learning Scientist</p>
   <p data-index="2" class="text-label">Dancer</p>
   <p data-index="3" class="text-label">Collaborator</p>
@@ -50,6 +52,22 @@
     }
   }
 
+  /* Keyboard focus rings the title that's showing, not the room kept for it */
+  .titles:focus-visible {
+    outline: none;
+  }
+
+  .titles:focus-visible p.active {
+    outline: var(--focus-ring) solid var(--focus, var(--color-black));
+    outline-offset: var(--focus-ring);
+  }
+
+  @media (min-width: 1024px) {
+    .titles {
+      --focus: var(--color-white);
+    }
+  }
+
   .titles p[data-index='1'] {
     background-color: var(--color-pink);
   }
@@ -64,27 +82,49 @@
 </style>
 
 <script>
-  const titles = document.querySelectorAll('.titles p')
+  const box = document.querySelector<HTMLElement>('.titles')!
+  const titles = box.querySelectorAll('p')
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-  function animateTitles() {
-    let index = 0
+  let index = 0
+  let timer: number | undefined
+  let hovered = false
+  let focused = false
 
-    setInterval(() => {
-      // Hold the current title for people who ask for less motion, checked
-      // each time so it follows a change to the setting
-      if (prefersReducedMotion.matches) return
+  function showNext() {
+    // Hold the current title for people who ask for less motion, checked
+    // each time so it follows a change to the setting
+    if (prefersReducedMotion.matches) return
 
-      titles[index].classList.remove('active')
-
-      if (index === titles.length - 1) {
-        index = 0
-      } else {
-        index++
-      }
-
-      titles[index].classList.add('active')
-    }, 3000)
+    titles[index].classList.remove('active')
+    index = (index + 1) % titles.length
+    titles[index].classList.add('active')
   }
-  animateTitles()
+
+  // The titles hold still while a pointer rests on them or focus is on them
+  // (a tap does both). When both have gone, the one showing gets a full turn
+  // before the next.
+  function hold(held: { hovered?: boolean; focused?: boolean } = {}) {
+    hovered = held.hovered ?? hovered
+    focused = held.focused ?? focused
+
+    clearInterval(timer)
+    if (!hovered && !focused) timer = window.setInterval(showNext, 3000)
+  }
+
+  box.addEventListener('mouseenter', () => hold({ hovered: true }))
+  box.addEventListener('mouseleave', () => hold({ hovered: false }))
+  box.addEventListener('focus', () => hold({ focused: true }))
+  box.addEventListener('blur', () => hold({ focused: false }))
+
+  // A touch screen doesn't always take back the hover and focus a tap gave,
+  // so a tap or click anywhere else lets the titles go
+  document.addEventListener('pointerdown', (event) => {
+    if (box.contains(event.target as Node)) return
+
+    box.blur()
+    hold({ hovered: false })
+  })
+
+  hold()
 </script>
