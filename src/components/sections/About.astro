@@ -286,7 +286,9 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
         Home: 0,
         End: tabs.length - 1,
       }
-      if (!(event.key in moves)) return
+      // With a modifier held they're the browser's own shortcuts (Back, say)
+      const modified = event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+      if (!(event.key in moves) || modified) return
 
       event.preventDefault()
       const next = tabs[(moves[event.key] + tabs.length) % tabs.length]
@@ -305,10 +307,16 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
   })
 
   // A link to a chapter (/about/#college) opens it, on arrival or while here
-  function openChapterInAddress() {
-    openChapter(location.hash.slice(1))?.scrollIntoView()
+  function openChapterInAddress({ scroll = true } = {}) {
+    const chapter = openChapter(location.hash.slice(1))
+    if (scroll) chapter?.scrollIntoView()
   }
 
-  openChapterInAddress()
-  window.addEventListener('hashchange', openChapterInAddress)
+  // Arriving by reload or by Back, the browser puts the reader where they
+  // were on the page: the chapter opens, and the scrolling is left to it
+  const [arrival] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  const returning = arrival?.type === 'reload' || arrival?.type === 'back_forward'
+
+  openChapterInAddress({ scroll: !returning })
+  window.addEventListener('hashchange', () => openChapterInAddress())
 </script>
