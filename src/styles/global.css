@@ -46,19 +46,20 @@
   --color-grey-dark: #e5e5e5;
   --color-grey-text: #6b6b6b;
 
-  /* One blue family: the RESET Lab logo's blue, and the same hue lightened as
-     far as white text allows */
-  --color-blue: #4e74a1;
+  /* Taken from Tailwind's palette (borrowed values, not the library), so the
+     colors share its lightness steps and sit well together. Deep blue is the
+     RESET Lab logo's own, so the logo has no edge on its card. */
+  --color-blue: #00598a; /* sky 800 */
   --color-blue-deep: #00264d;
-  --color-green: #283700;
-  --color-green-light: #597600;
-  --color-purple: #5f688f;
-  --color-pink: #d02f6b; /* actions, links, the current page or tab */
-  --color-pink-deep: #ba0038; /* hover */
-  --color-pink-light: #ff5c97; /* decoration */
+  --color-green: #0d542b; /* green 900 */
+  --color-green-light: #008236; /* green 700 */
+  --color-purple: #312c85; /* indigo 900 */
+  --color-pink: #c6005c; /* pink 700: actions, links, the current page or tab */
+  --color-pink-deep: #a3004c; /* pink 800: hover */
+  --color-pink-light: #fb64b6; /* pink 400: decoration */
 
-  --color-pink-wash: #ff5c9850; /* decoration */
-  --color-purple-wash: #848dad50; /* decoration */
+  --color-pink-wash: #fb64b650; /* decoration */
+  --color-purple-wash: #7c86ff50; /* indigo 400: decoration */
   --color-white-frosted: #fffafae6; /* the menu bar once you scroll */
   --color-shade: #00000050; /* darkens the page behind a dialog or the phone menu */
   --color-shade-photo: #0000008c; /* darkens any photo enough for white type to pass AA on it */

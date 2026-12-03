@@ -17,9 +17,9 @@ const { next } = Astro.props
 <aside class="page-end surface" aria-label="Next page">
   {
     /* A real image, not a CSS background, so it waits to load until the reader
-       is near the end of the page. The sizes allow for the crop: the banner is
-       taller than the photo's shape on a narrow screen, so the photo is drawn
-       wider than the screen. */
+       is near the end of the page. The sizes allow for the crop: on a phone the
+       banner is taller than the photo's shape, so the photo is drawn wider
+       than the screen. */
     next.image && (
       <div class="photo">
         <Picture
@@ -27,7 +27,7 @@ const { next } = Astro.props
           formats={['avif']}
           fallbackFormat="webp"
           widths={[960, 1440, next.image.width]}
-          sizes="(max-width: 639px) 225vw, (max-width: 1023px) 150vw, 100vw"
+          sizes="(max-width: 359px) 185vw, (max-width: 479px) 160vw, (max-width: 639px) 125vw, 100vw"
           alt=""
         />
       </div>
@@ -49,7 +49,8 @@ const { next } = Astro.props
     align-items: center;
     justify-content: center;
     gap: var(--space-xs);
-    min-height: calc(40vh + var(--notch) + 2 * var(--space-xl));
+
+    /* As tall as its words and the air around them, measured from the point */
     padding: calc(var(--notch) + var(--space-xl)) var(--gutter) var(--space-xl);
     text-align: center;
 
