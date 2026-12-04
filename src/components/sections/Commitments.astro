@@ -5,7 +5,7 @@ import RevealText from '../RevealText.astro'
 <section class="commitments section narrow">
   <div class="content lsa">
     <h2 class="text-heading text-center">Over the past few decades...</h2>
-    <div class="content-body surface purple">
+    <div class="content-body surface purple flow">
       <RevealText>
         The field of the Learning Sciences has experienced generational shifts, from regarding
         conceptualizations of learning as an individual phenomenon to recognizing learning as a
@@ -25,7 +25,7 @@ import RevealText from '../RevealText.astro'
 
   <div class="content lsa">
     <h2 class="text-heading text-center">Engaging Identities as Opportunities for Praxis</h2>
-    <div class="content-body surface purple">
+    <div class="content-body surface purple flow">
       <RevealText>
         As a sociocultural theorist of learning, I am acutely aware of the ways (felt and perceived)
         identities shape how we see, understand, and engage in the world. My multifacated identities
@@ -80,7 +80,7 @@ import RevealText from '../RevealText.astro'
 
   <div class="content lsa">
     <h2 class="text-heading text-center">Privileging Artistic Ways of Knowing</h2>
-    <div class="content-body surface purple">
+    <div class="content-body surface purple flow">
       <RevealText>
         My history and identity as a dance artist informs my political commitment to positioning
         dance as a form of research and dancers as collaborative research partners. Dance has too
@@ -108,7 +108,7 @@ import RevealText from '../RevealText.astro'
 
   <div class="content lsa">
     <h2 class="text-heading text-center">Fostering Collectivity & Care</h2>
-    <div class="content-body surface purple">
+    <div class="content-body surface purple flow">
       <RevealText>
         In centering choreographic inquiry processes such as the practice of “physical research”
         that the dancers I collaborate with engage in (Vogelstein, ISLS, 2021), I also center
@@ -154,19 +154,11 @@ import RevealText from '../RevealText.astro'
     padding: 0 var(--space-sm) var(--space-md);
   }
 
+  /* Long passages: a full line between paragraphs */
   .content-body {
+    --flow: var(--space-lg);
+
     padding: var(--space-card);
-    text-align: center;
     border-radius: var(--radius-card);
-  }
-
-  @media (min-width: 768px) {
-    .content-body {
-      text-align: left;
-    }
-  }
-
-  .content-body p:not(:last-child) {
-    margin-bottom: var(--space-lg);
   }
 </style>

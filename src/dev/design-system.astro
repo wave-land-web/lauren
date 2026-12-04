@@ -126,8 +126,13 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
     <section>
       <h2 class="text-heading">Text</h2>
       <p>
-        One typeface, Cooper, in Light and Bold. Seven sizes; the larger ones grow with the
-        screen.
+        One typeface, Cooper, in Light and Bold, each with its italic: bold for headings, buttons
+        and <code>&lt;strong&gt;</code>, light for everything else, italic for titles in
+        citations. Eight sizes; the larger ones grow
+        with the screen. Three line heights, closer as the type gets larger:
+        <code>--leading-tight</code> (1.2) for headings, buttons and labels,
+        <code>--leading-snug</code> (1.5) for leads, <code>--leading-body</code> (1.8) for
+        everything else. Only capitals are spaced apart (<code>--tracking-wide</code>).
       </p>
       <ul class="rows">
         {
@@ -146,10 +151,29 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
       <p class="text-lead">
         A lead: the opening line of a page or a section, a size up from the text that follows it.
       </p>
-      <p>
-        Body text, with <strong>real bold</strong> and <a href="#content">a link</a>. Links are
-        colored and underlined, so they never rely on color alone.
-      </p>
+      <div class="flow measure">
+        <p>
+          Body text, with <strong>real bold</strong>, <em>real italic</em>,
+          <em><strong>both at once</strong></em> and <a href="#content">a link</a>. Links are
+          colored and underlined, so they never rely on color alone. Running text sits in a
+          <code>.flow</code>, which puts the space between one paragraph, list or quote and the
+          next.
+        </p>
+        <ul>
+          <li>A list in running text keeps its bullets.</li>
+          <li>A list with a class is layout, like the menu, and has none.</li>
+        </ul>
+        <ol>
+          <li>Numbered lists work the same way.</li>
+          <li>Each item sits a little apart from the last.</li>
+        </ol>
+        <blockquote>
+          A quotation is set in from the text, behind a line the color of a link: pink here, white
+          on a surface.
+        </blockquote>
+        <p><small>Small print, in a <code>&lt;small&gt;</code> or with <code>.text-small</code>.</small></p>
+        <hr />
+      </div>
     </section>
 
     <section>
@@ -166,10 +190,38 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
       </div>
       <p>Tabs and filters: one of a set, pink when chosen.</p>
       <div class="actions start">
-        <button class="chip text-label" aria-pressed="true">Chosen</button>
-        <button class="chip text-label" aria-pressed="false">Not chosen</button>
-        <button class="chip text-label" aria-pressed="false">Another</button>
+        <button class="chip" aria-pressed="true">Chosen</button>
+        <button class="chip" aria-pressed="false">Not chosen</button>
+        <button class="chip" aria-pressed="false">Another</button>
       </div>
+    </section>
+
+    <section>
+      <h2 class="text-heading">Forms</h2>
+      <p>
+        One field for text, choices and longer answers, with its label above it. Nothing on the
+        site uses these yet; they're here so the first form matches the rest.
+      </p>
+      <form class="fields">
+        <div>
+          <label for="ds-name">Name</label>
+          <input id="ds-name" type="text" placeholder="Your name" />
+        </div>
+        <div>
+          <label for="ds-topic">Topic</label>
+          <select id="ds-topic">
+            <option>Research</option>
+            <option>Teaching</option>
+          </select>
+        </div>
+        <div class="wide">
+          <label for="ds-message">Message</label>
+          <textarea id="ds-message" placeholder="What would you like to say?"></textarea>
+        </div>
+        <p class="wide">
+          <input id="ds-check" type="checkbox" checked /> <label for="ds-check">A checkbox</label>
+        </p>
+      </form>
     </section>
 
     <section>
@@ -343,8 +395,25 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
     border-top: var(--border);
   }
 
-  section > p {
+  section > p,
+  .measure {
     max-width: var(--width-text);
+  }
+
+  .fields {
+    display: grid;
+    gap: var(--space-md);
+    max-width: var(--width-text);
+  }
+
+  @media (min-width: 640px) {
+    .fields {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .fields .wide {
+      grid-column: 1 / -1;
+    }
   }
 
   code {

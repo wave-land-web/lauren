@@ -15,15 +15,15 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
   </script>
 
   <div class="chapters" role="tablist" aria-label="Chapters">
-    <button class="chip text-label" role="tab" id="tab-childhood" aria-controls="childhood" aria-selected="true">Childhood</button>
-    <button class="chip text-label" role="tab" id="tab-college" aria-controls="college" aria-selected="false" tabindex="-1">College</button>
-    <button class="chip text-label" role="tab" id="tab-teaching" aria-controls="teaching" aria-selected="false" tabindex="-1">Teaching</button>
-    <button class="chip text-label" role="tab" id="tab-graduate-school" aria-controls="graduate-school" aria-selected="false" tabindex="-1">Graduate School</button>
-    <button class="chip text-label" role="tab" id="tab-postdoctoral" aria-controls="postdoctoral" aria-selected="false" tabindex="-1">Postdoctoral</button>
+    <button class="chip" role="tab" id="tab-childhood" aria-controls="childhood" aria-selected="true">Childhood</button>
+    <button class="chip" role="tab" id="tab-college" aria-controls="college" aria-selected="false" tabindex="-1">College</button>
+    <button class="chip" role="tab" id="tab-teaching" aria-controls="teaching" aria-selected="false" tabindex="-1">Teaching</button>
+    <button class="chip" role="tab" id="tab-graduate-school" aria-controls="graduate-school" aria-selected="false" tabindex="-1">Graduate School</button>
+    <button class="chip" role="tab" id="tab-postdoctoral" aria-controls="postdoctoral" aria-selected="false" tabindex="-1">Postdoctoral</button>
   </div>
 
   <div
-    class="chapter"
+    class="chapter flow"
     role="tabpanel"
     id="childhood"
     aria-labelledby="tab-childhood"
@@ -46,7 +46,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     </div>
   </div>
   <div
-    class="chapter"
+    class="chapter flow"
     role="tabpanel"
     id="college"
     aria-labelledby="tab-college"
@@ -78,7 +78,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     </div>
   </div>
   <div
-    class="chapter"
+    class="chapter flow"
     role="tabpanel"
     id="teaching"
     aria-labelledby="tab-teaching"
@@ -103,7 +103,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     </div>
   </div>
   <div
-    class="chapter"
+    class="chapter flow"
     role="tabpanel"
     id="graduate-school"
     aria-labelledby="tab-graduate-school"
@@ -133,7 +133,7 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
     </div>
   </div>
   <div
-    class="chapter"
+    class="chapter flow"
     role="tabpanel"
     id="postdoctoral"
     aria-labelledby="tab-postdoctoral"
@@ -238,10 +238,6 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       margin: var(--space-2xs);
       padding-inline: var(--space-sm);
     }
-  }
-
-  .chapter p:not(:last-child) {
-    margin-bottom: var(--space-sm);
   }
 
   .chapter .actions {

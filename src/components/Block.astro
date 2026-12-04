@@ -19,7 +19,7 @@ const Heading = `h${headingLevel}` as const
 
 <div class:list={['block surface', color, className]} {...attributes}>
   <Heading class="block-title notch text-heading">{title}</Heading>
-  <div class="block-body">
+  <div class="block-body flow">
     <slot />
   </div>
   {
@@ -46,10 +46,6 @@ const Heading = `h${headingLevel}` as const
 
   .block-body {
     padding: var(--space-card) var(--space-card) 0;
-  }
-
-  .block-body :global(p:not(:last-child)) {
-    margin-bottom: var(--space-sm);
   }
 
   /* Actions sit at the bottom, so they line up across blocks of unequal length */

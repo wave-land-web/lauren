@@ -2,20 +2,24 @@
   The design system, in one file.
 
   1. Tokens      every basic value: color, type, space, shape, shadow, motion
-  2. Base        how plain HTML looks
+  2. Base        how plain HTML looks: the page, lists, quotes, rules
   3. Text        the seven text types
   4. Links       one link, which takes its color from where it sits
   5. Buttons     .button, .icon-button, .chip
-  6. Surfaces    .surface (a block of color), .notch, .card (an outlined box)
-  7. Layout      .section, .actions
-  8. Utilities   .visually-hidden, .skip-link
-  9. Motion      page fades, the shared fade-in, reduced motion
+  6. Forms       one field, its label, checkboxes and radios
+  7. Surfaces    .surface (a block of color), .notch, .card (an outlined box)
+  8. Layout      .section, .flow, .actions
+  9. Utilities   .visually-hidden, .skip-link
+  10. Motion     page fades, the shared fade-in, reduced motion
 
   Components build on these and keep only what is theirs alone. Every one of
   them is shown on /design-system/ while `npm run dev` is running.
 */
 
-/* Cooper is one family with two weights, so "bold" is always the real Bold */
+/* Cooper is one family with two weights, each with its own italic, so bold
+   and italic are always the real thing, never one the browser fakes. Only
+   the two uprights are preloaded (Layout.astro); the italics load where a
+   page uses them (titles in the Research write-ups). */
 @font-face {
   font-family: 'Cooper';
   src: url('../assets/fonts/CooperBT-Light.woff2') format('woff2');
@@ -29,6 +33,22 @@
   src: url('../assets/fonts/CooperBT-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cooper';
+  src: url('../assets/fonts/CooperBT-LightItalic.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cooper';
+  src: url('../assets/fonts/CooperBT-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -95,7 +115,9 @@
   --text-2xl: clamp(2.25rem, 1.5rem + 3vw, 3rem); /* section titles */
   --text-3xl: clamp(2.25rem, 0.75rem + 7.5vw, 4rem); /* page titles */
 
+  /* The larger the type, the less room its lines need */
   --leading-tight: 1.2; /* headings, buttons, labels */
+  --leading-snug: 1.5; /* opening lines */
   --leading-body: 1.8;
   --tracking-wide: 0.1em; /* capitals */
 
@@ -124,6 +146,7 @@
   --radius-pill: 3rem;
   --radius-round: 50%;
   --border: 1px solid var(--color-black);
+  --rule: 1px solid rgb(var(--color-shadow) / 0.15); /* a quiet line between things: <hr>, the footer's small print */
   --focus-ring: 3px;
   --tap: 2.75rem; /* the least height of anything pressed with a finger */
 
@@ -206,6 +229,10 @@
 html {
   scroll-behavior: smooth;
 
+  /* A phone turned sideways keeps the sizes set here, rather than inflating them */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
   /* Anchor targets and keyboard focus land clear of the fixed menu, with
      air under it, so a heading reads as the top of what you jumped to */
   scroll-padding-top: calc(var(--nav-height) + var(--space-lg));
@@ -225,33 +252,67 @@ body {
   font-size: var(--text-md);
   font-weight: var(--weight-light);
   line-height: var(--leading-body);
+  overflow-wrap: break-word; /* a long address or link wraps rather than running off the screen */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: var(--color-black);
   background-color: var(--color-page);
 }
 
+/* Nothing brings its own margins: space comes from the layout it sits in
+   (.flow for running text, a gap for anything in a row or a grid) */
 h1,
 h2,
 h3,
 h4,
 h5,
+h6,
 p,
 ol,
-ul {
+ul,
+blockquote,
+figure {
   margin: 0;
-  padding: 0;
 }
 
 p,
-ol,
-ul {
+li,
+blockquote {
   /* Experimental, but the fallback is default wrapping */
   text-wrap: pretty;
 }
 
-ul {
+/* A list in running text keeps its bullets or numbers, set in from the text.
+   One with a class is layout (a menu, a row of cards), so it has none. */
+ul,
+ol {
+  padding-inline-start: 1.25em;
+}
+
+:is(ul, ol)[class] {
+  padding: 0;
   list-style: none;
+}
+
+:is(ul, ol):not([class]) > li + li {
+  margin-top: var(--space-2xs);
+}
+
+/* A quotation: set in from the text behind a line the color of a link there */
+blockquote {
+  padding-inline-start: var(--space-md);
+  border-inline-start: var(--focus-ring) solid var(--link, var(--color-pink));
+}
+
+hr {
+  margin: 0;
+  border: 0;
+  border-top: var(--rule);
+}
+
+figcaption {
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
 }
 
 strong,
@@ -259,17 +320,17 @@ b {
   font-weight: var(--weight-bold);
 }
 
+/* Raised and lowered figures don't push their line apart from the others */
+sub,
+sup {
+  line-height: 0;
+}
+
 img {
   display: block;
   max-width: 100%;
   height: auto;
   margin: 0 auto;
-}
-
-button {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
 }
 
 /* Keyboard focus looks the same on every link and button: a black ring, white
@@ -293,17 +354,21 @@ body:has(dialog[open], .hamburger[aria-expanded='true']) {
 
   display   page titles                 h1
   title     section titles              h2
-  heading   cards, blocks, parts        h3
+  heading   cards, blocks, parts        h3 to h6
   lead      opening lines
   body      everything else             the default
-  small     small print
-  label     capitals: tabs and tags
+  small     small print                 small
+  label     capitals: tabs and tags     a .chip
+
+  Two weights, Light and Bold: bold for headings, buttons and <strong>, light
+  for everything else. Capitals are the only letters spaced apart.
 */
 h1,
 h2,
 h3,
 h4,
 h5,
+h6,
 .text-display,
 .text-title,
 .text-heading {
@@ -328,19 +393,23 @@ h2,
 h3,
 h4,
 h5,
+h6,
 .text-heading {
   font-size: var(--text-lg);
 }
 
 .text-lead {
   font-size: var(--text-lg);
+  line-height: var(--leading-snug);
 }
 
+small,
 .text-small {
   font-size: var(--text-sm);
 }
 
-.text-label {
+.text-label,
+.chip {
   font-size: var(--text-xs);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-wide);
@@ -385,6 +454,10 @@ a:hover {
 
   Works on a link or a <button>.
 */
+button {
+  cursor: pointer;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -470,9 +543,10 @@ a:hover {
   height: var(--icon-md);
 }
 
-/* One of a set: a tab or a filter. Grey; the pink wash under the pointer,
-   like the menu's links; and filled with pink when it's the one chosen
-   (aria-selected on a tab, aria-pressed on a filter). */
+/* One of a set: a tab or a filter. Its words are a label (see Text). Grey;
+   the pink wash under the pointer, like the menu's links; and filled with
+   pink when it's the one chosen (aria-selected on a tab, aria-pressed on a
+   filter). */
 .chip {
   padding: var(--space-xs) var(--space-sm);
   color: var(--color-black);
@@ -502,7 +576,61 @@ a:hover {
   box-shadow: var(--shadow-sm);
 }
 
-/* -------------------------------------------------------------- 6. Surfaces */
+/* ----------------------------------------------------------------- 6. Forms */
+
+/*
+  One field: a white box with the card's outline, as tall as anything pressed,
+  its text the size of the page's (never under 16px, so a phone doesn't zoom
+  in on it). A <label> is bold and sits above its field. Checkboxes and radios
+  take the pink. Keyboard focus is the same ring as everywhere else.
+*/
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+label {
+  font-weight: var(--weight-bold);
+}
+
+input:not([type='checkbox'], [type='radio']),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-xs) var(--space-sm);
+  line-height: var(--leading-tight);
+  color: var(--color-black);
+  background-color: var(--color-white);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* Room for a few lines, set like the page's text */
+textarea {
+  min-height: 8rem;
+  line-height: var(--leading-body);
+  resize: vertical;
+}
+
+::placeholder {
+  color: var(--color-grey-text);
+  opacity: 1;
+}
+
+input:is([type='checkbox'], [type='radio']) {
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0 var(--space-2xs) 0 0;
+  vertical-align: -0.2em;
+  accent-color: var(--color-pink);
+}
+
+/* -------------------------------------------------------------- 7. Surfaces */
 
 /*
   A block of color with white text on it: blue unless it says otherwise. Links
@@ -556,7 +684,7 @@ a:hover {
   box-shadow: var(--shadow);
 }
 
-/* ---------------------------------------------------------------- 7. Layout */
+/* ---------------------------------------------------------------- 8. Layout */
 
 /* A page's content: room above and below, a gutter at the sides, centered.
    Page width, or the reading column if it says .narrow. */
@@ -579,6 +707,12 @@ a:hover {
   border-image: linear-gradient(var(--color-tint) 0 0) fill 0 / 0 / 0 100vmax;
 }
 
+/* Running text: paragraphs, lists and quotes, one under another. Each after
+   the first gets space above it; set --flow to change how much. */
+.flow > * + * {
+  margin-top: var(--flow, var(--space-sm));
+}
+
 /* One or more buttons in a row, wrapping on small screens */
 .actions {
   display: flex;
@@ -587,7 +721,7 @@ a:hover {
   gap: var(--space-sm);
 }
 
-/* ------------------------------------------------------------- 8. Utilities */
+/* ------------------------------------------------------------- 9. Utilities */
 
 .visually-hidden {
   position: absolute;
@@ -621,7 +755,7 @@ a:hover {
   transform: none;
 }
 
-/* ---------------------------------------------------------------- 9. Motion */
+/* --------------------------------------------------------------- 10. Motion */
 
 /*
   Motion answers something you did: a hover, a press, a tab opening, a page

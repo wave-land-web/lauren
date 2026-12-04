@@ -104,18 +104,27 @@ import { contacts, cv, email, pages } from '../../site'
       row-gap: 0;
     }
 
-    .site-map a,
-    .icons a {
+    .site-map a {
       display: inline-flex;
       align-items: center;
       min-height: var(--tap);
     }
   }
 
+  /* Each icon is the press size, as in the menu. The margins give back what
+     that adds: the row stays about a line of text tall, like the links
+     beside it, and the first icon stays in line with the heading above. */
   .icons {
     display: flex;
-    align-items: center;
-    gap: var(--space-sm);
+    margin: calc((var(--icon-sm) - var(--tap)) / 2 + var(--space-2xs))
+      calc((var(--icon-sm) - var(--tap)) / 2);
+  }
+
+  .icons a {
+    display: grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
   }
 
   .icons svg {
@@ -130,7 +139,7 @@ import { contacts, cv, email, pages } from '../../site'
     gap: var(--space-2xs) var(--space-md);
     margin-top: var(--space-lg);
     padding-top: var(--space-md);
-    border-top: 1px solid rgb(var(--color-shadow) / 0.15);
+    border-top: var(--rule);
   }
 
   .legal a {

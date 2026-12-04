@@ -68,7 +68,7 @@ const person = {
     <Currently />
     <section class="explore section tinted">
       <h2>Explore</h2>
-      <ul>
+      <ul class="cards">
         {
           pages.map(({ href, label, blurb }, i) => (
             <li class="lsa" style={`--i: ${i % 3}`}>
@@ -87,19 +87,19 @@ const person = {
   }
 
   /* One card per row on a phone, then two, then three */
-  ul {
+  .cards {
     display: grid;
     gap: var(--space-lg);
   }
 
   @media (min-width: 640px) {
-    ul {
+    .cards {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (min-width: 1024px) {
-    ul {
+    .cards {
       grid-template-columns: repeat(3, 1fr);
     }
   }
