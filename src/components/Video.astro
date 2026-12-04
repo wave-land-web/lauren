@@ -7,7 +7,7 @@
  */
 import { Picture } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
-import { Icon } from 'astro-icon/components'
+import Play from '../icons/phosphor/play.svg'
 
 /** One or the other */
 type Source =
@@ -54,9 +54,7 @@ const player = video.vimeo
       sizes="(min-width: 1232px) 584px, (min-width: 768px) calc(50vw - 2rem), calc(100vw - 2rem)"
       alt=""
     />
-    {/* Its own copy of the icon, not a reference to the first one on the page,
-        which goes when that still becomes a player */}
-    <span class="icon-button"><Icon aria-hidden="true" name="play" is:inline /></span>
+    <span class="icon-button"><Play aria-hidden="true" /></span>
     <span class="visually-hidden">Play video: {title}</span>
   </a>
 </div>
@@ -116,10 +114,6 @@ const player = video.vimeo
   .play:is(:hover, :focus-visible) .icon-button {
     background-color: var(--color-pink-deep);
     transform: scale(1.08);
-  }
-
-  .play .icon-button :global(svg) {
-    stroke: none;
   }
 </style>
 

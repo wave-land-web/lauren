@@ -1,9 +1,12 @@
 import type { ImageMetadata } from 'astro'
+import type { SvgComponent } from 'astro/types'
 import bannerAbout from './assets/divider-about.png'
 import bannerChoreography from './assets/divider-choreography.png'
 import bannerCommitments from './assets/divider-commitments.png'
 import bannerResearch from './assets/divider-research.jpg'
 import bannerTeaching from './assets/divider-teaching.png'
+import Envelope from './icons/phosphor/envelope-simple.svg'
+import GraduationCap from './icons/phosphor/graduation-cap.svg'
 
 export interface SitePage {
   href: string
@@ -113,7 +116,7 @@ export const email = 'lev2124@tc.columbia.edu'
 export const scholar = 'https://scholar.google.com/citations?user=Lg9Z34kAAAAJ&hl=en'
 
 /** Ways to reach Lauren, shown as icons in the menu and the footer */
-export const contacts = [
-  { label: 'Email', href: `mailto:${email}`, icon: 'email' },
-  { label: 'Google Scholar', href: scholar, icon: 'google-scholar', external: true },
+export const contacts: { label: string; href: string; icon: SvgComponent; external?: boolean }[] = [
+  { label: 'Email', href: `mailto:${email}`, icon: Envelope },
+  { label: 'Google Scholar', href: scholar, icon: GraduationCap, external: true },
 ]

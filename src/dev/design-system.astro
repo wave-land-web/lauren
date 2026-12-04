@@ -6,11 +6,19 @@
  * built into the site (see astro.config.mjs). Check it after changing
  * global.css.
  */
+import type { SvgComponent } from 'astro/types'
 import Block from '../components/Block.astro'
+import ArrowRight from '../icons/phosphor/arrow-right.svg'
 import OpenCard from '../components/OpenCard.astro'
 import Navigation from '../components/sections/Navigation.astro'
 import Layout from '../layouts/Layout.astro'
 import css from '../styles/global.css?raw'
+
+// Every line icon, drawn at both sizes in Icons
+const phosphor = import.meta.glob<SvgComponent>('../icons/phosphor/*.svg', {
+  eager: true,
+  import: 'default',
+})
 
 // Each color's value, read from global.css, so the numbers here can't go stale
 const hex = (token: string) => css.match(new RegExp(`${token}:\\s*(#[0-9a-f]{6})\\b`, 'i'))?.[1] ?? '#000000'
@@ -149,9 +157,7 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
         <a class="button small" href="#content">Small</a>
         <a class="button secondary small" href="#content">Small second</a>
         <button class="icon-button" aria-label="Round icon button">
-          <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <path d="M7.5 18h21M18 7.5 28.5 18 18 28.5"></path>
-          </svg>
+          <ArrowRight aria-hidden="true" />
         </button>
       </div>
       <p>Tabs and filters: one of a set, pink when chosen.</p>
@@ -236,6 +242,26 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
     </section>
 
     <section>
+      <h2 class="text-heading">Icons</h2>
+      <p>
+        Phosphor, drawn as lines, at <code>--icon-sm</code> and <code>--icon-md</code>. Every line
+        is <code>--icon-stroke</code> wide at any size: change it there to thicken them all.
+      </p>
+      {
+        ['sm', 'md'].map((size) => (
+          <ul class="icons" style={`--size: var(--icon-${size})`}>
+            {Object.entries(phosphor).map(([path, Icon]) => (
+              <li>
+                <Icon aria-hidden="true" />
+                <code>{path.split('/').pop()!.replace('.svg', '')}</code>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </section>
+
+    <section>
       <h2 class="text-heading">Motion</h2>
       <p>
         Motion answers something you did: a hover, a press, a tab opening, a page changing, a
@@ -301,6 +327,24 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
   code {
     font-family: ui-monospace, 'SF Mono', Menlo, monospace;
     font-size: var(--text-xs);
+  }
+
+  .icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .icons li {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2xs);
+  }
+
+  .icons svg {
+    width: var(--size);
+    height: var(--size);
   }
 
   .swatches {

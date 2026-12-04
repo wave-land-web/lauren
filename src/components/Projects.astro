@@ -1,6 +1,19 @@
 ---
-import { Icon } from 'astro-icon/components'
+import type { SvgComponent } from 'astro/types'
+import X from '../icons/phosphor/x.svg'
 import OpenCard from './OpenCard.astro'
+
+// Each project's icon is the file in src/icons/projects named for its id. A
+// missing one stops the build, so a card never ships without its icon.
+const icons = import.meta.glob<SvgComponent>('../icons/projects/*.svg', {
+  eager: true,
+  import: 'default',
+})
+const iconFor = (id: string) => {
+  const icon = icons[`../icons/projects/${id}.svg`]
+  if (!icon) throw new Error(`No icon for project "${id}": add src/icons/projects/${id}.svg`)
+  return icon
+}
 
 const projectData = [
   {
@@ -759,7 +772,7 @@ const projectData = [
           class="project active"
           data-type={type}
           data-id={id}
-          icon={id}
+          icon={iconFor(id)}
           title={title}
           description={description}
         />
@@ -773,7 +786,7 @@ const projectData = [
        script. -->
   <dialog class="project-dialog card" aria-label="Project details">
     <form method="dialog">
-      <button class="close icon-button" aria-label="Close project"><Icon aria-hidden="true" name="close" /></button>
+      <button class="close icon-button" aria-label="Close project"><X aria-hidden="true" /></button>
     </form>
     <div class="project-details" tabindex="-1"></div>
   </dialog>
@@ -893,10 +906,8 @@ const projectData = [
   }
 
   .close :global(svg) {
-    width: 1rem;
-    height: 1rem;
-    stroke-linecap: round;
-    stroke-width: 10;
+    width: var(--icon-sm);
+    height: var(--icon-sm);
   }
 
   .close:hover {

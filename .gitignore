@@ -22,3 +22,5 @@ pnpm-debug.log*
 
 # misc
 TODO.md
+# MCP browser logs
+.playwright-mcp/

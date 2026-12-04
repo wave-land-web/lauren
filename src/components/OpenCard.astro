@@ -8,8 +8,8 @@
  * states: at rest, black under the pointer, black with a ring under the
  * keyboard.
  */
-import type { HTMLAttributes } from 'astro/types'
-import { Icon } from 'astro-icon/components'
+import type { HTMLAttributes, SvgComponent } from 'astro/types'
+import ArrowRight from '../icons/phosphor/arrow-right.svg'
 
 export interface Props extends HTMLAttributes<'div'> {
   title: string
@@ -17,18 +17,18 @@ export interface Props extends HTMLAttributes<'div'> {
   /** The page it opens. Without one, the title is a button. */
   href?: string
   /** An icon from src/icons, shown above the title */
-  icon?: string
+  icon?: SvgComponent
 }
 
-const { title, description, href, icon, class: className, ...attributes } = Astro.props
+const { title, description, href, icon: Icon, class: className, ...attributes } = Astro.props
 const Target = href ? 'a' : 'button'
 ---
 
 <div class:list={['open-card card', className]} {...attributes}>
-  {icon && <Icon aria-hidden="true" name={icon} class="icon" />}
+  {Icon && <Icon aria-hidden="true" class="icon" />}
   <h3><Target class="target" href={href}>{title}</Target></h3>
   <p>{description}</p>
-  <span class="icon-button" aria-hidden="true"><Icon name="arrow-right" /></span>
+  <span class="icon-button" aria-hidden="true"><ArrowRight /></span>
 </div>
 
 <style>

@@ -1,5 +1,6 @@
 ---
 import Navigation from '../components/sections/Navigation.astro'
+import ArrowLeft from '../icons/phosphor/arrow-left.svg'
 import Layout from '../layouts/Layout.astro'
 ---
 
@@ -14,13 +15,15 @@ import Layout from '../layouts/Layout.astro'
   <main id="content" class="not-found section">
     <h1>404</h1>
     <p>Oops! The page you are looking for does not exist.</p>
-    <a href="/" class="button">← Back to site</a>
+    <a href="/" class="button"><ArrowLeft aria-hidden="true" /> Back to site</a>
   </main>
 </Layout>
 
 <style>
-  /* No banner on this page, so the content clears the fixed menu itself */
+  /* No banner on this page, so the content clears the fixed menu itself, and
+     sits in the middle of the room between the menu and the footer */
   .not-found {
+    flex: 1;
     padding-top: calc(var(--nav-height) + var(--space-xl));
     display: flex;
     flex-direction: column;

@@ -1,5 +1,5 @@
 ---
-import { Icon } from 'astro-icon/components'
+import ArrowUpRight from '../../icons/phosphor/arrow-up-right.svg'
 import { contacts, cv, email, pages } from '../../site'
 ---
 
@@ -26,7 +26,7 @@ import { contacts, cv, email, pages } from '../../site'
       <h2>Connect with me:</h2>
       <ul class="icons">
         {
-          contacts.map(({ label, href, icon, external }) => (
+          contacts.map(({ label, href, icon: Icon, external }) => (
             <li>
               <a
                 href={href}
@@ -34,7 +34,7 @@ import { contacts, cv, email, pages } from '../../site'
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
               >
-                <Icon aria-hidden="true" name={icon} />
+                <Icon aria-hidden="true" />
               </a>
             </li>
           ))
@@ -49,7 +49,7 @@ import { contacts, cv, email, pages } from '../../site'
     <p>
       Website by
       <a href="https://wavelandweb.com" target="_blank" rel="noopener noreferrer">
-        Wave Land Web <Icon aria-hidden="true" name="arrow-top-right" /></a
+        Wave Land Web <ArrowUpRight aria-hidden="true" /></a
       >
     </p>
   </div>
@@ -62,6 +62,7 @@ import { contacts, cv, email, pages } from '../../site'
   footer {
     --link: var(--color-black);
 
+    margin-top: auto; /* on a short page, down at the bottom of the screen */
     padding: var(--space-lg) var(--gutter);
     background: linear-gradient(-45deg, var(--color-purple-wash) 25%, var(--color-pink-wash));
   }
@@ -137,12 +138,8 @@ import { contacts, cv, email, pages } from '../../site'
     gap: var(--space-2xs);
   }
 
-  .legal [data-icon] {
-    width: 0.5rem;
-    height: 0.5rem;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 2;
+  .legal svg {
+    width: 1em;
+    height: 1em;
   }
 </style>
