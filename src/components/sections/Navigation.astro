@@ -198,6 +198,9 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    /* The lines sit 6px apart, center to center, whatever --icon-stroke is */
+    --line-gap: 6px;
+    gap: calc(var(--line-gap) - var(--icon-stroke));
     /* Big enough for a finger. The margin gives back what that adds, so the
        lines stay where the smaller button had them, and their ends line up
        with the content's edge like the name does on the left. */
@@ -220,35 +223,27 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     --focus: var(--color-white);
   }
 
-  /* Its three lines fold into a cross */
+  /* Its three lines spin into a cross: the outer two turn a full circle and
+     a bit more, with a little overshoot at each end */
   .hamburger div {
     width: var(--icon-sm);
     height: var(--icon-stroke);
     background: var(--color-black);
     border-radius: var(--radius-pill);
     transition:
-      transform var(--duration) var(--ease-spring),
-      opacity var(--duration) var(--ease-spring),
-      visibility var(--duration) var(--ease-spring),
+      transform var(--duration-slow) var(--ease-spring),
+      opacity var(--duration-slow) var(--ease-spring),
+      visibility var(--duration-slow) var(--ease-spring),
       background-color var(--transition);
-  }
-
-  .hamburger .top {
-    transform: translateY(-4px);
-  }
-
-  .hamburger .bottom {
-    transform: translateY(4px);
   }
 
   .hamburger.active div {
     background: var(--color-white);
   }
 
-  /* The outer lines each move one line's height in, onto the middle one, so
-     they cross at its center whatever --icon-stroke is */
+  /* The outer lines move onto the middle one and cross at its center */
   .hamburger.active .top {
-    transform: translateY(var(--icon-stroke)) rotate(45deg);
+    transform: translateY(var(--line-gap)) rotate(405deg);
   }
 
   .hamburger.active .middle {
@@ -258,7 +253,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
   }
 
   .hamburger.active .bottom {
-    transform: translateY(calc(-1 * var(--icon-stroke))) rotate(-45deg);
+    transform: translateY(calc(-1 * var(--line-gap))) rotate(-405deg);
   }
 
   .mobile-nav-overlay {
