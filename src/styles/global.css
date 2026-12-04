@@ -64,6 +64,7 @@
   --color-purple: #312c85; /* indigo 900 */
   --color-pink: #c6005c; /* pink 700: actions, links, the current page or tab */
   --color-pink-deep: #a3004c; /* pink 800: hover */
+  --color-pink-pale: #fda5d5; /* pink 300: the current page on the blue phone menu (4.1:1, AA for its large type) */
 
   --color-pink-wash: #fb64b650; /* pink 400: decoration */
   --color-purple-wash: #7c86ff50; /* indigo 400: decoration */
@@ -72,6 +73,12 @@
   --color-shade: #00000050; /* darkens the page behind a dialog or the phone menu */
   --color-shade-photo: #0000008c; /* darkens any photo enough for white type to pass AA on it */
   --color-shadow: 30 26 77; /* indigo 950, as channels so each shadow sets its own opacity */
+
+  /* One of a set: the menu's pages, a set of tabs or filters. Pink marks the
+     one you're on; the one you point at gets a wash of color behind it. A
+     .surface swaps in versions that show on its color. */
+  --current: var(--color-pink);
+  --hover-fill: var(--color-pink-wash);
 
   /* Type */
   --font: 'Cooper', Georgia, serif;
@@ -83,7 +90,8 @@
   --text-sm: 1rem; /* the menu, small print */
   --text-md: clamp(1rem, 0.925rem + 0.33vw, 1.125rem); /* body */
   --text-lg: clamp(1.25rem, 1rem + 1vw, 1.5rem); /* headings, opening lines, buttons */
-  --text-xl: 2.25rem; /* the site name, the phone menu */
+  --text-name: 1.75rem; /* the site name: bold, so it leads in the bar at this size */
+  --text-xl: 2rem; /* the phone menu, a step over the name */
   --text-2xl: clamp(2.25rem, 1.5rem + 3vw, 3rem); /* section titles */
   --text-3xl: clamp(2.25rem, 0.75rem + 7.5vw, 4rem); /* page titles */
 
@@ -108,7 +116,7 @@
   --width-frame: var(--width-page); /* the menu and the opening: the site's frame */
   --width-page: 1200px; /* a page's content: cards, photos, videos, side by side */
   --width-text: 800px; /* a comfortable reading column */
-  --nav-height: 6.95rem; /* the menu bar: the name on two lines, and its padding */
+  --nav-height: 5.85rem; /* the menu bar: the name on two lines (2 × 1.1 × --text-name), and its padding */
 
   /* Shape */
   --radius-sm: 0.5rem;
@@ -130,7 +138,7 @@
   /* Shadow: light from straight above, tinted indigo rather than grey, and in
      layers (a tight contact shadow, then a wider, fainter spread) the way a
      real one falls. Higher things cast longer, softer shadows. */
-  --shadow-sm: /* things you press: buttons, the chosen chip, the menu bar */
+  --shadow-sm: /* things you press: buttons, the chosen chip */
     0 1px 2px rgb(var(--color-shadow) / 0.08), 0 2px 6px -1px rgb(var(--color-shadow) / 0.1);
   --shadow: /* things that rest on the page: cards, photos, videos */
     0 1px 2px rgb(var(--color-shadow) / 0.05), 0 4px 8px -2px rgb(var(--color-shadow) / 0.07),
@@ -138,6 +146,9 @@
   --shadow-lg: /* things that float over the page: a dialog */
     0 2px 4px rgb(var(--color-shadow) / 0.06), 0 12px 24px -6px rgb(var(--color-shadow) / 0.12),
     0 32px 64px -12px rgb(var(--color-shadow) / 0.2);
+  --hairline: 0 1px 0 rgb(var(--color-shadow) / 0.07); /* an edge, not a lift: the menu bar at the top of a page */
+  --shadow-bar: /* the menu bar once the page scrolls under it: the edge, and a soft fall below */
+    var(--hairline), 0 10px 24px -14px rgb(var(--color-shadow) / 0.22);
   --shadow-cutout: /* a cut-out photo: a filter, so it follows the person's outline */
     drop-shadow(0 1px 1px rgb(var(--color-shadow) / 0.15))
     drop-shadow(0 8px 12px rgb(var(--color-shadow) / 0.2));
@@ -403,9 +414,18 @@ a:hover {
   margin-inline-end: var(--space-2xs);
 }
 
-.button:hover {
-  color: var(--color-white);
-  background-color: var(--color-pink-deep);
+/* Hover only where there's a pointer: on a touch screen a tap would leave it
+   behind, looking like the current page */
+@media (hover: hover) {
+  .button:hover {
+    color: var(--color-white);
+    background-color: var(--color-pink-deep);
+  }
+
+  .button.secondary:hover {
+    color: var(--color-white);
+    background-color: var(--color-black);
+  }
 }
 
 /* Gives a little when pressed */
@@ -417,11 +437,6 @@ a:hover {
   color: var(--color-black);
   background-color: var(--color-white);
   border-color: var(--color-black);
-}
-
-.button.secondary:hover {
-  color: var(--color-white);
-  background-color: var(--color-black);
 }
 
 .button.small {
@@ -454,7 +469,8 @@ a:hover {
   height: var(--icon-md);
 }
 
-/* One of a set: a tab or a filter. Grey, and pink when it's the one chosen
+/* One of a set: a tab or a filter. Grey; the pink wash under the pointer,
+   like the menu's links; and filled with pink when it's the one chosen
    (aria-selected on a tab, aria-pressed on a filter). */
 .chip {
   padding: var(--space-xs) var(--space-sm);
@@ -476,12 +492,12 @@ a:hover {
 }
 
 .chip:hover {
-  background-color: var(--color-grey-dark);
+  background-color: var(--hover-fill);
 }
 
 .chip:is([aria-selected='true'], [aria-pressed='true']) {
   color: var(--color-white);
-  background-color: var(--color-pink);
+  background-color: var(--current);
   box-shadow: var(--shadow-sm);
 }
 
@@ -495,6 +511,8 @@ a:hover {
   --link: var(--color-white);
   --link-hover: var(--color-white);
   --focus: var(--color-white);
+  --current: var(--color-pink-pale);
+  --hover-fill: var(--color-shade);
 
   color: var(--color-white);
   background-color: var(--surface, var(--color-blue));

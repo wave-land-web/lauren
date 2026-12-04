@@ -16,7 +16,7 @@ import Layout from '../layouts/Layout.astro'
 import css from '../styles/global.css?raw'
 
 // Every line icon, drawn at both sizes in Icons
-const phosphor = import.meta.glob<SvgComponent>('../icons/phosphor/*.svg', {
+const lineIcons = import.meta.glob<SvgComponent>(['../icons/phosphor/*.svg', '../icons/google-scholar.svg'], {
   eager: true,
   import: 'default',
 })
@@ -47,6 +47,7 @@ const colors = [
   { token: '--color-purple', use: 'Commitments, advising' },
   { token: '--color-pink', use: 'Actions, links, the current page or tab' },
   { token: '--color-pink-deep', use: 'Hover' },
+  { token: '--color-pink-pale', use: 'The current page on the blue phone menu' },
   { token: '--color-green-light', use: 'One hero tag' },
   { token: '--color-grey-text', use: 'Quiet text' },
 ]
@@ -64,7 +65,8 @@ const quiet = [
 const sizes = [
   { token: '--text-3xl', use: 'Page titles', cls: 'text-display' },
   { token: '--text-2xl', use: 'Section titles', cls: 'text-title' },
-  { token: '--text-xl', use: 'The site name, the phone menu', cls: 'text-title', style: 'font-size: var(--text-xl)' },
+  { token: '--text-name', use: 'The site name', cls: 'text-title', style: 'font-size: var(--text-name)' },
+  { token: '--text-xl', use: 'The phone menu', cls: 'text-title', style: 'font-size: var(--text-xl)' },
   { token: '--text-lg', use: 'Headings, opening lines, buttons', cls: 'text-heading' },
   { token: '--text-md', use: 'Body', cls: '' },
   { token: '--text-sm', use: 'The menu, small print', cls: 'text-small' },
@@ -234,7 +236,7 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
         <div class="shape" style="border-radius: var(--radius-card)"><code>--radius-card</code></div>
         <div class="shape" style="border-radius: var(--radius-pill)"><code>--radius-pill</code></div>
         {
-          ['shadow-sm', 'shadow', 'shadow-lg'].map((name) => (
+          ['hairline', 'shadow-bar', 'shadow-sm', 'shadow', 'shadow-lg'].map((name) => (
             <div class="shape" style={`box-shadow: var(--${name}); border-color: transparent`}>
               <code>--{name}</code>
             </div>
@@ -252,7 +254,7 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
       {
         ['sm', 'md'].map((size) => (
           <ul class="icons" style={`--size: var(--icon-${size})`}>
-            {Object.entries(phosphor).map(([path, Icon]) => (
+            {Object.entries(lineIcons).map(([path, Icon]) => (
               <li>
                 <Icon aria-hidden="true" />
                 <code>{path.split('/').pop()!.replace('.svg', '')}</code>

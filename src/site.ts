@@ -6,7 +6,7 @@ import bannerCommitments from './assets/divider-commitments.png'
 import bannerResearch from './assets/divider-research.jpg'
 import bannerTeaching from './assets/divider-teaching.png'
 import Envelope from './icons/phosphor/envelope-simple.svg'
-import GraduationCap from './icons/phosphor/graduation-cap.svg'
+import GoogleScholar from './icons/google-scholar.svg'
 
 export interface SitePage {
   href: string
@@ -115,8 +115,8 @@ export const nextAfter = (href: string): SitePage | undefined =>
 export const email = 'lev2124@tc.columbia.edu'
 export const scholar = 'https://scholar.google.com/citations?user=Lg9Z34kAAAAJ&hl=en'
 
-/** Ways to reach Lauren, shown as icons in the menu and the footer */
+/** Ways to reach Lauren, shown as icons in the menu and the footer, each named in a tooltip */
 export const contacts: { label: string; href: string; icon: SvgComponent; external?: boolean }[] = [
   { label: 'Email', href: `mailto:${email}`, icon: Envelope },
-  { label: 'Google Scholar', href: scholar, icon: GraduationCap, external: true },
+  { label: 'Google Scholar', href: scholar, icon: GoogleScholar, external: true },
 ]

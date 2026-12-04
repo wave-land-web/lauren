@@ -26,13 +26,13 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
       }
     </ul>
     <ul class="desktop-icons">
-      <li><a href={cv.href} aria-current={current(cv.href)}>{cv.label}</a></li>
       {
         contacts.map(({ label, href, icon: Icon, external }) => (
           <li>
             <a
               href={href}
               aria-label={label}
+              title={label}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener noreferrer' : undefined}
             >
@@ -41,6 +41,9 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
           </li>
         ))
       }
+      <li>
+        <a class="button small cv" href={cv.href} aria-current={current(cv.href)}>{cv.label}</a>
+      </li>
     </ul>
 
     <!-- Mobile -->
@@ -69,15 +72,13 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
           }
         </ul>
         <ul class="mobile-nav-icons" style={`--i: ${pages.length}`}>
-          <li>
-            <a href={cv.href} aria-current={current(cv.href)}>{cv.label}</a>
-          </li>
           {
             contacts.map(({ label, href, icon: Icon, external }) => (
               <li>
                 <a
                   href={href}
                   aria-label={label}
+                  title={label}
                   target={external ? '_blank' : undefined}
                   rel={external ? 'noopener noreferrer' : undefined}
                 >
@@ -86,6 +87,11 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
               </li>
             ))
           }
+          <li>
+            <a class="button small cv" href={cv.href} aria-current={current(cv.href)}>
+              {cv.label}
+            </a>
+          </li>
         </ul>
       </div>
     </div>
@@ -93,8 +99,10 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
 </nav>
 
 <style>
-  /* The menu bar: fixed, white, and frosted once the page scrolls under it.
-     It holds still while pages fade (see Motion in global.css). */
+  /* The menu bar: fixed and white, with a hairline edge. Once the page
+     scrolls under it, it frosts and casts a soft shadow, so it reads as
+     floating only when something is behind it. It holds still while pages
+     fade (see Motion in global.css). */
   nav {
     position: fixed;
     top: 0;
@@ -103,13 +111,16 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     z-index: var(--layer-menu);
     padding: var(--gutter);
     background-color: var(--color-white);
-    box-shadow: var(--shadow-sm);
-    transition: background-color var(--transition-slow);
+    box-shadow: var(--hairline);
+    transition:
+      background-color var(--transition-slow),
+      box-shadow var(--transition-slow);
     view-transition-name: menu;
   }
 
   nav.scrolled {
     background-color: var(--color-white-frosted);
+    box-shadow: var(--shadow-bar);
     -webkit-backdrop-filter: var(--frost);
     backdrop-filter: var(--frost);
   }
@@ -125,16 +136,16 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
 
   .site-name {
     width: 200px;
-    font-size: var(--text-xl);
+    font-size: var(--text-name);
     font-weight: var(--weight-bold);
     line-height: 1.1;
     text-wrap: balance;
   }
 
-  /* Menu links stay one size, so the menu always fits its row */
+  /* Menu links stay one size, so the menu always fits its row, and light,
+     like the tabs and filters, so the bold name leads */
   li {
     font-size: var(--text-sm);
-    font-weight: var(--weight-bold);
   }
 
   li,
@@ -143,19 +154,36 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     align-items: center;
   }
 
-  /* Menu links are the one plain link: black, pink under the pointer, and
-     pink for the page you're on */
-  a {
+  /* Menu links are the one plain link, and one of a set like the tabs:
+     --current (pink) for the page you're on, --hover-fill behind the one you
+     point at (only with a pointer: on a phone a tap would leave it behind).
+     On the blue phone menu, a .surface, both swap to colors that show there.
+     Words get a rounded patch, icons a circle, the CV button its own hover;
+     the name, the site's logo, none.
+     (Under nav, to outrank the site's own link hover.) */
+  nav a {
     color: var(--color-black);
     text-decoration: none;
+    border-radius: var(--radius-sm);
     transition:
       color var(--transition),
       background-color var(--transition);
   }
 
-  a:hover,
-  a[aria-current='page'] {
-    color: var(--color-pink);
+  nav a[aria-current='page'] {
+    color: var(--current);
+  }
+
+  @media (hover: hover) {
+    nav :is(.desktop-items, .desktop-icons, .mobile-nav) a:not(.cv):hover {
+      background-color: var(--hover-fill);
+    }
+  }
+
+  /* Room for the patch around the words, given back so nothing moves */
+  .desktop-items a {
+    padding: var(--space-2xs) var(--space-xs);
+    margin: calc(-1 * var(--space-2xs)) calc(-1 * var(--space-xs));
   }
 
   a svg {
@@ -165,7 +193,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
 
   /* Scrolled, the bar takes on a little of whatever is under it. The deeper
      pink keeps the current page readable over photos and the blue. */
-  nav.scrolled :is(.desktop-items, .desktop-icons) :is(a:hover, a[aria-current='page']) {
+  nav.scrolled :is(.desktop-items, .desktop-icons) a:not(.cv)[aria-current='page'] {
     color: var(--color-pink-deep);
   }
 
@@ -176,6 +204,47 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     display: none;
     flex-wrap: wrap;
     gap: var(--space-lg);
+  }
+
+  /* The menu's words close up a little on a small laptop, so the whole bar
+     still fits one row at 1024px */
+  .desktop-items {
+    gap: clamp(var(--space-md), 3vw - 0.5rem, var(--space-lg));
+  }
+
+  /* Lauren's links sit apart from the menu: her contacts as round icons,
+     close together, then the CV as the one button in the bar */
+  .desktop-icons {
+    gap: var(--space-xs);
+  }
+
+  .desktop-icons a:not(.cv) {
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: var(--radius-round);
+  }
+
+  /* The CV is the bar's one button: the site's main .button, small, pink
+     on the white bar and on the blue phone menu alike (as at a page's end).
+     Deeper pink under the pointer and on the CV page. */
+  nav a.cv {
+    margin-inline-start: var(--space-xs);
+    padding: var(--space-xs) var(--space-md);
+    color: var(--color-white);
+    border-radius: var(--radius-pill);
+  }
+
+  nav a.cv[aria-current='page'] {
+    color: var(--color-white);
+    background-color: var(--color-pink-deep);
+  }
+
+  @media (hover: hover) {
+    nav a.cv:hover {
+      color: var(--color-white);
+      background-color: var(--color-pink-deep);
+    }
   }
 
   @media (min-width: 1024px) {
@@ -319,7 +388,7 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-xs);
+    gap: var(--space-sm);
     margin-bottom: auto;
   }
 
@@ -327,30 +396,49 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     font-size: var(--text-lg);
   }
 
-  /* On the blue menu pink text would vanish, so color goes behind the words
-     instead: pink for the page you're on, a shade for the one you point at
-     (only with a pointer: a tap would leave it behind) */
   .mobile-nav a {
     padding: var(--space-2xs) var(--space-sm);
     color: var(--color-white);
     border-radius: var(--radius-sm);
   }
 
-  @media (hover: hover) {
-    .mobile-nav a:hover {
-      color: var(--color-white);
-      background-color: var(--color-shade);
-    }
-  }
-
-  .mobile-nav a[aria-current='page'] {
-    color: var(--color-white);
-    background-color: var(--color-pink);
+  /* Pale pink is close to the white links beside it, so the current page
+     is underlined too: colour alone isn't enough to see it by */
+  .mobile-nav a:not(.cv)[aria-current='page'] {
+    color: var(--current);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
 
   .mobile-nav-icons svg {
     width: var(--icon-md);
     height: var(--icon-md);
+  }
+
+  /* As on a laptop: her contacts as round icons, then the CV button */
+  .mobile-nav-icons a:not(.cv) {
+    justify-content: center;
+    width: var(--icon-button);
+    height: var(--icon-button);
+    padding: 0;
+    border-radius: var(--radius-round);
+  }
+
+  .mobile-nav a.cv {
+    font-size: var(--text-lg); /* as big as the icons beside it */
+  }
+
+  /* The name stays in its place over the open menu, in white, and stays a
+     way home */
+  nav:has(.hamburger.active) .site-name {
+    --focus: var(--color-white);
+    position: relative;
+    z-index: 2;
+  }
+
+  nav:has(.hamburger.active) .site-name a {
+    color: var(--color-white);
   }
 </style>
 
@@ -361,10 +449,10 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
   const mobileNavItems = document.querySelectorAll('.mobile-nav-overlay li')
   let overlayDisplayed = false
 
-  // Everything the open menu covers: kept out of reach of the keyboard and
-  // screen readers while it is open
+  // Everything the open menu covers (all but the name, which stays over
+  // it): kept out of reach of the keyboard and screen readers while it is open
   const coveredContent = document.querySelectorAll<HTMLElement>(
-    '.skip-link, nav .site-name, header > .content, main, footer',
+    '.skip-link, header > .content, main, footer',
   )
 
   // Handle mobile navigation display

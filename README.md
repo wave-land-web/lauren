@@ -24,6 +24,6 @@ npm run build    # static site in dist/
 - `src/styles/global.css`: the design system. It holds every color, size, space, shadow and timing, plus the shared buttons, cards and surfaces. Change a value there and it changes everywhere.
 - `src/dev/design-system.astro`: a page that shows all of it. It's served only by `npm run dev` and is never built into the site.
 - `src/assets/`: photos. Astro resizes them and serves them as AVIF and WebP.
-- `src/icons/`: SVG icons, imported as components (`import X from '../icons/phosphor/x.svg'`, then `<X />`). `phosphor/` holds the site's line icons, whose width is `--icon-stroke` in global.css; `projects/` holds one per Research project.
+- `src/icons/`: SVG icons, imported as components (`import X from '../icons/phosphor/x.svg'`, then `<X />`). `phosphor/` holds the site's line icons, whose width is `--icon-stroke` in global.css. `google-scholar.svg` is Google Scholar's mark redrawn in the same line, since Phosphor has none. `projects/` holds one per Research project.
 - `public/files/lauren-vogelstein-cv.pdf`: the CV download. To update it, replace the file and keep its name.
 - `public/_headers` and `public/_redirects`: Netlify's cache rules and redirects.
