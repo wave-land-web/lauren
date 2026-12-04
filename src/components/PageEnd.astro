@@ -17,7 +17,7 @@ const { next } = Astro.props
 <aside
   class="page-end surface"
   aria-label="Next page"
-  style={next.imageFocus && `--focus: ${next.imageFocus}`}
+  style={next.imageFocus && `--photo-focus: ${next.imageFocus}`}
 >
   {
     /* A real image, not a CSS background, so it waits to load until the reader
@@ -93,7 +93,7 @@ const { next } = Astro.props
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: var(--focus, center);
+    object-position: var(--photo-focus, center);
   }
 
   .photo::after {

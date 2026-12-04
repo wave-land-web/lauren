@@ -111,3 +111,9 @@ export const nextAfter = (href: string): SitePage | undefined =>
 
 export const email = 'lev2124@tc.columbia.edu'
 export const scholar = 'https://scholar.google.com/citations?user=Lg9Z34kAAAAJ&hl=en'
+
+/** Ways to reach Lauren, shown as icons in the menu and the footer */
+export const contacts = [
+  { label: 'Email', href: `mailto:${email}`, icon: 'email' },
+  { label: 'Google Scholar', href: scholar, icon: 'google-scholar', external: true },
+]

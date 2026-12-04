@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components'
-import { cv, email, pages, scholar } from '../../site'
+import { contacts, cv, pages } from '../../site'
 
 const withoutSlash = (path: string) => path.replace(/\/$/, '')
 const currentPath = withoutSlash(Astro.url.pathname)
@@ -28,21 +28,20 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     </ul>
     <ul class="desktop-icons">
       <li><a href={cv.href} aria-current={current(cv.href)}>{cv.label}</a></li>
-      <li>
-        <a href={`mailto:${email}`} aria-label="Email">
-          <Icon aria-hidden="true" name="email" />
-        </a>
-      </li>
-      <li>
-        <a
-          href={scholar}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Google Scholar"
-        >
-          <Icon aria-hidden="true" name="google-scholar" />
-        </a>
-      </li>
+      {
+        contacts.map(({ label, href, icon, external }) => (
+          <li>
+            <a
+              href={href}
+              aria-label={label}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+            >
+              <Icon aria-hidden="true" name={icon} />
+            </a>
+          </li>
+        ))
+      }
     </ul>
 
     <!-- Mobile -->
@@ -72,23 +71,22 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
         </ul>
         <ul class="mobile-nav-icons" style={`--i: ${pages.length}`}>
           <li>
-            <a class="cv-link" href={cv.href} aria-current={current(cv.href)}>{cv.label}</a>
+            <a href={cv.href} aria-current={current(cv.href)}>{cv.label}</a>
           </li>
-          <li>
-            <a href={`mailto:${email}`} aria-label="Email">
-              <Icon aria-hidden="true" name="email" />
-            </a>
-          </li>
-          <li>
-            <a
-              href={scholar}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Google Scholar"
-            >
-              <Icon aria-hidden="true" name="google-scholar" />
-            </a>
-          </li>
+          {
+            contacts.map(({ label, href, icon, external }) => (
+              <li>
+                <a
+                  href={href}
+                  aria-label={label}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                >
+                  <Icon aria-hidden="true" name={icon} />
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </div>
     </div>
@@ -221,11 +219,6 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
 
   .hamburger.active {
     --focus: var(--color-white);
-  }
-
-  /* The page holds still under the open menu */
-  :global(html:has(.hamburger.active)) {
-    overflow: hidden;
   }
 
   /* Its three lines fold into a cross */

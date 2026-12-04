@@ -93,14 +93,26 @@ const Target = href ? 'a' : 'button'
   }
 
   /* Under the pointer or the keyboard: black, and the arrow moves the way
-     you're going */
-  .open-card:is(:hover, :has(:focus-visible)) {
+     you're going. The pointer only where there is one: on a phone a tap would
+     leave the card black. */
+  .open-card:has(:focus-visible) {
     color: var(--color-white);
     background-color: var(--color-black);
   }
 
-  .open-card:is(:hover, :has(:focus-visible)) .icon-button {
+  .open-card:has(:focus-visible) .icon-button {
     transform: translateX(var(--space-2xs));
+  }
+
+  @media (hover: hover) {
+    .open-card:hover {
+      color: var(--color-white);
+      background-color: var(--color-black);
+    }
+
+    .open-card:hover .icon-button {
+      transform: translateX(var(--space-2xs));
+    }
   }
 
   /* Keyboard focus rings the card, not the title inside it */

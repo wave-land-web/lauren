@@ -1,9 +1,9 @@
 ---
 import { Icon } from 'astro-icon/components'
-import { cv, email, pages, scholar } from '../../site'
+import { contacts, cv, email, pages } from '../../site'
 ---
 
-<footer id="footer">
+<footer>
   <div class="wrapper">
     <div class="footer-section">
       <h2>Site Map:</h2>
@@ -25,27 +25,26 @@ import { cv, email, pages, scholar } from '../../site'
     <div class="footer-section">
       <h2>Connect with me:</h2>
       <ul class="icons">
-        <li>
-          <a href={`mailto:${email}`} aria-label="Email">
-            <Icon aria-hidden="true" name="email" />
-          </a>
-        </li>
-        <li>
-          <a
-            href={scholar}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Google Scholar"
-          >
-            <Icon aria-hidden="true" name="google-scholar" />
-          </a>
-        </li>
+        {
+          contacts.map(({ label, href, icon, external }) => (
+            <li>
+              <a
+                href={href}
+                aria-label={label}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+              >
+                <Icon aria-hidden="true" name={icon} />
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </div>
   </div>
   <div class="legal text-small">
     <p>
-      &copy; <span id="copyright">{new Date().getFullYear()}</span> laurenvogelstein.com. All rights reserved.
+      &copy; {new Date().getFullYear()} laurenvogelstein.com. All rights reserved.
     </p>
     <p>
       Website by

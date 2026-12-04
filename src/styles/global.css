@@ -6,7 +6,7 @@
   3. Text        the seven text types
   4. Links       one link, which takes its color from where it sits
   5. Buttons     .button, .icon-button, .chip
-  6. Surfaces    .surface (a block of color), .card (an outlined box)
+  6. Surfaces    .surface (a block of color), .notch, .card (an outlined box)
   7. Layout      .section, .actions
   8. Utilities   .visually-hidden, .skip-link
   9. Motion      page fades, the shared fade-in, reduced motion
@@ -487,6 +487,16 @@ a:hover {
 
 .surface.deep {
   --surface: var(--color-blue-deep);
+}
+
+/* A title cut into a surface's top corner: it sits on the color around the
+   surface (the page, or a tinted band, as --ground says). Over the surface's
+   edge by a pixel, so none of its color shows along the cut when the surface
+   lands between pixels. */
+.notch {
+  background-color: var(--ground, var(--color-page));
+  border-radius: 0 0 var(--radius-card) 0;
+  box-shadow: -1px -1px 0 var(--ground, var(--color-page));
 }
 
 /* An outlined box of white on the page. One that opens something is an

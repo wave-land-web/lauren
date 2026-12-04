@@ -18,7 +18,7 @@ const { title, image, focus = 'center', description } = Astro.props
 // AVIF where the browser takes it, WebP otherwise
 const photo =
   image &&
-  `--photo: image-set(url(${image.avif}) type('image/avif'), url(${image.webp}) type('image/webp')); --photo-fallback: url(${image.webp}); --focus: ${focus};`
+  `--photo: image-set(url(${image.avif}) type('image/avif'), url(${image.webp}) type('image/webp')); --photo-fallback: url(${image.webp}); --photo-focus: ${focus};`
 ---
 
 <div class="banner surface" style={photo}>
@@ -70,7 +70,7 @@ const photo =
     inset: var(--nav-height) 0 0;
     z-index: -1;
     background-image: var(--photo-fallback);
-    background-position: var(--focus);
+    background-position: var(--photo-focus);
     background-size: cover;
   }
 

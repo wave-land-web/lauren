@@ -18,7 +18,7 @@ const Heading = `h${headingLevel}` as const
 ---
 
 <div class:list={['block surface', color, className]} {...attributes}>
-  <Heading class="block-title text-heading">{title}</Heading>
+  <Heading class="block-title notch text-heading">{title}</Heading>
   <div class="block-body">
     <slot />
   </div>
@@ -38,17 +38,10 @@ const Heading = `h${headingLevel}` as const
     border-radius: var(--radius-card);
   }
 
-  /* The notch: the title sits on the color around the block (the page, or a
-     tinted band), cut into the block's corner */
   .block-title {
     align-self: flex-start;
     padding: var(--space-xs) var(--space-card) var(--space-sm);
     color: var(--color-black);
-    background-color: var(--ground, var(--color-page));
-    border-radius: 0 0 var(--radius-card) 0;
-    /* Over the block's own edge by a pixel, so none of its color shows along
-       the notch when the block lands between pixels */
-    box-shadow: -1px -1px 0 var(--ground, var(--color-page));
   }
 
   .block-body {
