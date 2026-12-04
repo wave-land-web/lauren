@@ -1,87 +1,79 @@
 ---
 import { Picture } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
+import { photo } from '../photo'
 
 export interface Props {
-  title?: string
-  theme?: 'green' | 'pink' | 'blue' | 'purple' | 'gradient'
+  title: string
+  /** A cut-out, trimmed to the people in it, so it stands on its bottom edge */
   image: ImageMetadata
   alt: string
+  /** Set when the title is the heading of the content that follows */
+  headingLevel?: 2 | 3
 }
 
-const { title, theme, image, alt } = Astro.props
+const { title, image, alt, headingLevel } = Astro.props
+const Title = headingLevel ? (`h${headingLevel}` as const) : 'p'
+
+// Every cut-out is drawn at the same height, a quarter taller than its card
+// (200 to 275px tall, half the screen's width between), so each is as wide as
+// its shape makes it, at most the card's width less its margins. Sizes at 1x,
+// 2x and 3x, as far as the photo goes.
+const ratio = image.width / image.height
+const widest = Math.round(275 * 1.25 * ratio)
+const widths = [...new Set([1, 2, 3].map((x) => Math.min(widest * x, image.width)))]
+const sizes = [
+  `(min-width: 550px) min(${widest}px, 100vw - 6rem)`,
+  `min(max(${Math.round(250 * ratio)}px, ${(62.5 * ratio).toFixed(2)}vw), 100vw - 6rem)`,
+].join(', ')
 ---
 
-<div
-  class:list={[
-    'card',
-    {
-      green: theme === 'green' || !theme,
-      pink: theme === 'pink',
-      blue: theme === 'blue',
-      purple: theme === 'purple',
-      gradient: theme === 'gradient',
-    },
-  ]}
->
-  <p>{title}</p>
-  <Picture src={image} formats={['avif', 'webp']} alt={alt} />
+<div class="image-card surface">
+  <Title class="image-card-title text-title">{title}</Title>
+  <Picture src={image} {...photo} {widths} {sizes} {alt} />
 </div>
 
 <style>
-  img {
-    height: auto;
-  }
+  /* A cut-out photo standing on a block of blue, its title across the middle.
+     The card leaves room above itself for the quarter that stands over it. */
+  .image-card {
+    --card: clamp(200px, 50vw, 275px);
+    --stand: calc(var(--card) / 4);
 
-  .card {
     position: relative;
-    margin-bottom: 2rem;
-    width: 100%;
-    height: clamp(200px, 50vw, 275px);
-    border-radius: calc(1.25rem - 1px);
-    box-shadow: var(--box-shadow-normal);
+    height: var(--card);
+    margin-top: var(--stand);
+    margin-bottom: var(--space-lg);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
   }
 
-  .green {
-    background-color: var(--color-extra-light-green);
-  }
-  .pink {
-    background-color: var(--color-light-pink-transparent);
-  }
-  .blue {
-    background-color: var(--color-blue);
-  }
-  .purple {
-    background-color: var(--color-purple-transparent);
-  }
-
-  .card p {
+  .image-card-title {
     position: absolute;
     top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    right: 0;
+    left: 0;
     z-index: 1;
-    font-size: var(--size-xl);
-    line-height: normal;
-    font-family: var(--font-cooper-bold);
-    text-transform: uppercase;
-    text-shadow: 2px 2px 0 var(--color-black);
+    padding-inline: var(--space-md);
     text-align: center;
-    color: var(--color-white);
+    text-shadow: var(--shadow-title);
+    text-transform: uppercase;
+    text-wrap: balance;
+    translate: 0 -50%;
   }
 
-  @media (min-width: 1024px) {
-    .card p {
-      font-size: var(--size-xxl);
-    }
-  }
-
-  .card img {
+  /* Standing on the card's bottom edge. A wide group too wide for the card
+     shrinks to fit, still standing there. */
+  .image-card img {
     position: absolute;
     bottom: 0;
     left: 50%;
-    max-width: clamp(200px, 50vw, 275px);
-    transform: translateX(-50%);
-    filter: drop-shadow(var(--box-shadow-normal));
+    width: auto;
+    max-width: calc(100% - 2 * var(--space-lg));
+    height: calc(var(--card) + var(--stand));
+    object-fit: contain;
+    object-position: bottom;
+    filter: var(--shadow-cutout);
+    translate: -50% 0;
   }
 </style>

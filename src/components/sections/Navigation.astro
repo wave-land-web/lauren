@@ -1,35 +1,48 @@
 ---
-import { Icon } from 'astro-icon/components'
+import { contacts, cv, pages } from '../../site'
+
+const withoutSlash = (path: string) => path.replace(/\/$/, '')
+const currentPath = withoutSlash(Astro.url.pathname)
+const current = (href: string) => (withoutSlash(href) === currentPath ? 'page' : undefined)
+
+// The site name is the page's main heading on Home only; every other page has its own
+const SiteName = currentPath === '' ? 'h1' : 'p'
 ---
 
 <nav>
   <div class="wrapper">
-    <h1><a href="/">Lauren Vogelstein</a></h1>
+    <SiteName class="site-name"><a href="/">Lauren Vogelstein</a></SiteName>
 
     <!-- Desktop -->
     <ul class="desktop-items">
-      <li><a href="/#about">About</a></li>
-      <li><a href="/#research">Research</a></li>
-      <li><a href="/#teaching">Teaching</a></li>
-      <li><a href="/#commitments">Commitments</a></li>
-      <li><a href="/#choreography">Choreography</a></li>
+      {
+        pages.map(({ href, label }) => (
+          <li>
+            <a href={href} aria-current={current(href)}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
     </ul>
     <ul class="desktop-icons">
-      <li><button class="site-button-link" data-cv>CV</button></li>
+      {
+        contacts.map(({ label, href, icon: Icon, external }) => (
+          <li>
+            <a
+              href={href}
+              aria-label={label}
+              title={label}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+            >
+              <Icon aria-hidden="true" />
+            </a>
+          </li>
+        ))
+      }
       <li>
-        <a href="mailto:lev2124@tc.columbia.edu" aria-label="Email">
-          <Icon name="email" />
-        </a>
-      </li>
-      <li>
-        <a
-          href="https://scholar.google.com/citations?user=Lg9Z34kAAAAJ&hl=en"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Google Scholar"
-        >
-          <Icon name="google-scholar" />
-        </a>
+        <a class="button small cv" href={cv.href} aria-current={current(cv.href)}>{cv.label}</a>
       </li>
     </ul>
 
@@ -46,31 +59,37 @@ import { Icon } from 'astro-icon/components'
         <div class="middle"></div>
         <div class="bottom"></div>
       </button>
-      <div id="mobile-nav-overlay" class="mobile-nav-overlay">
+      <div id="mobile-nav-overlay" class="mobile-nav-overlay surface">
         <ul class="mobile-nav-items">
-          <li><a href="/#about">About</a></li>
-          <li><a href="/#research">Research</a></li>
-          <li><a href="/#teaching">Teaching</a></li>
-          <li><a href="/#commitments">Commitments</a></li>
-          <li><a href="/#choreography">Choreography</a></li>
+          {
+            pages.map(({ href, label }, i) => (
+              <li style={`--i: ${i}`}>
+                <a href={href} aria-current={current(href)}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
         </ul>
-        <ul class="mobile-nav-icons">
+        <ul class="mobile-nav-icons" style={`--i: ${pages.length}`}>
+          {
+            contacts.map(({ label, href, icon: Icon, external }) => (
+              <li>
+                <a
+                  href={href}
+                  aria-label={label}
+                  title={label}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                >
+                  <Icon aria-hidden="true" />
+                </a>
+              </li>
+            ))
+          }
           <li>
-            <button class="site-button-link" data-cv>CV</button>
-          </li>
-          <li>
-            <a href="mailto:lev2124@tc.columbia.edu" aria-label="Email">
-              <Icon name="email" />
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://scholar.google.com/citations?user=Lg9Z34kAAAAJ&hl=en"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Google Scholar"
-            >
-              <Icon name="google-scholar" />
+            <a class="button small cv" href={cv.href} aria-current={current(cv.href)}>
+              {cv.label}
             </a>
           </li>
         </ul>
@@ -80,39 +99,53 @@ import { Icon } from 'astro-icon/components'
 </nav>
 
 <style>
+  /* The menu bar: fixed and white, with a hairline edge. Once the page
+     scrolls under it, it frosts and casts a soft shadow, so it reads as
+     floating only when something is behind it. It holds still while pages
+     fade (see Motion in global.css). */
   nav {
     position: fixed;
     top: 0;
-    left: 0;
     right: 0;
-    z-index: 2;
-    padding: 1rem;
+    left: 0;
+    z-index: var(--layer-menu);
+    padding: var(--gutter);
     background-color: var(--color-white);
-    box-shadow: 0 0 8px var(--color-box-shadow);
-    transition: var(--transition-long);
+    box-shadow: var(--hairline);
+    transition:
+      background-color var(--transition-slow),
+      box-shadow var(--transition-slow);
+    view-transition-name: menu;
   }
 
   nav.scrolled {
-    background-color: var(--color-white-transparent);
-    -webkit-backdrop-filter: saturate(180%) blur(5px);
-    backdrop-filter: saturate(180%) blur(5px);
-    transition: var(--transition-long);
+    background-color: var(--color-white-frosted);
+    box-shadow: var(--shadow-bar);
+    -webkit-backdrop-filter: var(--frost);
+    backdrop-filter: var(--frost);
   }
 
   .wrapper {
-    width: 100%;
-    max-width: var(--max-width);
-    margin: auto;
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    max-width: var(--width-frame);
+    margin: auto;
   }
 
-  h1 {
+  .site-name {
     width: 200px;
-    font-size: var(--size-xl);
+    font-size: var(--text-name);
+    font-weight: var(--weight-bold);
     line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  /* Menu links stay one size, so the menu always fits its row, and light,
+     like the tabs and filters, so the bold name leads */
+  li {
+    font-size: var(--text-sm);
   }
 
   li,
@@ -121,102 +154,165 @@ import { Icon } from 'astro-icon/components'
     align-items: center;
   }
 
-  .wrapper a {
-    transition: all var(--transition-normal);
-  }
-
-  .wrapper a:hover {
-    color: var(--color-light-pink);
-  }
-
-  li {
-    font-family: var(--font-cooper-bold);
-  }
-
-  a {
-    text-decoration: none;
+  /* Menu links are the one plain link, and one of a set like the tabs:
+     --current (pink) for the page you're on, --hover-fill behind the one you
+     point at (only with a pointer: on a phone a tap would leave it behind).
+     On the blue phone menu, a .surface, both swap to colors that show there.
+     Words get a rounded patch, icons a circle, the CV button its own hover;
+     the name, the site's logo, none.
+     (Under nav, to outrank the site's own link hover.) */
+  nav a {
     color: var(--color-black);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition:
+      color var(--transition),
+      background-color var(--transition);
   }
 
-  [data-icon] {
-    width: 1.5rem;
-    height: 1.5rem;
+  nav a[aria-current='page'] {
+    color: var(--current);
+  }
+
+  @media (hover: hover) {
+    nav :is(.desktop-items, .desktop-icons, .mobile-nav) a:not(.cv):hover {
+      background-color: var(--hover-fill);
+    }
+  }
+
+  /* Room for the patch around the words, given back so nothing moves */
+  .desktop-items a {
+    padding: var(--space-2xs) var(--space-xs);
+    margin: calc(-1 * var(--space-2xs)) calc(-1 * var(--space-xs));
+  }
+
+  a svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+  }
+
+  /* Scrolled, the bar takes on a little of whatever is under it. The deeper
+     pink keeps the current page readable over photos and the blue. */
+  nav.scrolled :is(.desktop-items, .desktop-icons) a:not(.cv)[aria-current='page'] {
+    color: var(--color-pink-deep);
   }
 
   /* Desktop */
 
   .desktop-items,
   .desktop-icons {
-    gap: 2rem;
     display: none;
-    list-style: none;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+  }
+
+  /* The menu's words close up a little on a small laptop, so the whole bar
+     still fits one row at 1024px */
+  .desktop-items {
+    gap: clamp(var(--space-md), 3vw - 0.5rem, var(--space-lg));
+  }
+
+  /* Lauren's links sit apart from the menu: her contacts as round icons,
+     close together, then the CV as the one button in the bar */
+  .desktop-icons {
+    gap: var(--space-xs);
+  }
+
+  .desktop-icons a:not(.cv) {
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: var(--radius-round);
+  }
+
+  /* The CV is the bar's one button: the site's main .button, small, pink
+     on the white bar and on the blue phone menu alike (as at a page's end).
+     Deeper pink under the pointer and on the CV page. */
+  nav a.cv {
+    margin-inline-start: var(--space-xs);
+    padding: var(--space-xs) var(--space-md);
+    color: var(--color-white);
+    border-radius: var(--radius-pill);
+  }
+
+  nav a.cv[aria-current='page'] {
+    color: var(--color-white);
+    background-color: var(--color-pink-deep);
+  }
+
+  @media (hover: hover) {
+    nav a.cv:hover {
+      color: var(--color-white);
+      background-color: var(--color-pink-deep);
+    }
   }
 
   @media (min-width: 1024px) {
     .desktop-items,
     .desktop-icons {
       display: flex;
-      flex-wrap: wrap;
     }
-  }
 
-  /* Mobile */
-
-  .mobile-nav {
-    display: block;
-  }
-
-  @media (min-width: 1024px) {
     .mobile-nav {
       display: none;
     }
   }
 
-  .mobile-nav a {
-    color: var(--color-white);
-    transition: all var(--transition-normal);
-  }
+  /* Phone: a hamburger that opens the menu over the whole screen */
 
   .hamburger {
     position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    width: 2rem;
-    height: 2rem;
-    z-index: 2;
+    justify-content: center;
+    /* The lines sit 6px apart, center to center, whatever --icon-stroke is */
+    --line-gap: 6px;
+    gap: calc(var(--line-gap) - var(--icon-stroke));
+    /* Big enough for a finger. The margin gives back what that adds, so the
+       lines stay where the smaller button had them, and their ends line up
+       with the content's edge like the name does on the left. */
+    width: var(--tap);
+    height: var(--tap);
+    margin: calc((var(--icon-md) - var(--tap)) / 2) calc((var(--icon-sm) - var(--tap)) / 2);
+    padding: 0;
     background-color: transparent;
-    border: none;
-    cursor: pointer;
+    border: 0;
+    border-radius: var(--radius-sm);
   }
 
-  .hamburger .top,
-  .hamburger .middle,
-  .hamburger .bottom {
-    width: 1.5rem;
-    height: 2px;
+  /* Its focus ring sits inside it, so the screen's edge doesn't cut it off,
+     and turns white over the open menu's blue */
+  .hamburger:focus-visible {
+    outline-offset: calc(-1 * var(--focus-ring));
+  }
+
+  .hamburger.active {
+    --focus: var(--color-white);
+  }
+
+  /* Its three lines spin into a cross: the outer two turn a full circle and
+     a bit more, with a little overshoot at each end */
+  .hamburger div {
+    width: var(--icon-sm);
+    height: var(--icon-stroke);
     background: var(--color-black);
-    border-radius: 1rem;
-    transition: all 0.8s cubic-bezier(0.34, -0.26, 0.28, 1.25);
+    border-radius: var(--radius-pill);
+    transition:
+      transform var(--duration-slow) var(--ease-spring),
+      opacity var(--duration-slow) var(--ease-spring),
+      visibility var(--duration-slow) var(--ease-spring),
+      background-color var(--transition);
   }
 
-  .hamburger .top {
-    transform: translateY(-4px);
-  }
-
-  .hamburger .bottom {
-    transform: translateY(4px);
-  }
-
-  .hamburger.active .top,
-  .hamburger.active .middle,
-  .hamburger.active .bottom {
+  .hamburger.active div {
     background: var(--color-white);
   }
 
+  /* The outer lines move onto the middle one and cross at its center */
   .hamburger.active .top {
-    transform: translateY(2px) rotate(405deg);
+    transform: translateY(var(--line-gap)) rotate(405deg);
   }
 
   .hamburger.active .middle {
@@ -226,70 +322,118 @@ import { Icon } from 'astro-icon/components'
   }
 
   .hamburger.active .bottom {
-    transform: translateY(-2px) rotate(-405deg);
+    transform: translateY(calc(-1 * var(--line-gap))) rotate(-405deg);
   }
 
   .mobile-nav-overlay {
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100vh;
-    opacity: 0;
-    visibility: hidden;
-    overflow: auto;
     z-index: -1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 4rem;
-    background: var(--color-blue);
-    transition: all var(--transition-normal);
+    gap: var(--space-xl);
+    width: 100%;
+    height: 100vh;
+    height: 100dvh; /* the screen that's left once a phone's own bars are showing */
+    padding-block: var(--nav-height); /* clear of the close button, and centered */
+    overflow: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--transition),
+      visibility var(--transition);
   }
 
   .hamburger.active + .mobile-nav-overlay {
-    opacity: 1;
-    visibility: visible;
     z-index: 1;
+    visibility: visible;
+    opacity: 1;
   }
 
+  /* Its links rise into place one after another as it opens, and go with
+     it at once as it closes */
+  .mobile-nav-overlay :is(.mobile-nav-items li, .mobile-nav-icons) {
+    opacity: 0;
+    translate: 0 var(--space-sm);
+    transition:
+      opacity var(--duration),
+      translate var(--duration);
+  }
+
+  .hamburger.active + .mobile-nav-overlay :is(.mobile-nav-items li, .mobile-nav-icons) {
+    opacity: 1;
+    translate: none;
+    transition-duration: var(--duration-reveal);
+    transition-timing-function: var(--ease-out);
+    transition-delay: calc(var(--i) * var(--stagger) / 2);
+  }
+
+  /* Auto margins center the two lists when there's room, and let the menu
+     scroll from its top when there isn't (a phone held sideways) */
   .mobile-nav-items {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2.5rem;
+    gap: var(--space-md);
+    margin-top: auto;
   }
 
   .mobile-nav-items li {
-    font-size: var(--size-xl);
-    line-height: normal;
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
   }
 
   .mobile-nav-icons {
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 2rem;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-bottom: auto;
   }
 
   .mobile-nav-icons li {
-    font-family: var(--font-cooper-light);
-    font-size: var(--size-lg);
+    font-size: var(--text-lg);
   }
 
-  .mobile-nav-icons .site-button-link {
+  .mobile-nav a {
+    padding: var(--space-2xs) var(--space-sm);
     color: var(--color-white);
-    font-size: var(--size-lg);
+    border-radius: var(--radius-sm);
+  }
+
+  .mobile-nav a:not(.cv)[aria-current='page'] {
+    color: var(--current);
+  }
+
+  .mobile-nav-icons svg {
+    width: var(--icon-md);
+    height: var(--icon-md);
+  }
+
+  /* As on a laptop: her contacts as round icons, then the CV button */
+  .mobile-nav-icons a:not(.cv) {
+    justify-content: center;
+    width: var(--icon-button);
+    height: var(--icon-button);
     padding: 0;
+    border-radius: var(--radius-round);
   }
 
-  .mobile-nav-icons .site-button-link:hover {
-    color: var(--color-light-pink);
+  .mobile-nav a.cv {
+    font-size: var(--text-lg); /* as big as the icons beside it */
   }
 
-  .mobile-nav-icons [data-icon] {
-    width: 2rem;
-    height: 2rem;
+  /* The name stays in its place over the open menu, in white, and stays a
+     way home */
+  nav:has(.hamburger.active) .site-name {
+    --focus: var(--color-white);
+    position: relative;
+    z-index: 2;
+  }
+
+  nav:has(.hamburger.active) .site-name a {
+    color: var(--color-white);
   }
 </style>
 
@@ -300,16 +444,15 @@ import { Icon } from 'astro-icon/components'
   const mobileNavItems = document.querySelectorAll('.mobile-nav-overlay li')
   let overlayDisplayed = false
 
-  // Everything the open menu covers: kept out of reach of the keyboard and
-  // screen readers while it is open
+  // Everything the open menu covers (all but the name, which stays over
+  // it): kept out of reach of the keyboard and screen readers while it is open
   const coveredContent = document.querySelectorAll<HTMLElement>(
-    '.skip-link, nav h1, header > .content, main, footer',
+    '.skip-link, header > .content, main, footer',
   )
 
   // Handle mobile navigation display
   function setMobileNavigation(displayed: boolean) {
     overlayDisplayed = displayed
-    body?.setAttribute('data-overlay-displayed', `${overlayDisplayed}`)
     hamburger?.classList.toggle('active', overlayDisplayed)
     hamburger?.setAttribute('aria-expanded', `${overlayDisplayed}`)
     coveredContent.forEach((element) => (element.inert = overlayDisplayed))
@@ -320,7 +463,6 @@ import { Icon } from 'astro-icon/components'
   }
 
   function handleMobileNavigationOnResize() {
-    // Only when the menu is open, so a resize can't clear a project's overlay
     if (window.innerWidth >= 1024 && overlayDisplayed) {
       setMobileNavigation(false)
     }
@@ -347,4 +489,11 @@ import { Icon } from 'astro-icon/components'
   window.addEventListener('resize', handleMobileNavigationOnResize)
   hamburger?.addEventListener('click', handleMobileNavigationOnClick)
   mobileNavItems.forEach((item) => item.addEventListener('click', handleMobileNavigationOnClick))
+
+  // Leaving by any link (the name stays in reach over the open menu) closes
+  // it, so Back doesn't bring the page back with the menu still over it
+  window.addEventListener('pagehide', () => setMobileNavigation(false))
+
+  // A page can open already scrolled: a reload, or a link to a part of it
+  handleNavigationOnScroll()
 </script>

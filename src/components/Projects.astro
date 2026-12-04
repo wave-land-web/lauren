@@ -1,21 +1,42 @@
 ---
-import ProjectCard from './ProjectCard.astro'
+import type { SvgComponent } from 'astro/types'
+import X from '../icons/phosphor/x.svg'
+import OpenCard from './OpenCard.astro'
+
+// Each project's icon is the file in src/icons/projects named for its id. A
+// missing one stops the build, so a card never ships without its icon.
+const icons = import.meta.glob<SvgComponent>('../icons/projects/*.svg', {
+  eager: true,
+  import: 'default',
+})
+const iconFor = (id: string) => {
+  const icon = icons[`../icons/projects/${id}.svg`]
+  if (!icon) throw new Error(`No icon for project "${id}": add src/icons/projects/${id}.svg`)
+  return icon
+}
 
 const projectData = [
   {
     id: 'choreographing-science',
     title: 'Choreographing Science',
-    description: '(Co-PI NSF AISL Award #2115773 2021-Present)',
-    link: 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=2115773&HistoricalAwards=false',
+    description: '(Co-PI NSF AISL Award #2115773 2021-2025)',
     type: 'current',
     modalHtml: /* HTML */ `
-      <h4>Choreographing Science</h4>
-      <a
-        href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2115773&HistoricalAwards=false"
-        target="_blank"
-        rel="noopener noreferrer"
-        >NSF Award</a
-      >
+      <h2>Choreographing Science</h2>
+      <div class="links">
+        <a
+          href="https://www.terc.edu/choreographing-science/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Project Website</a
+        >
+        <a
+          href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2115773&HistoricalAwards=false"
+          target="_blank"
+          rel="noopener noreferrer"
+          >NSF Award</a
+        >
+      </div>
       <p>
         This is an NSF funded AISL design based research project aimed at developing dance-science
         camps for middle schoolers, scientists, and choreographers to collaboratively engage in
@@ -26,20 +47,59 @@ const projectData = [
         science concepts through robust and equitable forms of participation.
       </p>
       <p>
+        <strong>Vogelstein, L.</strong>, Wagh, A., Champion, D. (2025). Towards Expansive and
+        Equitable Modeling: Syncretic Modeling through the Lenses of Dance, Science, and
+        Computation. In
+        <em
+          >Proceedings of the 19th International Conference of the Learning Sciences-ICLS 2025</em
+        >, pp. 1449-1453. International Society of the Learning Sciences.
+        <a
+          href="https://repository.isls.org/bitstream/1/11293/1/ICLS2025_1449-1453.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >PDF</a
+        >
+      </p>
+      <p>
+        <strong>Vogelstein, L.</strong>, & Steinberg, R. (2026). Designing at the Speed of Trust:
+        Unearthing implicit values & vibes. In
+        <em
+          >Proceedings of the 20th International Conference of the Learning Sciences-ICLS 2026</em
+        >, pp. 1958-1962. International Society of the Learning Sciences.
+        <a
+          href="https://doi.org/10.22318/icls2026.371716"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Citation</a
+        >
+      </p>
+      <p>
         <strong>Vogelstein, L.</strong>, Champion, C., Wagh, A., & Appleby, L. (2024) Growing into
         Collective Forms of Scientific Inquiry: The dignifying affirmation of timid, half-baked
         ideas.
+        Published in the
         <em
-          >To be published in the proceedings of the International Society of the Learning Sciences
-          Annual Meeting 2024.</em
+          >proceedings of the International Society of the Learning Sciences Annual Meeting 2024</em
+        >.
+        <a
+          href="https://repository.isls.org/bitstream/1/10651/1/ICLS2024_1179-1182.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >PDF</a
         >
       </p>
       <p>
         Wagh, A., <strong>Vogelstein, L.</strong>, & Champion, D. (2024). Fused Representations:
         Linking Choreographic and Digital NetLogo Modeling through Intermodal Inquiry.
+        Published in the
         <em
-          >To be published in the proceedings of the International Society of the Learning Sciences
-          Annual Meeting 2024.</em
+          >proceedings of the International Society of the Learning Sciences Annual Meeting 2024</em
+        >.
+        <a
+          href="https://repository.isls.org/bitstream/1/11160/1/ICLS2024_714-721.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >PDF</a
         >
       </p>
       <p>
@@ -47,9 +107,15 @@ const projectData = [
         (Embodied) Learning: Pushing beyond word-based evidence of changes in participation. In
         <strong>Vogelstein, L.</strong> & Woods, P. symposium, Doing Learning Sciences Research In &
         Through the Arts.
+        Published in the
         <em
-          >To be published in the proceedings of the International Society of the Learning Sciences
-          Annual Meeting 2024.</em
+          >proceedings of the International Society of the Learning Sciences Annual Meeting 2024</em
+        >.
+        <a
+          href="https://repository.isls.org/bitstream/1/10851/1/ICLS2024_2013-2020.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >PDF</a
         >
       </p>
       <p>
@@ -57,23 +123,36 @@ const projectData = [
         Steinberg, R., & Varone, D. (2024). Leveraging co-analysis to disrupt normative citation
         practices in interdisciplinary collaborations with artists. In Pierson, A., & Keifert, D. T.
         symposium, Co-Research in Video Analysis: Shifts Towards Ethical Validity.
+        Published in the
         <em
-          >To be published in the proceedings of the International Society of the Learning Sciences
-          Annual Meeting 2024.</em
+          >proceedings of the International Society of the Learning Sciences Annual Meeting 2024</em
+        >.
+        <a
+          href="https://repository.isls.org/bitstream/1/10834/1/ICLS2024_1894-1901.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >PDF</a
         >
       </p>
       <p>
         <strong>Vogelstein, L.</strong>, Steinberg, R., Thomas, C., Champion, D., Wagh, A., &
         Appleby, L. (2024). Cultivating care through choreographic forms of interaction analysis. In
         Love, C. & Jen, T. symposium, Caring Relations Across Interaction Analysis Labs.
+        Published in the
         <em
-          >To be published in the proceedings of the International Society of the Learning Sciences
-          Annual Meeting 2024.</em
+          >proceedings of the International Society of the Learning Sciences Annual Meeting 2024</em
+        >.
+        <a
+          href="https://repository.isls.org/bitstream/1/10839/1/ICLS2024_1926-1933.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >PDF</a
         >
       </p>
       <p>
-        <strong>Vogelstein, L.</strong>, Champion, D., & Wagh, A. (2022, April). Conjecture Mapping
-        Design & Theoretical Conjectures Explicitly to a Funding Audience. Paper presented in
+        <strong>Vogelstein, L.</strong>, Champion, D., & Wagh, A. (2022, April).
+        <em>Conjecture Mapping Design & Theoretical Conjectures Explicitly to a Funding Audience</em
+        >. Paper presented in
         symposium Conjecture Mapping: New Approaches to broadening processes of educational design
         research at the 2022 American Education Research Association Conference San Diego, CA.
       </p>
@@ -82,11 +161,10 @@ const projectData = [
   {
     id: 'algorithmic-audits-by-youth',
     title: 'Algorithmic Audits by Youth',
-    description: '(Postdoctoral Associate 2023-Present)',
-    link: 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=2333469&HistoricalAwards=false',
+    description: '(Postdoctoral Associate 2023-2024)',
     type: 'current',
     modalHtml: /* HTML */ `
-      <h4>Algorithmic Audits by Youth</h4>
+      <h2>Algorithmic Audits by Youth</h2>
       <a
         href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2333469&HistoricalAwards=false"
         target="_blank"
@@ -110,16 +188,47 @@ const projectData = [
         <strong>Vogelstein, L.</strong>, Morales-Navarro, L., Kafai, Y., & Metaxa, D. (Under
         review). Youth Auditing for Algorithmic Justice as Computational Empowerment.
       </p>
+      <p>
+        <strong>Vogelstein, L.</strong>, Konda, V., Fields, D., Kafai, Y., Morales-Navarro, L., &
+        Metaxa, D. (2025). Rapid Testing, Duck Lips, and Tilted Cameras: Youth Everyday Algorithm
+        Auditing Practices with Generative AI Filters. In
+        <em
+          >Proceedings of the 19th International Conference of the Learning Sciences-ICLS 2025</em
+        >, pp. 1844-1848. International Society of the Learning Sciences.
+        <a
+          href="https://repository.isls.org/bitstream/1/11377/1/ICLS2025_1844-1848.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >PDF</a
+        >
+      </p>
+      <p>
+        Morales-Navarro, L., Kafai, Y. B., <strong>Vogelstein, L.</strong>, Yu, E., & Metaxa, D.
+        (2025). Learning About Algorithm Auditing in Five Steps: Scaffolding How High School Youth
+        Can Systematically and Critically Evaluate Machine Learning Applications. In
+        <em>Proceedings of the AAAI Conference on Artificial Intelligence</em> (Vol. 39, No. 28, pp.
+        29186-29194).
+        <a
+          href="https://ojs.aaai.org/index.php/AAAI/article/view/35192"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Citation</a
+        >
+      </p>
+      <p>
+        <strong>Vogelstein, L.</strong>, Morales-Navarro, L., Fields, D., Kafai, Y., & Metaxa, D.
+        (Under Review). Toward Syncretic AI Auditing Activities: What teens' everyday engagement
+        with apps from Pinterest to TikTok reveals about transformative agency.
+      </p>
     `,
   },
   {
     id: 'pila-cs',
     title: 'PiLa-CS',
     description: '(Postdoctoral Associate 2022-2024)',
-    link: 'https://www.pila-cs.org/',
     type: 'previous',
     modalHtml: /* HTML */ `
-      <h4>PiLa-CS</h4>
+      <h2>PiLa-CS</h2>
       <div class="links">
         <a href="https://www.pila-cs.org/" target="_blank" rel="noopener noreferrer"
           >Project Website</a
@@ -144,13 +253,58 @@ const projectData = [
         ways that disrupt hegemonic knowledge hierarchies.
       </p>
       <p>
+        Advancing Educational Equity in Computer Science: A guide for educators and their allies.
+        Written & Edited by Computer Science Educational Justice Collective. Published by SUNY
+        Press. (2025)
+        <a
+          href="https://aeecs.pressbooks.sunycreate.cloud/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Book Website</a
+        >
+      </p>
+      <p>
+        Daniel, B., <strong>Vogelstein, L.</strong>, Vogel, S., & Hoadley, C. (2026). What
+        conversation is this code a part of? In Ayalon, A. symposium, Advancements in Equity
+        Research in Computing Through Embodiment Computational Framework. In
+        <em
+          >Proceedings of the 20th International Conference of the Learning Sciences-ICLS 2026</em
+        >, pp. 2463-2464. International Society of the Learning Sciences.
+        <a
+          href="https://repository.isls.org/bitstream/1/12961/1/ICLS2026_2461-2470.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >PDF</a
+        >
+      </p>
+      <p>
+        Hoadley, C., Vogel, S., <strong>Vogelstein, L.</strong>, & Daniel, B. (2026). Bridging
+        Research and Practice: Expanding Access to Transformative Computer Science Teacher Learning.
+        In
+        <em
+          >Proceedings of the 20th International Conference of the Learning Sciences-ICLS 2026</em
+        >, pp. 2693-2695. International Society of the Learning Sciences.
+        <a
+          href="https://doi.org/10.22318/icls2026.725975"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Citation</a
+        >
+      </p>
+      <p>
         <strong>Vogelstein, L.</strong>, Ma, J. Y., Vogel, S., Radke, S., Hoadley, C.,
         Ascenzi-Moreno, L., Barrales, W., Wy, J., & Wu, F. (2024). “An interesting mental exercise”:
         Making space for teachers' syncretic pedagogical content knowledge. In Jones, K., & McBride,
         C. symposium, Applying Syncretic Frameworks in the Learning Sciences.
+        Published in the
         <em
-          >To be published in the proceedings of the International Society of the Learning Sciences
-          Annual Meeting 2024.</em
+          >proceedings of the International Society of the Learning Sciences Annual Meeting 2024</em
+        >.
+        <a
+          href="https://repository.isls.org/bitstream/1/10853/1/ICLS2024_2021-2028.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >PDF</a
         >
       </p>
       <p>
@@ -160,8 +314,8 @@ const projectData = [
         In
         <em
           >Proceedings of the International Society of the Learning Sciences Annual Meeting 2023
-          ICLS, 800-807.</em
-        >
+          ICLS</em
+        >, 800-807.
         <a
           href="https://repository.isls.org/handle/1/10331"
           target="_blank"
@@ -185,32 +339,32 @@ const projectData = [
         >
       </p>
       <p>
+        <strong>Vogelstein, L.</strong>, & McBride, C. (Under Review). Expansive Pedagogies in the
+        Boundaries: Teacher sensemaking about syncretic designs for generative computing learning.
+      </p>
+      <p>
         <strong>Vogelstein, L.</strong>, Vogel, S., Ma, J. Y., Hoadley, C., Ascenzi-Moreno, L., &
         Barrales, W. (April, 2024).
         <em
           >In-Service CS Teachers' & Researchers' Notions of Equity in a Professional Learning
-          Community.</em
-        >
-        To be presented at the 2024 American Education Research Association Conference Philadelphia,
-        PA.
+          Community</em
+        >. 2024 American Education Research Association Conference Philadelphia, PA.
       </p>
       <p>
         <strong>Vogelstein, L.</strong>, Vogel, S., Hoadley, C., Radke, S. C., Ascenzi-Moreno, L.,
         Ma, J. Y., Barrales, W., & James, S. (2023, April).
         <em
           >Moving Towards Syncretic Literacies to Validate Student Sense-Making in
-          Computing-Integrated Language Arts.</em
-        >
-        2023 American Education Research Association Conference Chicago, IL.
+          Computing-Integrated Language Arts</em
+        >. 2023 American Education Research Association Conference Chicago, IL.
       </p>
       <p>
         <strong>Vogelstein, L.</strong>, Vogel, S., Barrales, W., Ascenzi-Moreno, L., Hoadley, C., &
         Ma, J. (2022, April).
         <em
           >Translanguaging Towards More Expansive Computing Education: Reflections from a
-          Professional Learning Community.</em
-        >
-        2022 American Education Research Association Conference San Diego, CA.
+          Professional Learning Community</em
+        >. 2022 American Education Research Association Conference San Diego, CA.
       </p>
     `,
   },
@@ -218,15 +372,14 @@ const projectData = [
     id: 'camps',
     title: 'CAMPS',
     description: '(Graduate Research Assistant 2017-2021)',
-    link: '',
     type: 'previous',
     modalHtml: /* HTML */ `
-      <h4>CAMPS</h4>
+      <h2>CAMPS</h2>
       <p>
         Computational And Mathematics Play Spaces (CAMPS) was a design based research NSF funded
         STEM+C study (PIs Drs. Melissa Gresalfi & Corey Brady) aimed at exploring how to incorporate
         mathematical and computational thinking together in the context of art making. As a graduate
-        research assistant on the project, I levereged my expertise on embodiment and dance to
+        research assistant on the project, I leveraged my expertise on embodiment and dance to
         co-design dance-based math & computational activities with dancers and support middle school
         teachers to lead these activities in a summer day-camp for middle school learners.
       </p>
@@ -240,7 +393,32 @@ const projectData = [
         Comparative analysis of a patch based participatory simulation. In
         <em>Proceedings of the 2019 Conference on Computer Supported Collaborative Learning</em>
         Lyon, France, 512-519.
-        <a href="http://repository.isls.org/handle/1/1611" target="_blank" rel="noopener noreferrer"
+        <a href="https://repository.isls.org/handle/1/1611" target="_blank" rel="noopener noreferrer"
+          >Citation</a
+        >
+      </p>
+      <p>
+        Brady, C., & <strong>Vogelstein, L</strong>. (2020) Patches as an expressive medium for
+        agent-based modeling and programming. <em>Proceedings of Constructionism, 2020</em>,
+        436-448.
+        <a
+          href="https://hdl.handle.net/2262/92768"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Citation</a
+        >
+      </p>
+      <p>
+        Brady, C. & <strong>Vogelstein, L.</strong> (2023). Epistemic Rekeying: Epistemic tensions
+        across disciplines as opportunities for artistic response. In
+        <em
+          >Proceedings of the Annual Conference of the North American Chapter of the International
+          Group for the Psychology of Mathematics Education 2023 Volume 2</em
+        >, 301-309.
+        <a
+          href="https://www.pmena.org/pmenaproceedings/PMENA%2045%202023%20Proceedings%20Vol%202.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
           >Citation</a
         >
       </p>
@@ -249,9 +427,9 @@ const projectData = [
         computational double awareness through rule-based dance games. In
         <strong>Vogelstein, L</strong>. & Solomon, F. symposium, Embodying, STEM: Learning at the
         Intersection of Dance and STEM.
+        In
         <em
-          >In Proceedings of the International Society of the Learning Sciences Annual Meeting
-          2021</em
+          >Proceedings of the International Society of the Learning Sciences Annual Meeting 2021</em
         >, 819-826.
         <a
           href="https://repository.isls.org/handle/1/7588"
@@ -276,37 +454,12 @@ const projectData = [
         >
       </p>
       <p>
-        Brady, C. & <strong>Vogelstein, L.</strong> (2023). Epistemic Rekeying: Epistemic tensions
-        across disciplines as opportunities for artistic response. In
-        <em
-          >Proceedings of the Annual Conference of the North American Chapter of the International
-          Group for the Psychology of Mathematics Education 2023 Volume 2</em
-        >, 301-309.
-        <a
-          href="https://www.pmena.org/pmenaproceedings/PMENA%2045%202023%20Proceedings%20Vol%202.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
         Brady, C., <strong>Vogelstein, L.</strong>, Gresalfi, M., Knowe, M. (2021). Circular
         reasoning: Shifting epistemological frames across mathematics and coding activities.
-        <em>In Proceedings of the Psychology of Mathematics Education North American Chapter</em>
+        In <em>Proceedings of the Psychology of Mathematics Education North American Chapter</em>
         annual meeting, Philadelphia, PA, 1182-1190.
         <a
           href="https://www.pmena.org/pmenaproceedings/PMENA%2043%202021%20Proceedings.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        Brady, C., & <strong>Vogelstein, L</strong>. (2020) Patches as an expressive medium for
-        agent-based modeling and programming. <em>Proceedings of Constructionism, 2020</em>,
-        436-448.
-        <a
-          href="https://www.constructionismconf.org/wp-content/uploads/2020/05/C2020-Proceedings.pdf"
           target="_blank"
           rel="noopener noreferrer"
           >Citation</a
@@ -331,10 +484,9 @@ const projectData = [
     id: 'physical-research',
     title: 'Physical Research',
     description: '(2017-2022)',
-    link: '',
     type: 'previous',
     modalHtml: /* HTML */ `
-      <h4>Physical Research</h4>
+      <h2>Physical Research</h2>
       <p>
         A two year ethnographic study of a contemporary dance company's choreographic inquiry
         practice they referred to as “physical research.” As the second study of my dissertation, I
@@ -345,13 +497,12 @@ const projectData = [
         ideas physically as they learn together.
       </p>
       <p>
-        <strong>Vogelstein, L.</strong> (2021).
+        <strong>Vogelstein, L.</strong> (2021). Mathematical physical research: Mathematical agency
+        in the practices of professional dancers.
         <em
-          >Mathematical physical research: Mathematical agency in the practices of professional
-          dancers.</em
+          >Proceedings of the International Society of the Learning Sciences Annual Meeting 2021</em
         >
-        Proceedings of the International Society of the Learning Sciences Annual Meeting 2021 (pp.
-        299-306). Best student paper nominee for Learning Sciences.
+        (pp. 299-306). Best student paper nominee for Learning Sciences.
         <a
           href="https://drive.google.com/file/d/1NuYhdOKDgpp_omNH6qXKYmAh2G5_c9iv/view"
           target="_blank"
@@ -404,10 +555,9 @@ const projectData = [
     id: 'ensemble-math',
     title: 'Ensemble Math',
     description: '(2017-2022)',
-    link: '',
     type: 'previous',
     modalHtml: /* HTML */ `
-      <h4>Ensemble Math</h4>
+      <h2>Ensemble Math</h2>
       <p>
         The first study in my dissertation explored how reenacting ensemble choreography could be
         the grounds for expansive mathematical activity. Designed as a Vygotskian double stimulation
@@ -440,7 +590,7 @@ const projectData = [
         <em>Psychology of Mathematics Education North American Chapter</em> annual meeting,
         Indianapolis, IA, 383-386.
         <a
-          href="http://www.pmena.org/pmenaproceedings/PMENA%2039%202017%20Proceedings.pdf"
+          href="https://www.pmena.org/pmenaproceedings/PMENA%2039%202017%20Proceedings.pdf"
           target="_blank"
           rel="noopener noreferrer"
           >Citation</a
@@ -465,10 +615,9 @@ const projectData = [
     id: 'gem-step',
     title: 'GEM STEP',
     description: '(Graduate Research Assistant 2021-2022)',
-    link: 'https://embodiedplay.org/',
     type: 'previous',
     modalHtml: /* HTML */ `
-      <h4>GEM STEP</h4>
+      <h2>GEM STEP</h2>
       <div class="links">
         <a href="https://embodiedplay.org/" target="_blank" rel="noopener noreferrer"
           >Project Website</a
@@ -490,13 +639,19 @@ const projectData = [
         sustainability.
       </p>
       <p>
-        Jen, T., Brady, C., & <strong>Vogelstein, L.</strong> (Under Review, Revise & Resubmit).
-        Youth as designers of embodied participatory simulations of ecosystems: Negotiating shared
-        visions of thinking, acting, and feeling for sustainability.
-        <em>Journal of Science Education & Technology.</em>
+        Jen, T., Brady, C., & <strong>Vogelstein, L.</strong> (2025). Youth as designers of embodied
+        participatory simulations of ecosystems: Negotiating shared visions of thinking, acting, and
+        feeling for sustainability.
+        <em>Journal of Science Education & Technology</em>.
+        <a
+          href="https://link.springer.com/content/pdf/10.1007/s10956-025-10219-y.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >PDF</a
+        >
       </p>
       <p>
-        *Jen, T., Brady, C., <strong>Vogelstein, L.</strong>, & Ayalon, E. (2023). Designing for
+        Jen, T., Brady, C., <strong>Vogelstein, L.</strong>, & Ayalon, E. (2023). Designing for
         feelings: Disruptive beginnings in youths' designs of mixed reality activities for
         sustainability. In
         <em
@@ -558,10 +713,9 @@ const projectData = [
     id: 'steam-maker-pedagogies',
     title: 'STEAM Maker Pedagogies',
     description: '(Graduate Research Assistant 2017-2021)',
-    link: '',
     type: 'previous',
     modalHtml: /* HTML */ `
-      <h4>STEAM Maker Pedagogies</h4>
+      <h2>STEAM Maker Pedagogies</h2>
       <p>
         A small ethnographic project funded by Vanderbilt University (PIs Drs. Tesha
         Sengupta-Irving, Corey Brady, & Emily Phillips Galloway) to study artist mentors' pedagogy
@@ -574,14 +728,14 @@ const projectData = [
         Sengupta-Irving, T., <strong>Vogelstein, L.</strong>, Brady, C., Phillips-Galloway, E.
         (2022). Prolepsis & telos: Interpreting pedagogy and recovering the role of imagination in
         the mediation of youth learning.
-        <em>Journal of the Learning Sciences. DOI: 10.1080/10508406.2022.2114833</em>
+        <em>Journal of the Learning Sciences</em>. DOI: 10.1080/10508406.2022.2114833
       </p>
       <p>
         Sengupta-Irving, T., <strong>Vogelstein, L.</strong>, Brady C., Galloway, E. P., (2020) The
         pedagogical moves of artist mentors in a public library makerspace.
         <em>Proceedings of the International Conference of the Learning Sciences</em>, 2020,
         2297-2299.
-        <a href="http://repository.isls.org/handle/1/6536" target="_blank" rel="noopener noreferrer"
+        <a href="https://repository.isls.org/handle/1/6536" target="_blank" rel="noopener noreferrer"
           >Citation</a
         >
       </p>
@@ -597,314 +751,289 @@ const projectData = [
     `,
   },
 ]
+
+// Each paragraph of a write-up reveals as it's read, in RevealText's markup
+for (const project of projectData) {
+  project.modalHtml = project.modalHtml
+    .replaceAll('<p>', '<p class="reveal"><span class="reveal-text">')
+    .replaceAll('</p>', '</span></p>')
+}
 ---
 
-<div class="projects">
-  <h3>Projects</h3>
-  <div class="tab-container">
-    <button class="tab active" data-type="all" aria-pressed="true">/All</button>
-    <button class="tab" data-type="current" aria-pressed="false">/Current</button>
-    <button class="tab" data-type="previous" aria-pressed="false">/Previous</button>
+<div class="projects lsa">
+  <h2>Projects</h2>
+  <div class="filters" role="group" aria-label="Show projects">
+    <button class="filter chip" data-type="all" aria-pressed="true">All</button>
+    <button class="filter chip" data-type="current" aria-pressed="false">Current</button>
+    <button class="filter chip" data-type="previous" aria-pressed="false">Previous</button>
   </div>
 
   <div class="project-container">
     {
-      // Build project cards
-      projectData.map((project) => <ProjectCard project={project} />)
+      projectData.map(({ id, type, title, description }) => (
+        <OpenCard
+          class="project active"
+          data-type={type}
+          data-id={id}
+          icon={iconFor(id)}
+          title={title}
+          description={description}
+        />
+      ))
     }
-
-    <dialog class="modal-info" aria-label="Project details">
-      <button class="close" aria-label="Close project">
-        <!-- TODO: why isn't this working? -->
-        <!-- <Icon name="close" /> -->
-        <svg
-          aria-hidden="true"
-          width="159"
-          height="184"
-          viewBox="0 0 159 184"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          ><path d="M15 15L143.269 168.451" stroke-width="10" stroke-linecap="round"></path><path
-            d="M15 168.455L143.263 15"
-            stroke-width="10"
-            stroke-linecap="round"></path></svg
-        >
-      </button>
-      <div class="modal-html" tabindex="-1">
-        <!-- Modal content goes here -->
-      </div>
-    </dialog>
   </div>
+
+  <!-- One dialog for every project: the script fills it with the one opened.
+       A native modal <dialog>: the browser keeps focus inside, closes it on
+       Escape, hands focus back to the card, and the form closes it without
+       script. -->
+  <dialog class="project-dialog card" aria-label="Project details">
+    <form method="dialog">
+      <button class="close icon-button" aria-label="Close project"><X aria-hidden="true" /></button>
+    </form>
+    <div class="project-details flow" tabindex="-1"></div>
+  </dialog>
 </div>
 
 <style>
-  /* Project container styles */
-
-  .projects {
-    position: relative;
-    width: 100%;
-    max-width: var(--max-width);
-    margin: 0 auto;
+  .projects h2 {
+    margin-bottom: var(--space-sm);
   }
 
-  .projects h3 {
-    margin-bottom: 1rem;
-  }
-
-  .tab-container {
-    margin-bottom: 2rem;
-  }
-
-  .tab {
-    margin-right: 1rem;
-    padding: 0;
-    font-size: var(--size-lg);
-    background-color: transparent;
-    border: none;
-    transition: all var(--transition-normal);
-    cursor: pointer;
-  }
-
-  @media (min-width: 768px) {
-    .tab {
-      font-size: var(--size-xl);
-    }
-  }
-
-  .tab:hover,
-  .tab.active {
-    color: var(--color-light-pink);
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-lg);
   }
 
   .project-container {
     display: grid;
-    grid-template-columns: 1fr;
-    grid-gap: 2rem;
+    gap: var(--space-lg);
   }
 
+  /* From a tablet up, as many columns as fit at 400px each, and never fewer
+     than two */
   @media (min-width: 768px) {
     .project-container {
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(400px, 50% - var(--space-lg) / 2), 1fr)
+      );
     }
   }
-</style>
 
-<style is:inline>
-  /* Modal styles */
+  /* The filters show and hide the cards; one that's shown fades in */
+  .project-container :global(.project) {
+    display: none;
+  }
 
-  .modal-info {
-    /* A <dialog> for its focus handling. These reset the browser's dialog
-       styles; it stays rendered while closed so it can fade in and out. */
-    display: block;
-    bottom: auto;
-    width: auto;
-    height: auto;
-    max-width: none;
-    margin: 0;
-    color: inherit;
+  .project-container :global(.project.active) {
+    display: grid;
+    animation: fade-in var(--transition);
+  }
 
-    position: fixed;
-    visibility: hidden;
+  /* The dialog: a .card in the middle of the screen, over a shaded, blurred
+     page. It fades in rising a little, and leaves the same way, quicker. */
+  .project-dialog {
+    --fade: var(--duration-fast) var(--ease);
+    --reveal-line: 75%;
+
+    width: 100%;
+    max-width: min(40rem, 100% - 2 * var(--gutter));
+    max-height: 90dvh;
+    box-shadow: var(--shadow-lg);
     opacity: 0;
-    z-index: -100;
-    top: 50%;
-    left: 1rem;
-    right: 1rem;
-    max-height: 90%;
-    overflow: auto;
-    transform: translate(0, -45%);
-    transition: all var(--transition-normal);
-    background-color: var(--color-white);
-    padding: 1.5rem;
-    border: 1px solid var(--color-black);
-    border-radius: 1.25rem;
-    box-shadow: var(--box-shadow-normal);
-  }
-
-  @media (min-width: 768px) {
-    .modal-info {
-      left: 50%;
-      transform: translate(-50%, -45%);
-      width: 100%;
-      max-width: 600px;
-      padding: 2rem;
-    }
-  }
-
-  .modal-info.active {
-    visibility: visible;
-    opacity: 1;
-    z-index: 1000;
-    transform: translate(0, -50%);
-
-    /* Visible from the first frame, so focus can move in as it opens */
+    translate: 0 var(--space-sm);
     transition:
-      all var(--transition-normal),
-      visibility 0s;
+      opacity var(--fade),
+      translate var(--fade);
   }
 
-  /* The page overlay (body:after) is the backdrop */
-  .modal-info::backdrop {
-    background: transparent;
+  .project-dialog::backdrop {
+    background: var(--color-shade);
+    -webkit-backdrop-filter: var(--frost);
+    backdrop-filter: var(--frost);
+    opacity: 0;
+    transition: opacity var(--fade);
   }
 
-  @media (min-width: 768px) {
-    .modal-info.active {
-      transform: translate(-50%, -50%);
+  .project-dialog[open] {
+    --fade: var(--transition);
+  }
+
+  .project-dialog[open],
+  .project-dialog[open]::backdrop {
+    opacity: 1;
+    translate: 0;
+  }
+
+  /* Where it starts from each time it opens */
+  @starting-style {
+    .project-dialog[open],
+    .project-dialog[open]::backdrop {
+      opacity: 0;
     }
+
+    .project-dialog[open] {
+      translate: 0 var(--space-sm);
+    }
+  }
+
+  /* Closing: stay on screen, on top, until the fade has finished. Browsers
+     that can't keep it on top (no `overlay`) close it at once instead. */
+  @supports (overlay: auto) {
+    .project-dialog,
+    .project-dialog::backdrop {
+      transition:
+        opacity var(--fade),
+        translate var(--fade),
+        overlay var(--fade) allow-discrete,
+        display var(--fade) allow-discrete;
+    }
+  }
+
+  /* The close button stays in the dialog's top corner while a long write-up
+     scrolls under it: its form sticks to the top and takes up no room */
+  .project-dialog form {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 0;
   }
 
   .close {
     position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: transparent;
-    padding: 0.75rem;
-    border: 1px solid var(--color-black);
-    border-radius: 50%;
+    top: calc(var(--space-md) - var(--space-card));
+    right: calc(var(--space-md) - var(--space-card));
+    background-color: var(--color-white);
+  }
+
+  .close :global(svg) {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
   }
 
   .close:hover {
+    color: var(--color-white);
     background-color: var(--color-black);
   }
 
-  .close svg {
-    width: 1rem;
-    height: 1rem;
-    stroke: var(--color-black);
+  /* The project's write-up arrives as HTML from the script, and is spaced as
+     running text (.flow). One long enough to scroll reveals as it's read,
+     like a long page (Reveal text in global.css), with the reading line 75%
+     down the dialog. There's no page below to scroll up into, so it ends with room for its
+     last words to reach the line: a quarter of the dialog's height, less the
+     card's own padding. One that fits shows all its text at once. */
+  .project-dialog.scrolls .project-details {
+    padding-bottom: calc(0.25 * 90dvh - var(--space-card));
   }
 
-  .close:hover path {
-    stroke: var(--color-white);
+  .project-dialog:not(.scrolls) :global(.reveal-text) {
+    -webkit-text-fill-color: currentColor;
+    background-image: none;
+    animation: none;
   }
 
-  .modal-html {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1rem 0;
-    overflow-wrap: break-word;
-  }
-
-  /* Where focus lands when the modal opens: a starting point, not a control */
-  .modal-html:focus {
+  /* Where focus lands when the dialog opens: a starting point, not a control */
+  .project-details:focus {
     outline: none;
   }
 
-  .modal-html h4 {
-    font-size: var(--size-base);
-    max-width: 275px;
+  /* Clear of the close button */
+  .project-details :global(h2) {
+    min-height: var(--icon-button);
+    padding-right: calc(var(--icon-button) + var(--space-sm));
+    font-size: var(--text-lg);
   }
 
-  @media (min-width: 576px) {
-    .modal-html h4 {
-      font-size: var(--size-lg);
-      max-width: none;
-    }
-  }
-
-  .modal-html .links {
+  .project-details :global(.links) {
     display: flex;
-    gap: 1rem;
-  }
-
-  .modal-html a {
-    color: var(--color-light-pink);
-  }
-
-  .modal-html a:hover {
-    color: var(--color-pink);
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-sm);
   }
 </style>
 
 <script define:vars={{ projectData }}>
-  const body = document.querySelector('body')
-  const tabs = document.querySelectorAll('.tab')
+  const filters = document.querySelectorAll('.filter')
   const projects = document.querySelectorAll('.project')
-  const modalInfo = document.querySelector('.modal-info')
-  const modalHtml = document.querySelector('.modal-html')
-  const modalClose = document.querySelector('.modal-info .close')
+  const dialog = document.querySelector('.project-dialog')
+  const details = document.querySelector('.project-details')
 
-  /**
-   * On tab click, show/hide projects based on tab type
-   * @param {Event} e
-   */
-  function handleTabClick(e) {
-    const eventTarget = e.target
-    const tabName = eventTarget.getAttribute('data-type')
+  // A filter shows the projects of its type and brings them up under the
+  // Projects heading, as About's tabs bring up their chapter. The address
+  // keeps up (/research/#current), so a filtered list can be linked to; All
+  // is the plain address.
+  const list = document.querySelector('.projects')
+  const types = [...filters].map((filter) => filter.dataset.type)
 
-    tabs.forEach((tab) => {
-      tab.classList.remove('active')
-      tab.setAttribute('aria-pressed', 'false')
-    })
-    eventTarget.classList.add('active')
-    eventTarget.setAttribute('aria-pressed', 'true')
-
+  function showProjects(type, { scroll = true } = {}) {
+    if (!types.includes(type)) return
+    filters.forEach((filter) => filter.setAttribute('aria-pressed', `${filter.dataset.type === type}`))
     projects.forEach((project) => {
-      const projectName = project.getAttribute('data-type')
-
-      project.classList.remove('active')
-
-      if (projectName === tabName || tabName === 'all') {
-        project.classList.add('active')
-      }
+      project.classList.toggle('active', type === 'all' || project.dataset.type === type)
     })
+    const address = type === 'all' ? location.pathname + location.search : `#${type}`
+    history.replaceState(null, '', address)
+    if (scroll) list.scrollIntoView()
   }
 
-  /**
-   * On project click, show modal with project details. showModal() keeps
-   * focus inside the modal until it closes; focus starts at the content.
-   * @param {Event} e
-   */
-  function handleProjectClick(e) {
-    const projectId = e.target.closest('div[data-id]')?.getAttribute('data-id')
-    const project = projectData.find((project) => project.id === projectId)
+  filters.forEach((filter) => {
+    filter.addEventListener('click', () => showProjects(filter.dataset.type))
+  })
 
-    if (!project?.modalHtml) return
-
-    modalHtml.innerHTML = project.modalHtml
-    modalInfo?.setAttribute('aria-label', project.title)
-    modalInfo?.classList.add('active')
-
-    body?.setAttribute('data-overlay-displayed', 'true')
-
-    if (!modalInfo?.open) {
-      modalInfo?.showModal()
-      modalHtml?.focus({ preventScroll: true })
+  // A link to a filter opens it, on arrival or while here. Arriving, the
+  // list is brought up once the page has loaded, as until then the photos
+  // above it are still finding their size. By reload or by Back, the browser
+  // puts the reader where they were, so it's left to do the scrolling.
+  const [arrival] = performance.getEntriesByType('navigation')
+  const returning = arrival?.type === 'reload' || arrival?.type === 'back_forward'
+  // If the reader has started scrolling by then, they're left where they are.
+  const linked = location.hash.slice(1)
+  showProjects(linked || 'all', { scroll: false })
+  if (types.includes(linked) && !returning) {
+    const startY = scrollY
+    const bringUp = () => {
+      if (Math.abs(scrollY - startY) < 2) list.scrollIntoView()
     }
+    if (document.readyState === 'complete') bringUp()
+    else window.addEventListener('load', bringUp, { once: true })
   }
+  window.addEventListener('hashchange', () => showProjects(location.hash.slice(1) || 'all'))
 
-  /**
-   * Close project modal. close() hands focus back to the project's button.
-   */
-  function handleCloseProject() {
-    if (!modalInfo?.classList.contains('active')) return
+  // The titles in a write-up's citations are in Cooper's italic, which no page
+  // loads up front. Fetched now, it's there before the first write-up opens,
+  // instead of swapping in over a stand-in and re-wrapping the text.
+  document.fonts.load('italic 300 1em Cooper')
 
-    modalInfo.classList.remove('active')
-    body?.setAttribute('data-overlay-displayed', 'false')
+  // A card opens its project in the dialog, starting from the top
+  projects.forEach((card) => {
+    card.addEventListener('click', () => {
+      const project = projectData.find((project) => project.id === card.dataset.id)
+      if (!project?.modalHtml) return
 
-    if (modalInfo.open) modalInfo.close()
-  }
+      details.innerHTML = project.modalHtml
+      dialog.setAttribute('aria-label', project.title)
+      // The dialog hands focus back to whatever had it, so give it to the
+      // card's title first: a click elsewhere on the card focuses nothing
+      card.querySelector('.target')?.focus({ preventScroll: true })
+      dialog.showModal()
+      dialog.scrollTop = 0
+      // Only a write-up long enough to scroll reveals as it's read (see the
+      // styles): measured without the room it then gets at its end
+      dialog.classList.remove('scrolls')
+      dialog.classList.toggle('scrolls', dialog.scrollHeight > dialog.clientHeight)
+      details.focus({ preventScroll: true })
+    })
+  })
 
-  // Event Listeners
-  tabs.forEach((tab) => tab.addEventListener('click', handleTabClick))
-  projects.forEach((cta) => cta.addEventListener('click', handleProjectClick))
-  modalClose?.addEventListener('click', handleCloseProject)
+  // A click on the shaded page around the dialog closes it. Such a click lands
+  // on the dialog itself, outside its box; it only counts if the press started
+  // there too, so dragging a text selection past the edge doesn't close it.
+  const isOutside = (event) => {
+    if (event.target !== dialog) return false
 
-  // Escape closes a dialog natively; keep the page state in step
-  modalInfo?.addEventListener('close', handleCloseProject)
-
-  /**
-   * Whether a pointer event on the modal landed on the overlay around its box
-   * @param {MouseEvent} event
-   */
-  function isOutsideProject(event) {
-    if (event.target !== modalInfo) return false
-
-    const box = modalInfo.getBoundingClientRect()
+    const box = dialog.getBoundingClientRect()
 
     return (
       event.clientX < box.left ||
@@ -914,19 +1043,14 @@ const projectData = [
     )
   }
 
-  // A click on the overlay lands on the dialog itself, outside its box. It
-  // only closes the modal if the press started there too, so dragging a text
-  // selection past the edge doesn't.
-  let pressedOutsideProject = false
+  let pressedOutside = false
 
-  modalInfo?.addEventListener('pointerdown', (event) => {
-    pressedOutsideProject = isOutsideProject(event)
+  dialog.addEventListener('pointerdown', (event) => {
+    pressedOutside = isOutside(event)
   })
-  modalInfo?.addEventListener('click', (event) => {
-    if (pressedOutsideProject && isOutsideProject(event)) {
-      handleCloseProject()
-    }
+  dialog.addEventListener('click', (event) => {
+    if (pressedOutside && isOutside(event)) dialog.close()
 
-    pressedOutsideProject = false
+    pressedOutside = false
   })
 </script>

@@ -1,0 +1,178 @@
+---
+/**
+ * How a page ends: a banner pointing to the next page, so no page is a dead
+ * end. It looks like the banner that page opens with, and the page's content
+ * points down into it.
+ */
+import { Picture } from 'astro:assets'
+import { photo } from '../photo'
+import type { SitePage } from '../site'
+
+export interface Props {
+  next: SitePage
+}
+
+const { next } = Astro.props
+---
+
+<aside
+  class="page-end surface"
+  aria-label="Next page"
+  style={next.imageFocus && `--photo-focus: ${next.imageFocus}`}
+>
+  {
+    /* A real image, not a CSS background, so it waits to load until the reader
+       is near the end of the page. The sizes allow for the crop: for the
+       parallax the photo is taller than the banner (by about a third of the
+       screen, a sixth on a phone), so it's drawn wider than the screen. With
+       less motion it's the banner's own size, drawn about 600px wide on a
+       phone. (Firefox, without the parallax, still gets the larger photo.) */
+    next.image && (
+      <div class="photo">
+        <Picture
+          src={next.image}
+          {...photo}
+          widths={[960, 1440, next.image.width]}
+          sizes="(prefers-reduced-motion: reduce) max(100vw, 600px), (max-width: 639px) calc(600px + 40vh), max(100vw, calc(1000px + 60vh))"
+          alt=""
+        />
+      </div>
+    )
+  }
+  <p class="text-lead">Next</p>
+  <h2 class="text-display">{next.label}</h2>
+  <a class="button" href={next.href}>Go to {next.label}</a>
+</aside>
+
+<style>
+  .page-end {
+    --notch: clamp(2rem, 7vw, 6rem);
+
+    /* How far the photo trails (see Parallax below). Half as far on a phone,
+       where the photo, made taller to travel, would otherwise be drawn so
+       wide that Lauren falls off its edge. */
+    --depth: calc(var(--parallax) / 2);
+
+    position: relative;
+    isolation: isolate;
+
+    /* The parallax's timeline: the whole screen, menu included, so the photo
+       trails by just --depth */
+    view-timeline: --page-end;
+    view-timeline-inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+
+    /* As tall as its words and the air around them, measured from the point */
+    padding: calc(var(--notch) + var(--space-xl)) var(--gutter) var(--space-xl);
+    text-align: center;
+
+    /* Keeps the photo inside the banner when it grows */
+    overflow: hidden;
+
+    /* The page above comes to a point, the way each page's banner does */
+    clip-path: polygon(0 0, 50% var(--notch), 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* The next page's photo, darkened so the white type reads. It draws a
+     little closer while you point at the banner. */
+  .photo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  /* Lauren stays in view however the banner crops the photo (see imageFocus
+     in src/site.ts) */
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--photo-focus, center);
+  }
+
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-shade-photo);
+  }
+
+  @media (min-width: 640px) {
+    .page-end {
+      --depth: var(--parallax);
+    }
+  }
+
+  .page-end:hover .photo {
+    transform: scale(1.03);
+  }
+
+  /* Parallax: as the banner crosses the screen, the photo trails the page by
+     --depth of every pixel scrolled. The photo is taller than the banner by
+     exactly as far as it travels, half above and half below, so no edge ever
+     shows. Browsers without scroll-driven animations, and people who ask for
+     less motion, keep a still photo the banner's size. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .photo {
+        inset: calc(var(--depth) * -0.5 * (100% + 100vh)) 0;
+        /* Longhands: the build would fold a shorthand and the timeline into one
+           `animation`, which browsers don't read yet */
+        animation-name: page-end-parallax;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --page-end;
+        animation-range: cover;
+      }
+    }
+  }
+
+  /* The banner crosses the screen in its own height plus the screen's. The
+     photo travels --depth of that, and a translate counts in the photo's
+     own (taller) height, hence the fraction. */
+  @keyframes page-end-parallax {
+    from {
+      translate: 0
+        calc(var(--depth) / (2 * (1 + var(--depth))) * -1 * (100% + 100vh));
+    }
+    to {
+      translate: 0 calc(var(--depth) / (2 * (1 + var(--depth))) * (100% + 100vh));
+    }
+  }
+
+  h2 {
+    margin-bottom: var(--space-sm);
+  }
+
+  /* A soft halo lifts the words off a photo. On plain color they don't need one. */
+  .page-end:has(.photo) p {
+    text-shadow: var(--shadow-text);
+  }
+
+  .page-end:has(.photo) h2 {
+    text-shadow: var(--shadow-title);
+  }
+
+  /* The whole banner is the link's target. The button doesn't give when
+     pressed here: a transform would shrink that target to the button itself
+     mid-click. */
+  .button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .button:active {
+    transform: none;
+  }
+
+  .page-end:hover .button {
+    background-color: var(--color-pink-deep);
+  }
+</style>

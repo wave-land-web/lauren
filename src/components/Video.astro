@@ -1,0 +1,139 @@
+---
+/**
+ * A video that waits to be asked for: a still with a play button, which is a
+ * plain link to the video. The script swaps it for the player and asks it to
+ * start, so no player loads until someone wants to watch. Desktop browsers
+ * start it; an iPhone may hold it until the player itself is tapped.
+ */
+import { Picture } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+import Play from '../icons/phosphor/play.svg'
+import { photo } from '../photo'
+
+/** One or the other */
+type Source =
+  | {
+      /** A YouTube video's id */
+      youtube: string
+      vimeo?: never
+    }
+  | {
+      /** A Vimeo video's id and the hash from its link */
+      vimeo: { id: string; hash: string }
+      youtube?: never
+    }
+
+export type Props = {
+  title: string
+  /** The still shown until the video is played: a picture of ours, not one
+      fetched from YouTube or Vimeo */
+  poster: ImageMetadata
+} & Source
+
+const video = Astro.props
+const { title, poster } = video
+
+const watch = video.vimeo
+  ? `https://vimeo.com/${video.vimeo.id}/${video.vimeo.hash}`
+  : `https://www.youtube.com/watch?v=${video.youtube}`
+
+// Privacy: YouTube's no-cookie player, and Vimeo asked not to track
+const player = video.vimeo
+  ? `https://player.vimeo.com/video/${video.vimeo.id}?h=${video.vimeo.hash}&dnt=1&autoplay=1`
+  : `https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1`
+---
+
+<div class="video">
+  <a class="play" href={watch} data-player={player} data-title={`Video: ${title}`}>
+    {/* Half the page beside another from a tablet up, so drawn up to 584px
+        wide. The largest size is as big as the stills come. */}
+    <Picture
+      src={poster}
+      {...photo}
+      widths={[400, 640, 960, 1280]}
+      sizes="(min-width: 1232px) 584px, (min-width: 768px) calc(50vw - 2rem), calc(100vw - 2rem)"
+      alt=""
+    />
+    <span class="icon-button"><Play aria-hidden="true" /></span>
+    <span class="visually-hidden">Play video: {title}</span>
+  </a>
+</div>
+
+<style>
+  /* The player's shape, rounded like the site's photos and cards, and black
+     behind the still while it loads */
+  .video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background-color: var(--color-black);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+  }
+
+  /* Everything inside takes the same corners, rather than being clipped to
+     them, so the keyboard's focus ring around the still isn't cut off */
+  .play,
+  .play picture,
+  .play img,
+  .video :global(iframe) {
+    border-radius: inherit;
+  }
+
+  .play {
+    --icon-button: 4rem;
+
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  /* The still and the player each fill the shape, whatever their own. The
+     still's wrapper fills it too, so the play button is alone in the middle. */
+  .play picture,
+  .play img,
+  .video :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+
+  /* The play button: the pink of every action, growing a little under the
+     pointer or the keyboard */
+  .play .icon-button {
+    position: relative;
+    color: var(--color-white);
+    background-color: var(--color-pink);
+    border-color: transparent;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .play:is(:hover, :focus-visible) .icon-button {
+    background-color: var(--color-pink-deep);
+    transform: scale(1.08);
+  }
+</style>
+
+<script>
+  // A click on a still puts its player in its place. Clicks meant to open the
+  // link somewhere else (a new tab, a new window) are left alone.
+  document.querySelectorAll<HTMLAnchorElement>('.video .play').forEach((still) => {
+    still.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+
+      const player = document.createElement('iframe')
+      player.src = still.dataset.player!
+      player.title = still.dataset.title!
+      player.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share'
+      player.allowFullscreen = true
+
+      still.replaceWith(player)
+      player.focus()
+    })
+  })
+</script>

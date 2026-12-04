@@ -1,0 +1,105 @@
+---
+import { Picture } from 'astro:assets'
+import currentlyImage from '../../assets/currently.jpg'
+import { photo } from '../../photo'
+import Block from '../Block.astro'
+---
+
+<section class="currently section" id="currently">
+  <h2>Currently</h2>
+  <div class="intro lsa">
+    <Picture
+      src={currentlyImage}
+      {...photo}
+      widths={[400, 800, 1200, 1600, 2000]}
+      sizes="(min-width: 1232px) 663px, (min-width: 1024px) calc((100vw - 6rem) * 7 / 12), calc(100vw - 2rem)"
+      alt="A large group of people standing close together and smiling in a seminar room, in front of a projector screen"
+    />
+    <p class="text-lead">
+      I am an Assistant Professor of Technology, Media, & Learning at Teachers College, Columbia
+      University. In this role, I work on my research, teach graduate classes, and advise doctoral
+      students.
+    </p>
+  </div>
+
+  <div class="roles">
+    <Block title="Researching" color="blue" class="lsa">
+      <p>
+        Right now working on research entails a lot of data analysis and writing, which I do alone,
+        with colleagues, and with students in the <a href="/lab/">RESET Lab</a>. We have a lot of
+        fun analyzing learning as an embodied, social, and artistic accomplishment. You can
+        <a href="/research/">read more about research I've been involved in here</a>.
+      </p>
+      <a slot="actions" class="button secondary small" href="/research/">See my research</a>
+    </Block>
+
+    <Block title="Teaching" color="green" class="lsa" style="--i: 1">
+      <p>
+        One of the core courses I teach is called Introduction to Educational Technology & Learning
+        Sciences in which we engage with sociocultural theories of learning from the learning
+        sciences to think about how we theorize learning impacts how we design for learning. Another
+        class that I teach is a new course I developed called Embodied Learning & Technology, in
+        which we investigate learning environments that have historically erased or minimized the
+        role of embodied learning and work to discern what kind of design principles might
+        foreground embodiment. I am also currently developing a micro-ethnographic video-based
+        methods course that will begin in the 2027-2028 school year.
+      </p>
+      <a slot="actions" class="button secondary small" href="/teaching/">How I teach</a>
+    </Block>
+
+    <Block title="Advising" color="purple" class="lsa" style="--i: 2">
+      <p>
+        I have advised 5 doctoral students in the Dance Education Doctorate Program at Teachers
+        College, with dissertations ranging from exploring early childhood dance-somatics education
+        to understanding how college dance majors navigate injuries in their professional training
+        to defining what counts as Pedagogical Content Knowledge in private sector dance education.
+        While I am no longer taking advisees from the Dance Education program, I am currently
+        looking for doctoral students in the Technology, Media, and Learning program at Teachers
+        College. If you are interested, please check out
+        <a href="/lab/#prospective-students">my prospective students page</a>.
+      </p>
+      <a slot="actions" class="button secondary small" href="/lab/#prospective-students"
+        >For prospective students</a
+      >
+    </Block>
+  </div>
+</section>
+
+<style>
+  .currently > h2 {
+    margin-bottom: var(--space-lg);
+  }
+
+  /* Photo, then the opening line. Side by side when there's room. */
+  .intro {
+    display: grid;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+  }
+
+  @media (min-width: 1024px) {
+    .intro {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--space-xl);
+    }
+  }
+
+  .intro img {
+    width: 100%;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+  }
+
+  /* One role under the other, side by side once each has room for its text */
+  .roles {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  @media (min-width: 1200px) {
+    .roles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -1,120 +1,102 @@
-<section class="teaching site-section">
-  <div class="content">
-    <p>My work as an educator is intimately related to my work as a researcher.</p>
-    <p>
-      <span>
-        I work to illuminate the genius and ingenuity of (young) learners through the pedagogy and
-        design of robust, embodied learning environments. I echo Rose's ethos that people make
-        sense, and thus I work with an ethical analytic and pedagogical responsibility to honor the
-        sensibility in learners' sensemaking. Preserving learners' dignity is of the utmost
-        importance as learning is an extremely vulnerable process of humanization. I bring
-        enthusiasm, humor, and care to my pedagogical sensibilities, as I have learned from
-        educators that I admire and participants in my research that enthusiasm is infectious, humor
-        can be relaxing, and care is the essence of all good teaching.
-      </span>
+---
+import RevealText from '../RevealText.astro'
+---
+
+<section class="teaching section narrow">
+  <div class="content lsa">
+    <p class="notch text-heading">
+      My work as an educator is intimately related to my work as a researcher.
     </p>
+    <RevealText>
+      I work to illuminate the genius and ingenuity of (young) learners through the pedagogy and
+      design of robust, embodied learning environments. I echo Rose's ethos that people make
+      sense, and thus I work with an ethical analytic and pedagogical responsibility to honor the
+      sensibility in learners' sensemaking. Preserving learners' dignity is of the utmost
+      importance as learning is an extremely vulnerable process of humanization. I bring
+      enthusiasm, humor, and care to my pedagogical sensibilities, as I have learned from
+      educators that I admire and participants in my research that enthusiasm is infectious, humor
+      can be relaxing, and care is the essence of all good teaching.
+    </RevealText>
   </div>
-  <div class="content">
-    <p>
+  <div class="content lsa">
+    <p class="notch text-heading">
       Whether it is a middle school student trying to choreograph a reflection with a whooshing
       motion,
     </p>
-    <p>
-      <span>
-        or a pre-service teacher sharing observations of learning in context, my pedagogical role is
-        to make sense of their thinking, highlight the generative aspects of it, and push towards
-        more expansive ends. As one graduate student shared in an evaluation of my teaching,
-        “Lauren's greatest strength is in the ways that she highlights the unique and interesting
-        pieces of each person's contribution. This is far from simple complimenting, but rather, a
-        way to emphasize the brilliance in what everyone is able to contribute in class, and weave
-        them together in a coherent story.”</span
-      >
-    </p>
+    <RevealText>
+      or a pre-service teacher sharing observations of learning in context, my pedagogical role is
+      to make sense of their thinking, highlight the generative aspects of it, and push towards
+      more expansive ends. As one graduate student shared in an evaluation of my teaching,
+      “Lauren's greatest strength is in the ways that she highlights the unique and interesting
+      pieces of each person's contribution. This is far from simple complimenting, but rather, a
+      way to emphasize the brilliance in what everyone is able to contribute in class, and weave
+      them together in a coherent story.”
+    </RevealText>
   </div>
-  <div class="content">
-    <p>As an educator, I see my role as an ambassador of the Learning Sciences as a field.</p>
-    <p>
-      <span>
-        Thus, my primary teaching goal is for students to thoughtfully connect theory to their
-        design and pedagogical decisions so that their sensemaking is guided by conceptualizations
-        of how learning happens. I want students to reflect on the socially and interactionally
-        complex nature of learning as an aesthetic, emotional, ethical, and political experience.
-        Across my teaching experiences at Vanderbilt, from an undergraduate course on the design of
-        informal learning environments to an advanced graduate methods course on Interaction
-        Analysis, I have asked students to engage in close descriptive observations of learning in
-        context. While this entails pushing students to put theories of learning into action in
-        their own descriptive analyses, it also involves explicitly engaging students in examining
-        how issues of equity and power are at play in learning environments. In my research, I have
-        seen how even the most expansive pedagogies can be limited by deficit ideologies of race,
-        class, and gender, (Sengupta-Irving, Vogelstein, Brady, & Phillips-Galloway, accepted with
-        major revisions JLS). Thus, I explicitly attend to ideologies and limiting assumptions in my
-        own teaching in order to push students to consider these same tensions in their own
-        conceptualizations of learning and design.</span
-      >
+  <div class="content lsa">
+    <p class="notch text-heading">
+      As an educator, I see my role as an ambassador of the Learning Sciences as a field.
     </p>
+    <RevealText>
+      Thus, my primary teaching goal is for students to thoughtfully connect theory to their
+      design and pedagogical decisions so that their sensemaking is guided by conceptualizations
+      of how learning happens. I want students to reflect on the socially and interactionally
+      complex nature of learning as an aesthetic, emotional, ethical, and political experience.
+      Across my teaching experiences at Vanderbilt, from an undergraduate course on the design of
+      informal learning environments to an advanced graduate methods course on Interaction
+      Analysis, I have asked students to engage in close descriptive observations of learning in
+      context. While this entails pushing students to put theories of learning into action in
+      their own descriptive analyses, it also involves explicitly engaging students in examining
+      how issues of equity and power are at play in learning environments. In my research, I have
+      seen how even the most expansive pedagogies can be limited by deficit ideologies of race,
+      class, and gender, (Sengupta-Irving, Vogelstein, Brady, & Phillips-Galloway, accepted with
+      major revisions JLS). Thus, I explicitly attend to ideologies and limiting assumptions in my
+      own teaching in order to push students to consider these same tensions in their own
+      conceptualizations of learning and design.
+    </RevealText>
   </div>
 </section>
 
 <style>
-  .content {
-    max-width: 800px;
-    margin: 0 auto 4rem;
+  /*
+    Each passage opens with a line that works as its title (a .text-heading,
+    centered). On a phone the title sits above a green block; from a tablet
+    up the whole passage is the green block, the title notched into its corner
+    with the text running around it.
+  */
+  .content:not(:last-child) {
+    margin-bottom: var(--space-xl);
+  }
+
+  .content p {
+    padding: var(--space-card);
+  }
+
+  .content p:first-of-type {
+    text-align: center;
+  }
+
+  .content p:not(:first-of-type) {
+    color: var(--color-white);
+    background-color: var(--color-green);
+    border-radius: var(--radius-card);
   }
 
   @media (min-width: 768px) {
     .content {
-      margin-bottom: 8rem;
       background-color: var(--color-green);
-      border-radius: 1.25rem;
+      border-radius: var(--radius-card);
     }
-  }
 
-  .content p {
-    text-align: center;
-  }
-
-  @media (min-width: 768px) {
-    .content p {
-      text-align: initial;
-      padding: 2rem;
-    }
-  }
-
-  /* Title text */
-
-  .content p:first-of-type {
-    padding: 2rem;
-    font-size: var(--size-lg);
-    font-weight: bold;
-  }
-
-  @media (min-width: 768px) {
     .content p:first-of-type {
       float: left;
-      max-width: 375px;
-      margin: 0 2rem 1rem 0;
-      text-align: center;
-      background-color: var(--color-white);
-      border-radius: 1rem 0 1rem 0;
+      max-width: 21rem; /* about half the reading column, the text beside it the other half */
+      margin: 0 var(--space-lg) var(--space-sm) 0;
     }
-  }
 
-  .content p:nth-child(2) span {
-    border-radius: 1.25rem;
-  }
-
-  .content p span {
-    display: inline-block;
-    padding: 2rem;
-    font-size: var(--size-md);
-    background-color: var(--color-green);
-    color: var(--color-white);
-  }
-
-  @media (min-width: 768px) {
-    .content p span {
-      display: inline;
-      padding: 0;
+    .content p:not(:first-of-type) {
+      background-color: transparent;
+      border-radius: 0;
     }
   }
 </style>

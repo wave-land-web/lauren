@@ -1,53 +1,106 @@
 ---
-import { getImage } from 'astro:assets'
-import dividerAbout from '../assets/divider-about.png'
-import dividerChoreography from '../assets/divider-choreography.png'
-import dividerCommitments from '../assets/divider-commitments.png'
-import dividerResearch from '../assets/divider-research.jpg'
-import dividerTeaching from '../assets/divider-teaching.png'
-import SectionDivider from '../components/SectionDivider.astro'
-import About from '../components/sections/About.astro'
-import Choreography from '../components/sections/Choreography.astro'
-import Commitments from '../components/sections/Commitments.astro'
+import OpenCard from '../components/OpenCard.astro'
+import Currently from '../components/sections/Currently.astro'
 import Header from '../components/sections/Header.astro'
-import Research from '../components/sections/Research.astro'
-import Teaching from '../components/sections/Teaching.astro'
 import Layout from '../layouts/Layout.astro'
+import { email, pages, scholar } from '../site'
 
-const dividerAboutImage = await getImage({ src: dividerAbout })
-const dividerResearchImage = await getImage({ src: dividerResearch })
-const dividerTeachingImage = await getImage({ src: dividerTeaching })
-const dividerCommitmentsImage = await getImage({ src: dividerCommitments })
-const dividerFiveImage = await getImage({ src: dividerChoreography })
+const description =
+  'Lauren Vogelstein is an Assistant Professor of Technology, Media, & Learning at Teachers College, Columbia University. She designs and studies STEAM learning environments where the A in STEAM is as respected as the STEM disciplines involved.'
+
+// Who the site is about, in the form search engines read (schema.org). Every
+// fact here is already on the site: the hero, the CV page and the footer.
+const site = Astro.site!.href
+const person = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${site}#website`, url: site, name: 'Lauren Vogelstein' },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${site}#profile`,
+      url: site,
+      isPartOf: { '@id': `${site}#website` },
+      mainEntity: { '@id': `${site}#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${site}#person`,
+      name: 'Lauren Vogelstein',
+      honorificSuffix: 'PhD',
+      jobTitle: 'Assistant Professor of Technology, Media, & Learning',
+      description,
+      url: site,
+      image: new URL('/og.jpg', site).href,
+      email: `mailto:${email}`,
+      worksFor: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Teachers College, Columbia University',
+        url: 'https://www.tc.columbia.edu/',
+      },
+      alumniOf: ['Vanderbilt University', 'Northwestern University', 'Fordham University'].map(
+        (name) => ({ '@type': 'CollegeOrUniversity', name }),
+      ),
+      sameAs: [scholar],
+    },
+  ],
+}
 ---
 
-<Layout
-  title="Lauren Vogelstein"
-  description="Lauren Vogelstein is a postdoctoral associate at the University of Pennsylvania in the Graduate School of Education. She designs and studies STEAM learning environments where the A in STEAM is as respected as the STEM disciplines involved."
->
+<Layout title="Lauren Vogelstein" description={description}>
+  <script
+    slot="head"
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(person).replaceAll('<', '\\u003c')}
+  />
+
+  <!-- Links saved from the single-page site (/#research…) go to the page that section became -->
+  <script is:inline>
+    {
+      const section = location.hash.slice(1)
+      const moved = ['about', 'research', 'teaching', 'commitments', 'choreography', 'cv']
+      if (moved.includes(section)) location.replace(`/${section}/`)
+    }
+  </script>
+
   <Header />
   <main>
-    <SectionDivider title="About" imageUrl={dividerAboutImage.src} isArrow={true} />
-    <About />
-    <SectionDivider
-      title="Research"
-      imageUrl={dividerResearchImage.src}
-      description={`I work to widen the resources made available for learning and doing STEM in order to provide
-      spaces where youth feel the expressiveness of their joint sense-making is valued and
-      nurtured.`}
-      isArrow={true}
-    />
-    <Research />
-    <SectionDivider
-      title="Teaching"
-      imageUrl={dividerTeachingImage.src}
-      description={`Continually working through what it means for learning to occur through shifts in participation in communities of practice.`}
-      isArrow={true}
-    />
-    <Teaching />
-    <SectionDivider title="Commitments" imageUrl={dividerCommitmentsImage.src} isArrow={true} />
-    <Commitments />
-    <SectionDivider title="Choreography" imageUrl={dividerFiveImage.src} isArrow={true} />
-    <Choreography />
+    <Currently />
+    <section class="explore section tinted">
+      <h2>Explore</h2>
+      <ul class="cards">
+        {
+          pages.map(({ href, label, blurb }, i) => (
+            <li class="lsa" style={`--i: ${i % 3}`}>
+              <OpenCard href={href} title={label} description={blurb} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </main>
 </Layout>
+
+<style>
+  h2 {
+    margin-bottom: var(--space-lg);
+  }
+
+  /* One card per row on a phone, then two, then three */
+  .cards {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  @media (min-width: 640px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

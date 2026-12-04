@@ -1,0 +1,19 @@
+---
+/**
+ * A long passage with reading guidance: its text waits faint and darkens as
+ * the reader scrolls it up past the reading line. Use it in place of the
+ * passage's <p> (or another tag, with `as`). All CSS ("Reveal text" in
+ * global.css), so no JavaScript runs.
+ */
+import type { HTMLAttributes, HTMLTag } from 'astro/types'
+
+interface Props extends HTMLAttributes<'p'> {
+  /** The passage's own tag. A paragraph unless it says otherwise. */
+  as?: HTMLTag
+}
+
+// The rest carries the parent's scope, so its styles still reach the tag
+const { as: Tag = 'p', class: className, ...rest } = Astro.props
+---
+
+<Tag class:list={['reveal', className]} {...rest}><span class="reveal-text"><slot /></span></Tag>

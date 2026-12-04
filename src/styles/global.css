@@ -1,207 +1,762 @@
-@font-face {
-  font-family: 'Cooper Bold';
-  src: url('/fonts/CooperBT-Bold.woff2') format('woff2'),
-    url('/fonts/CooperBT-Bold.woff') format('woff');
-  font-weight: bold;
-  font-style: normal;
-  font-display: swap;
-}
+/*
+  The design system, in one file.
 
+  1. Tokens      every basic value: color, type, space, shape, shadow, motion
+  2. Base        how plain HTML looks: the page, lists, quotes, rules
+  3. Text        the seven text types
+  4. Links       one link, which takes its color from where it sits
+  5. Buttons     .button, .icon-button, .chip
+  6. Forms       one field, its label, checkboxes and radios
+  7. Surfaces    .surface (a block of color), .notch, .card (an outlined box)
+  8. Layout      .section, .flow, .actions
+  9. Utilities   .visually-hidden, .skip-link
+  10. Motion     page fades, the shared fade-in, reduced motion
+
+  Components build on these and keep only what is theirs alone. Every one of
+  them is shown on /design-system/ while `npm run dev` is running.
+*/
+
+/* Cooper is one family with two weights, each with its own italic, so bold
+   and italic are always the real thing, never one the browser fakes. Only
+   the two uprights are preloaded (Layout.astro); the italics load where a
+   page uses them. Research fetches the light one as it opens, for the titles
+   in its write-ups (Projects.astro). */
 @font-face {
-  font-family: 'Cooper Light';
-  src: url('/fonts/CooperBT-Light.woff2') format('woff2'),
-    url('/fonts/CooperBT-Light.woff') format('woff');
+  font-family: 'Cooper';
+  src: url('../assets/fonts/CooperBT-Light.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 
-:root {
-  --max-width: 1440px;
-
-  --font-cooper-bold: 'Cooper Bold', sans-serif;
-  --font-cooper-light: 'Cooper Light', sans-serif;
-
-  --color-black: #000000;
-  --color-grey: #f5f5f5;
-  --color-grey-dark: #e5e5e5;
-  --color-grey-text: #bababa;
-  --color-white: #fffafa;
-  --color-white-transparent: #ffffff50;
-  --color-green: #283700;
-  --color-light-green: #597600;
-  --color-extra-light-green: #e3e9d2;
-  --color-light-green-transparent: #59760050;
-  --color-pink: #ba0038;
-  --color-light-pink: #ff5c97;
-  --color-light-pink-transparent: #ff5c9850;
-  --color-purple: #848dad;
-  --color-purple-transparent: #848dad50;
-  --color-blue: #5b7eae;
-  --color-box-shadow: #0000001a;
-  --color-overlay: #00000050;
-
-  --size-sm: 0.875rem;
-  --size-base: 1rem;
-  --size-md: 1.25rem;
-  --size-lg: 1.5rem;
-  --size-xl: 2.25rem;
-  --size-xxl: 3rem;
-  --size-xxxl: 4rem;
-  --size-section-header: clamp(2rem, 5vw, 4rem);
-  --size-subsection-header: clamp(1.5rem, 5vw, 3rem);
-
-  --transition-normal: 0.3s ease-in-out;
-  --transition-long: 1s ease-in-out;
-  --transition-natural: cubic-bezier(0.34, -0.26, 0.28, 1.25);
-
-  --box-shadow-normal: 0.25rem 0.25rem 0.5rem var(--color-box-shadow);
+@font-face {
+  font-family: 'Cooper';
+  src: url('../assets/fonts/CooperBT-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
+@font-face {
+  font-family: 'Cooper';
+  src: url('../assets/fonts/CooperBT-LightItalic.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cooper';
+  src: url('../assets/fonts/CooperBT-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------- 1. Tokens */
+
+:root {
+  /*
+    Color. Anything that sits under white text, or is used as text on the page,
+    meets WCAG AA (4.5:1). "Light" and "wash" are decoration only: no text on
+    them, and never as text.
+  */
+  --color-black: #000000;
+
+  /* Three whites, each a step nearer the reader. The page is a warm white;
+     things that sit on it (cards, buttons, the menu bar) are pure white, so
+     they lift off it; a tinted band (pink 50) sets a section apart. The greys
+     are Tailwind's mauve, a grey with a little of the pink and indigo in it,
+     so they sit with the warm white instead of looking cold beside it. */
+  --color-white: #ffffff; /* cards, buttons, the menu bar; white type */
+  --color-page: #fffafa; /* the page, and the notches cut into blocks */
+  --color-tint: #fdf2f8; /* pink 50: a band that sets a section apart */
+  --color-grey: #f3f1f3; /* mauve 100: tabs, placeholders */
+  --color-grey-dark: #e7e4e7; /* mauve 200: a tab under the pointer */
+  --color-grey-text: #79697b; /* mauve 500: quiet text, AA on all of these */
+
+  /* Taken from Tailwind's palette (borrowed values, not the library), so the
+     colors share its lightness steps and sit well together. Deep blue is the
+     RESET Lab logo's own, so the logo has no edge on its card. */
+  --color-blue: #00598a; /* sky 800 */
+  --color-blue-deep: #00264d;
+  --color-green: #0d542b; /* green 900 */
+  --color-green-light: #008236; /* green 700 */
+  --color-purple: #312c85; /* indigo 900 */
+  --color-pink: #c6005c; /* pink 700: actions, links, the current page or tab */
+  --color-pink-deep: #a3004c; /* pink 800: hover */
+  --color-pink-pale: #fda5d5; /* pink 300: the current page on the blue phone menu (4.1:1, AA for its large type) */
+
+  --color-pink-wash: #fb64b650; /* pink 400: decoration */
+  --color-purple-wash: #7c86ff50; /* indigo 400: decoration */
+  --color-blue-light: #0084d1; /* sky 600: decoration, the light behind Home's portrait */
+  --color-white-frosted: #ffffffe6; /* the menu bar once you scroll */
+  --color-shade: #00000050; /* darkens the page behind a dialog or the phone menu */
+  --color-shade-photo: #0000008c; /* darkens any photo enough for white type to pass AA on it */
+  --color-shadow: 30 26 77; /* indigo 950, as channels so each shadow sets its own opacity */
+
+  /* One of a set: the menu's pages, a set of tabs or filters. Pink marks the
+     one you're on; the one you point at gets a wash of color behind it. A
+     .surface swaps in versions that show on its color. */
+  --current: var(--color-pink);
+  --hover-fill: var(--color-pink-wash);
+
+  /* Type */
+  --font: 'Cooper', Georgia, serif;
+  --weight-light: 300;
+  --weight-bold: 700;
+
+  /* Sizes grow with the screen where it helps, small screens first */
+  --text-xs: 0.875rem; /* labels */
+  --text-sm: 1rem; /* the menu, small print */
+  --text-md: clamp(1rem, 0.925rem + 0.33vw, 1.125rem); /* body */
+  --text-lg: clamp(1.25rem, 1rem + 1vw, 1.5rem); /* headings, opening lines, buttons */
+  --text-name: 1.75rem; /* the site name: bold, so it leads in the bar at this size */
+  --text-xl: 2rem; /* the phone menu, a step over the name */
+  --text-2xl: clamp(2.25rem, 1.5rem + 3vw, 3rem); /* section titles */
+  --text-3xl: clamp(2.25rem, 0.75rem + 7.5vw, 4rem); /* page titles */
+
+  /* The larger the type, the less room its lines need */
+  --leading-tight: 1.2; /* headings, buttons, labels */
+  --leading-snug: 1.5; /* opening lines */
+  --leading-body: 1.8;
+  --tracking-wide: 0.1em; /* capitals */
+
+  /* Space */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: clamp(3rem, 8vw, 4rem); /* between the parts of a page */
+  --space-card: clamp(1.25rem, 5vw, 2rem); /* inside a card or block */
+  --space-section: clamp(3.5rem, 8vw, 6rem); /* above and below a page's content */
+  --gutter: 1rem; /* between content and the edge of the screen */
+
+  /* Widths: three, one for each kind of thing, centered on the same line.
+     The frame lines up with the page until the screen fits all of it, so the
+     menu is either flush with the content or clearly wider, never just off. */
+  --width-frame: var(--width-page); /* the menu and the opening: the site's frame */
+  --width-page: 1200px; /* a page's content: cards, photos, videos, side by side */
+  --width-text: 680px; /* a comfortable reading column: about 75 characters a line */
+  --nav-height: 5.85rem; /* the menu bar: the name on two lines (2 × 1.1 × --text-name), and its padding */
+
+  /* Shape */
+  --radius-sm: 0.5rem;
+  --radius-card: 1.25rem;
+  --radius-pill: 3rem;
+  --radius-round: 50%;
+  --border: 1px solid var(--color-black);
+  --rule: 1px solid rgb(var(--color-shadow) / 0.15); /* a quiet line between things: <hr>, the footer's small print */
+  --focus-ring: 3px;
+  --tap: 2.75rem; /* the least height of anything pressed with a finger */
+
+  --icon-sm: 1.5rem;
+  --icon-md: 2rem;
+  --icon-lg: 5rem;
+  --icon-button: 3rem; /* the round button around an icon */
+  /* Every line icon's line, whatever its size: the Phosphor icons in
+     src/icons/phosphor read it, and so do the menu button's lines */
+  --icon-stroke: 1.75px;
+
+  /* Shadow: light from straight above, tinted indigo rather than grey, and in
+     layers (a tight contact shadow, then a wider, fainter spread) the way a
+     real one falls. Higher things cast longer, softer shadows. */
+  --shadow-sm: /* things you press: buttons, the chosen chip */
+    0 1px 2px rgb(var(--color-shadow) / 0.08), 0 2px 6px -1px rgb(var(--color-shadow) / 0.1);
+  --shadow: /* things that rest on the page: cards, photos, videos */
+    0 1px 2px rgb(var(--color-shadow) / 0.05), 0 4px 8px -2px rgb(var(--color-shadow) / 0.07),
+    0 12px 24px -6px rgb(var(--color-shadow) / 0.1);
+  --shadow-lg: /* things that float over the page: a dialog */
+    0 2px 4px rgb(var(--color-shadow) / 0.06), 0 12px 24px -6px rgb(var(--color-shadow) / 0.12),
+    0 32px 64px -12px rgb(var(--color-shadow) / 0.2);
+  --hairline: 0 1px 0 rgb(var(--color-shadow) / 0.07); /* an edge, not a lift: the menu bar at the top of a page */
+  --shadow-bar: /* the menu bar once the page scrolls under it: the edge, and a soft fall below */
+    var(--hairline), 0 10px 24px -14px rgb(var(--color-shadow) / 0.22);
+  --shadow-cutout: /* a cut-out photo: a filter, so it follows the person's outline */
+    drop-shadow(0 1px 1px rgb(var(--color-shadow) / 0.15))
+    drop-shadow(0 8px 12px rgb(var(--color-shadow) / 0.2));
+  --shadow-title: /* white titles over photos and color: a soft dark halo */
+    0 1px 2px rgb(0 0 0 / 0.25), 0 2px 24px rgb(0 0 0 / 0.3);
+  --shadow-text: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 12px rgb(0 0 0 / 0.25);
+  --frost: saturate(180%) blur(5px); /* blurs what's behind: the menu bar, a dialog's backdrop */
+
+  /* Motion */
+  --duration: 0.3s;
+  --duration-fast: 0.15s; /* leaving is quicker than arriving */
+  --duration-slow: 0.8s;
+  --duration-reveal: 0.7s; /* something entering: the opening, a scroll reveal, a tab's words */
+  --stagger: 0.1s; /* between things revealed together; set --i: 1, 2, 3 on each */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, -0.26, 0.28, 1.25);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* arriving: quick off the mark, a long soft landing */
+  --transition: var(--duration) var(--ease);
+  --transition-slow: var(--duration-slow) var(--ease);
+  --parallax: 0.3; /* how far a banner's photo trails the page as you scroll: 0 moves with it, 1 holds still */
+  /* Reveal text (RevealText.astro): how far down the screen the reading line
+     sits, how strong words wait below it (enough to keep 3:1 contrast on the
+     page, the cards and the color blocks), and how long the fade from faint to
+     full runs along the lines, about a line on a laptop */
+  --reveal-line: 70%;
+  --reveal-muted: 45%;
+  --reveal-soft: 30em;
+
+  /* Stacking */
+  --layer-menu: 2;
+  --layer-skip: 3;
+
+  /*
+    Breakpoints (media queries can't read variables): 640px two columns,
+    768px tablet, 1024px desktop menu and three columns, 1472px the full
+    frame.
+  */
+}
+
+/* The frame at full width once 1440px and the gutters fit */
+@media (min-width: 1472px) {
+  :root {
+    --width-frame: 1440px;
+  }
+}
+
+/* ------------------------------------------------------------------ 2. Base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
-  box-sizing: border-box;
   scroll-behavior: smooth;
 
-  /* Keep anchor targets and keyboard focus clear of the fixed nav */
-  scroll-padding-top: 111px;
+  /* A phone turned sideways keeps the sizes set here, rather than inflating them */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 
-  /* Scrollbar */
-  scrollbar-color: var(--color-light-pink) var(--color-white);
+  /* Anchor targets and keyboard focus land clear of the fixed menu, with
+     air under it, so a heading reads as the top of what you jumped to */
+  scroll-padding-top: calc(var(--nav-height) + var(--space-lg));
+
+  scrollbar-color: var(--color-pink) var(--color-page);
   scrollbar-width: thin;
 }
 
+/* At least as tall as the screen, with the footer pushed to the bottom, so a
+   short page doesn't leave it floating with bare page under it */
 body {
-  font-family: var(--font-cooper-light);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--text-md);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-body);
+  overflow-wrap: break-word; /* a long address or link wraps rather than running off the screen */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.8;
   color: var(--color-black);
-  background-color: var(--color-white);
+  background-color: var(--color-page);
 }
 
-body[data-overlay-displayed='true'],
-body[data-cv-displayed='true'] {
-  overflow: hidden;
-}
-
-body:after {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background: var(--color-overlay);
-  visibility: hidden;
-  opacity: 0;
-  transition: var(--transition-normal);
-}
-
-body[data-overlay-displayed='true']:after,
-body[data-cv-displayed='true']:after {
-  visibility: visible;
-  opacity: 1;
-  -webkit-backdrop-filter: saturate(180%) blur(5px);
-  backdrop-filter: saturate(180%) blur(5px);
-}
-
+/* Nothing brings its own margins: space comes from the layout it sits in
+   (.flow for running text, a gap for anything in a row or a grid) */
 h1,
 h2,
 h3,
 h4,
-h5 {
-  margin: 0;
-  color: var(--color-black);
-  font-family: var(--font-cooper-bold);
-
-  /* Experimental, but fallback is default styling */
-  text-wrap: balance;
-}
-
-h1 {
-  font-size: var(--size-xxl);
-}
-
-h2 {
-  font-size: var(--size-xxl);
-  text-align: center;
-}
-
-@media (min-width: 768px) {
-  h2 {
-    font-size: var(--size-xxxl);
-  }
-}
-
-h3 {
-  font-size: var(--size-xl);
-}
-
-@media (min-width: 768px) {
-  h3 {
-    font-size: var(--size-xxl);
-  }
-}
-
+h5,
+h6,
+p,
 ol,
 ul,
-p {
+blockquote,
+figure {
   margin: 0;
-  padding: 0;
-  font-size: clamp(var(--size-sm), 4vw, var(--size-base));
+}
 
-  /* Experimental, but fallback is default styling */
+p,
+li,
+blockquote {
+  /* Experimental, but the fallback is default wrapping */
   text-wrap: pretty;
 }
 
-ul {
+/* A list in running text keeps its bullets or numbers, set in from the text.
+   One with a class is layout (a menu, a row of cards), so it has none. */
+ul,
+ol {
+  padding-inline-start: 1.25em;
+}
+
+:is(ul, ol)[class] {
+  padding: 0;
   list-style: none;
 }
 
-a {
-  text-decoration: none;
-  color: var(--color-light-pink);
-  transition: var(--transition-normal);
+:is(ul, ol):not([class]) > li + li {
+  margin-top: var(--space-2xs);
 }
 
-a:hover {
-  color: var(--color-pink);
+/* A quotation: set in from the text behind a line the color of a link there */
+blockquote {
+  padding-inline-start: var(--space-md);
+  border-inline-start: var(--focus-ring) solid var(--link, var(--color-pink));
+}
+
+hr {
+  margin: 0;
+  border: 0;
+  border-top: var(--rule);
+}
+
+figcaption {
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+}
+
+strong,
+b {
+  font-weight: var(--weight-bold);
+}
+
+/* Raised and lowered figures don't push their line apart from the others */
+sub,
+sup {
+  line-height: 0;
 }
 
 img {
   display: block;
+  max-width: 100%;
   height: auto;
   margin: 0 auto;
 }
 
+/* Keyboard focus looks the same on every link and button: a black ring, white
+   on a surface */
+:focus-visible {
+  outline: var(--focus-ring) solid var(--focus, var(--color-black));
+  outline-offset: var(--focus-ring);
+}
+
+/* The page holds still behind an open dialog or the phone menu */
+body:has(dialog[open], .hamburger[aria-expanded='true']) {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ 3. Text */
+
+/*
+  Seven text types. Headings get theirs by default; the classes are for when the
+  right tag and the right look differ (an h2 that should read as a heading, not
+  a title).
+
+  display   page titles                 h1
+  title     section titles              h2
+  heading   cards, blocks, parts        h3 to h6
+  lead      opening lines
+  body      everything else             the default
+  small     small print                 small
+  label     capitals: tabs and tags     a .chip
+
+  Two weights, Light and Bold: bold for headings, buttons and <strong>, light
+  for everything else. Capitals are the only letters spaced apart.
+*/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.text-display,
+.text-title,
+.text-heading {
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: inherit;
+
+  /* Experimental, but the fallback is default wrapping */
+  text-wrap: balance;
+}
+
+h1,
+.text-display {
+  font-size: var(--text-3xl);
+}
+
+h2,
+.text-title {
+  font-size: var(--text-2xl);
+}
+
+h3,
+h4,
+h5,
+h6,
+.text-heading {
+  font-size: var(--text-lg);
+}
+
+.text-lead {
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+small,
+.text-small {
+  font-size: var(--text-sm);
+}
+
+.text-label,
+.chip {
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* ----------------------------------------------------------------- 4. Links */
+
+/*
+  One link: colored and underlined, so it never relies on color alone. Where it
+  sits decides the color: pink on the page, white on a surface, black in the
+  footer. Set --link (and --link-hover) on the container, not on the link.
+
+  The menu is the one place links are plain (Navigation.astro). An action is a
+  .button, and a card that links is a whole-card link.
+*/
+a {
+  color: var(--link, var(--color-pink));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--transition),
+    text-decoration-thickness var(--transition);
+}
+
+a:hover {
+  color: var(--link-hover, var(--color-pink-deep));
+  text-decoration-thickness: 2px;
+}
+
+/* --------------------------------------------------------------- 5. Buttons */
+
+/*
+  .button             the main action: a pink pill
+  .button.secondary   a second action beside it: outlined
+  .button.small       inside a block or card
+
+  Works on a link or a <button>.
+*/
 button {
-  font-family: var(--font-cooper-light);
-  font-size: var(--size-base);
-  color: var(--color-black);
   cursor: pointer;
 }
 
-.site-section {
-  padding: 10rem 1rem;
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-white);
+  background-color: var(--color-pink);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+/* An icon beside a button's words, as tall as them */
+.button svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: var(--space-2xs);
+}
+
+/* Hover only where there's a pointer: on a touch screen a tap would leave it
+   behind, looking like the current page */
+@media (hover: hover) {
+  .button:hover {
+    color: var(--color-white);
+    background-color: var(--color-pink-deep);
+  }
+
+  .button.secondary:hover {
+    color: var(--color-white);
+    background-color: var(--color-black);
+  }
+}
+
+/* Gives a little when pressed */
+.button:active {
+  transform: scale(0.97);
+}
+
+.button.secondary {
+  color: var(--color-black);
+  background-color: var(--color-white);
+  border-color: var(--color-black);
+}
+
+.button.small {
+  min-height: var(--tap);
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--text-md);
+}
+
+/* A round button holding one icon: open, close, go. Takes the color of the
+   text around it, so it turns with a card that turns. */
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--icon-button);
+  height: var(--icon-button);
+  padding: 0;
+  color: inherit;
+  background-color: transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-round);
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    transform var(--transition);
+}
+
+.icon-button svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+/* One of a set: a tab or a filter. Its words are a label (see Text). Grey;
+   the pink wash under the pointer, like the menu's links; and filled with
+   pink when it's the one chosen (aria-selected on a tab, aria-pressed on a
+   filter). */
+.chip {
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--color-black);
+  background-color: var(--color-grey);
+  border: 0;
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    box-shadow var(--transition);
+}
+
+/* Under a finger it grows to the press size */
+@media (pointer: coarse) {
+  .chip {
+    min-height: var(--tap);
+  }
+}
+
+.chip:hover {
+  background-color: var(--hover-fill);
+}
+
+.chip:is([aria-selected='true'], [aria-pressed='true']) {
+  color: var(--color-white);
+  background-color: var(--current);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ----------------------------------------------------------------- 6. Forms */
+
+/*
+  One field: a white box with the card's outline, as tall as anything pressed,
+  its text the size of the page's (never under 16px, so a phone doesn't zoom
+  in on it). A <label> is bold and sits above its field. Checkboxes and radios
+  take the pink. Keyboard focus is the same ring as everywhere else.
+*/
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+label {
+  font-weight: var(--weight-bold);
+}
+
+/* A field to type in or pick from. Ticks, sliders, pickers and an input used
+   as a button are left out and keep their own shape. */
+input:not(
+    [type='checkbox'],
+    [type='radio'],
+    [type='range'],
+    [type='color'],
+    [type='file'],
+    [type='image'],
+    [type='submit'],
+    [type='reset'],
+    [type='button']
+  ),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-xs) var(--space-sm);
+  line-height: var(--leading-tight);
+  color: var(--color-black);
+  background-color: var(--color-white);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* Room for a few lines, set like the page's text */
+textarea {
+  min-height: 8rem;
+  line-height: var(--leading-body);
+  resize: vertical;
+}
+
+::placeholder {
+  color: var(--color-grey-text);
+  opacity: 1;
+}
+
+input:is([type='checkbox'], [type='radio']) {
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0 var(--space-2xs) 0 0;
+  vertical-align: -0.2em;
+  accent-color: var(--color-pink);
+}
+
+/* -------------------------------------------------------------- 7. Surfaces */
+
+/*
+  A block of color with white text on it: blue unless it says otherwise. Links
+  and keyboard focus inside turn white by themselves.
+*/
+.surface {
+  --link: var(--color-white);
+  --link-hover: var(--color-white);
+  --focus: var(--color-white);
+  --current: var(--color-pink-pale);
+  --hover-fill: var(--color-shade);
+
+  color: var(--color-white);
+  background-color: var(--surface, var(--color-blue));
+}
+
+.surface.green {
+  --surface: var(--color-green);
+}
+
+.surface.purple {
+  --surface: var(--color-purple);
+}
+
+.surface.deep {
+  --surface: var(--color-blue-deep);
+}
+
+/* A title cut into a surface's top corner: it sits on the color around the
+   surface (the page, or a tinted band, as --ground says). Over the surface's
+   edge by a pixel, so none of its color shows along the cut when the surface
+   lands between pixels. */
+.notch {
+  background-color: var(--ground, var(--color-page));
+  border-radius: 0 0 var(--radius-card) 0;
+  box-shadow: -1px -1px 0 var(--ground, var(--color-page));
+}
+
+/* An outlined box of white on the page. One that opens something is an
+   OpenCard. */
+.card {
+  --link: initial;
+  --link-hover: initial;
+  --focus: initial;
+
+  padding: var(--space-card);
+  color: var(--color-black);
+  background-color: var(--color-white);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+/* ---------------------------------------------------------------- 8. Layout */
+
+/* A page's content: room above and below, a gutter at the sides, centered.
+   Page width, or the reading column if it says .narrow. */
+.section {
+  width: 100%; /* full width up to its max, even as a child of the body's flex column */
+  max-width: calc(var(--section-width, var(--width-page)) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--space-section) var(--gutter);
+}
+
+.section.narrow {
+  --section-width: var(--width-text);
+}
+
+/* A section set apart on a band of tint, edge to edge of the screen. --ground
+   tells what sits in it (a block's notch) which color it's cut out of. */
+.section.tinted {
+  --ground: var(--color-tint);
+
+  border-image: linear-gradient(var(--color-tint) 0 0) fill 0 / 0 / 0 100vmax;
+}
+
+/* Running text: paragraphs, lists and quotes, one under another. Each after
+   the first gets space above it; set --flow to change how much. */
+.flow > * + * {
+  margin-top: var(--flow, var(--space-sm));
+}
+
+/* One or more buttons in a row, wrapping on small screens */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+/* ------------------------------------------------------------- 9. Utilities */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Hidden until it receives keyboard focus */
 .skip-link {
   position: fixed;
-  top: 0.5rem;
-  left: 0.5rem;
-  z-index: 3;
-  padding: 0.5rem 1rem;
-  font-family: var(--font-cooper-bold);
+  top: var(--space-xs);
+  left: var(--space-xs);
+  z-index: var(--layer-skip);
+  padding: var(--space-xs) var(--space-sm);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
   color: var(--color-white);
   background: var(--color-black);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   transform: translateY(-200%);
 }
 
@@ -213,50 +768,160 @@ button {
   transform: none;
 }
 
-.site-cta {
-  display: inline-block;
-  margin: 0 auto;
-  padding: 1rem;
-  font-size: var(--size-lg);
-  text-decoration: none;
-  font-weight: 700;
-  color: var(--color-white);
-  background: var(--color-light-pink);
-  border: none;
-  border-radius: 3rem;
-  transition: all var(--transition-normal);
-  box-shadow: var(--box-shadow-normal);
+/* --------------------------------------------------------------- 10. Motion */
+
+/*
+  Motion answers something you did: a hover, a press, a tab opening, a page
+  changing, a scroll. Things enter one way, fading in as they rise 1rem on
+  --ease-out, whether a page is opening, a section scrolling into view or a
+  tab's words arriving. Nothing loops but the home page's titles.
+*/
+
+/* Pages fade into one another. The menu bar holds still while they do.
+   (Browsers without cross-document view transitions change pages as before.) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
-.site-cta:hover {
-  color: var(--color-white);
-  background: var(--color-pink);
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration);
+  animation-timing-function: var(--ease);
 }
 
-.site-button-link {
-  font-family: var(--font-cooper-bold);
-  background: transparent;
-  border: none;
-  transition: all var(--transition-normal);
+/* What just opened arrives: `animation: fade-in var(--transition)` for a tab's
+   panel or a filtered card, rise-in where it should also settle into place */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
-.site-button-link:hover {
-  color: var(--color-light-pink);
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-sm);
+  }
 }
 
-/* Animations */
+/*
+  Two entrances, one motion (the same as wavelandweb.com's):
+  .hero-in   on screen as the page opens. CSS only, plays on load.
+  .lsa       further down. Plays once, as its top passes 90% of the screen
+             (the script in Layout.astro).
+  Reveal a whole section or card, not single paragraphs, and never the largest
+  thing on screen as a page opens. To stagger a row, set style="--i: 1" (2,
+  3…) on each. Content is only hidden once lsa-on is set on <html>, so the
+  page still shows without JavaScript, and on screens only, so a printout
+  has everything.
+*/
+@media screen and (prefers-reduced-motion: no-preference) {
+  .lsa-on .lsa {
+    opacity: 0;
+    translate: 0 var(--space-sm);
+    transition-property: opacity, translate;
+    transition-duration: var(--duration-reveal);
+    transition-timing-function: var(--ease-out);
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+  }
 
-.aos-fade {
-  opacity: 0;
-  transition: opacity var(--transition-long);
-
-  &.active {
+  /* `none`, not 0: a translate left on would hold a containing block over
+     everything inside for good */
+  .lsa-on .lsa.active {
     opacity: 1;
+    translate: none;
+  }
+
+  /* A jump lands on where a part will be once it has risen, not where it
+     waits, so a linked part doesn't end up short of the menu's air */
+  .lsa-on .lsa:not(.active) {
+    --rise: var(--space-sm); /* the same as its translate; parts inside can add it too */
+    scroll-margin-top: var(--rise);
+  }
+
+  .hero-in {
+    animation: rise-in var(--duration-reveal) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * var(--stagger));
+  }
+}
+
+/* Arriving by a page's crossfade, what's already on screen shows at once
+   rather than fading in a second time */
+.vt-arrival .lsa {
+  transition: none;
+}
+
+/*
+  Reveal text: reading guidance for long passages (RevealText.astro). Text
+  waits faint below the reading line, --reveal-line down the screen, and
+  darkens as the line passes over it, left to right along each line, so the
+  eye keeps its place. Tied to the scroll, not a clock: scroll back up and it
+  fades again.
+
+  No word is wrapped on its own, so screen readers read the passage whole.
+  The passage's text sits in one inline span, painted with a gradient from
+  full to faint and clipped to the letters. An inline box's background runs
+  through its lines as if they were laid end to end, so moving the gradient's
+  edge (--reveal-at) from the start of that run to its end sweeps it through
+  the passage in reading order: at the start as the line reaches the
+  passage's top, past the end as it leaves the bottom. Links keep their own
+  color throughout. Browsers without scroll-driven animations (Firefox for
+  now), reduced motion and print show the text as it is.
+*/
+@property --reveal-at {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      view-timeline: --reveal block;
+      view-timeline-inset: var(--reveal-line) calc(100% - var(--reveal-line));
+    }
+
+    /* Longhands: the build would fold a shorthand and the timeline into one
+       `animation`, which browsers don't read yet */
+    .reveal-text {
+      --faint: color-mix(in srgb, currentColor var(--reveal-muted), transparent);
+
+      background-image: linear-gradient(
+        to right,
+        currentColor calc(var(--reveal-at) - var(--reveal-soft)),
+        var(--faint) var(--reveal-at)
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation-name: reveal-text;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --reveal;
+      /* Done a little before the line leaves the passage, so the last words
+         are full even where the page can't scroll quite that far */
+      animation-range: cover 0% cover 90%;
+    }
+
+    .reveal-text a {
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+}
+
+@keyframes reveal-text {
+  from {
+    --reveal-at: 0%;
+  }
+
+  to {
+    --reveal-at: calc(100% + var(--reveal-soft));
   }
 }
 
 /* Reduced motion: no smooth scrolling, fades or slides */
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -266,6 +931,7 @@ button {
   *::before,
   *::after {
     transition-duration: 0s !important;
+    animation-delay: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }

@@ -1,81 +1,151 @@
 ---
+/**
+ * The banner a page opens with: its title over a black and white photo (or the
+ * plain blue), coming to a point at the bottom.
+ */
 export interface Props {
   title: string
-  imageUrl: string
-  isArrow?: boolean
+  /** The photo's address in each format */
+  image?: { avif: string; webp: string }
+  /** The spot in the photo to keep in view, as a CSS position */
+  focus?: string
+  /** A line under the title */
   description?: string
 }
 
-const { title, imageUrl, isArrow, description } = Astro.props
+const { title, image, focus = 'center', description } = Astro.props
+
+// AVIF where the browser takes it, WebP otherwise
+const photo =
+  image &&
+  `--photo: image-set(url(${image.avif}) type('image/avif'), url(${image.webp}) type('image/webp')); --photo-fallback: url(${image.webp}); --photo-focus: ${focus};`
 ---
 
-<div
-  id={title.toLowerCase()}
-  class:list={['divider', { arrow: isArrow }]}
-  style={`background-image: url(${imageUrl});`}
->
-  <div class="scrim"></div>
-  <h2>{title}</h2>
-  {description && <p>{description}</p>}
+<div class="banner surface" style={photo}>
+  {image && <div class="photo" />}
+  <h1 class="title hero-in">{title}</h1>
+  {description && <p class="text-lead hero-in" style="--i: 1">{description}</p>}
 </div>
 
 <style>
-  .divider {
+  .banner {
+    /* The point at the bottom: a fifth of the banner's least height */
+    --point: calc((50vh + var(--nav-height)) / 5);
+
+    /* The least room between the words and the menu above them: less on a
+       short screen, where the banner would otherwise fill it */
+    --air: clamp(var(--space-md), 6vh, var(--space-xl));
+
     position: relative;
     z-index: -1;
-    min-height: 50vh;
-    background-size: cover;
-    background-attachment: fixed;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: var(--color-white);
+    gap: var(--space-sm);
+    min-height: calc(50vh + var(--nav-height));
+
+    /* The words sit in the middle of the photo you can see, which runs from
+       the fixed menu down into the point: half the point counts as room
+       under them. They never go lower than where the point begins, so its
+       sloping edges can't cut a long line. */
+    padding: calc(var(--nav-height) + var(--air)) var(--gutter)
+      max(var(--point) / 2 + var(--air), var(--point));
+    text-align: center;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - var(--point)),
+      50% 100%,
+      0 calc(100% - var(--point))
+    );
   }
 
-  @media only screen and (max-device-width: 1366px) {
-    .divider {
-      background-attachment: scroll;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .divider {
-      background-attachment: scroll;
-    }
-  }
-
-  .arrow {
-    clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
-  }
-
-  .scrim {
+  /* The photo, darkened so the white type reads. The plain blue doesn't need
+     the shade. It starts under the menu, so the photo is cropped to what you
+     can see, and its focus (Lauren) lands in that, at any screen's shape:
+     a focus 20% across the photo sits 20% across the banner. */
+  .photo {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: var(--nav-height) 0 0;
     z-index: -1;
-    width: 100%;
-    height: 100%;
-    background: var(--color-black);
-    opacity: 0.2;
+    background-image: var(--photo-fallback);
+    background-position: var(--photo-focus);
+    background-size: cover;
   }
 
-  h2 {
-    text-shadow: 2px 2px 0 var(--color-black);
-    color: var(--color-white);
+  /* Behind the menu, where it frosts once the page scrolls, the banner is as
+     dark as the shaded photo rather than blue */
+  .banner:has(.photo) {
+    background-color: var(--color-black);
   }
 
+  @supports (background-image: image-set(url('photo.avif') type('image/avif'))) {
+    .photo {
+      background-image: var(--photo);
+    }
+  }
+
+  /* Above it, behind the menu, the photo carries on as its own reflection,
+     the same size so it meets it seamlessly. It shows when the page bounces
+     past the top, or under the frosted menu as the photo trails the scroll,
+     where the banner's black would otherwise show as a band. */
+  .photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    translate: 0 -100%;
+    scale: 1 -1;
+  }
+
+  /* The shade over both */
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: -100% 0 0;
+    background: var(--color-shade-photo);
+  }
+
+  /* Parallax: as the page scrolls up, the photo trails it, moving down by
+     --parallax of every pixel scrolled. The banner starts at the top of the
+     page, so the scroll itself is the timeline, and the photo only ever
+     slides past the banner's bottom, where the point clips it. Browsers
+     without scroll-driven animations, and people who ask for less motion,
+     keep a still photo. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .photo {
+        /* Longhands: the build would fold a shorthand and the timeline into one
+           `animation`, which browsers don't read yet */
+        animation-name: banner-parallax;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+    }
+  }
+
+  @keyframes banner-parallax {
+    to {
+      translate: 0 calc(var(--parallax) * 100vh);
+    }
+  }
+
+  /* Centered, so its lines are kept near one length */
   p {
     max-width: 700px;
-    padding: 1rem;
-    font-size: var(--size-md);
-    text-align: center;
-    text-shadow: 1px 1px 0 var(--color-black);
+    padding-inline: var(--space-sm);
+    text-wrap: balance;
   }
 
-  @media (min-width: 768px) {
-    p {
-      font-size: var(--size-lg);
-    }
+  /* A soft halo lifts the words off a photo. On plain color they don't need one. */
+  .banner:has(.photo) .title {
+    text-shadow: var(--shadow-title);
+  }
+
+  .banner:has(.photo) p {
+    text-shadow: var(--shadow-text);
   }
 </style>

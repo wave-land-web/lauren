@@ -5,32 +5,57 @@ import collegeImage from '../../assets/college.png'
 import teachingImage from '../../assets/teaching.png'
 import graduateSchoolImage from '../../assets/graduate-school.png'
 import postdoctoralImage from '../../assets/postdoctoral.png'
-import currentlyImage from '../../assets/currently.png'
 ---
 
-<section class="about site-section">
-  <div class="categories">
-    <button data-category="childhood" aria-pressed="false">Childhood</button>
-    <button data-category="college" aria-pressed="false">College</button>
-    <button data-category="teaching" aria-pressed="false">Teaching</button>
-    <button data-category="graduate-school" aria-pressed="false">Graduate School</button>
-    <button data-category="postdoctoral" aria-pressed="false">Postdoctoral</button>
-    <button class="active" data-category="currently" aria-pressed="true">Currently</button>
+<section class="about section narrow text-center lsa">
+  <!-- Before the chapters are drawn, so only the open one ever shows. Without
+       JavaScript this never runs, and every chapter is laid out to read. -->
+  <script is:inline>
+    document.currentScript.parentElement.dataset.tabs = ''
+  </script>
+
+  <div class="chapters" role="tablist" aria-label="Chapters">
+    <button class="chip" role="tab" id="tab-childhood" aria-controls="childhood" aria-selected="true">Childhood</button>
+    <button class="chip" role="tab" id="tab-college" aria-controls="college" aria-selected="false" tabindex="-1">College</button>
+    <button class="chip" role="tab" id="tab-teaching" aria-controls="teaching" aria-selected="false" tabindex="-1">Teaching</button>
+    <button class="chip" role="tab" id="tab-graduate-school" aria-controls="graduate-school" aria-selected="false" tabindex="-1">Graduate School</button>
+    <button class="chip" role="tab" id="tab-postdoctoral" aria-controls="postdoctoral" aria-selected="false" tabindex="-1">Postdoctoral</button>
   </div>
 
-  <div class="post" data-category="childhood">
-    <ImageCard title="Childhood" image={childhoodImage} theme="blue" alt="Childhood" />
+  <div
+    class="chapter flow"
+    role="tabpanel"
+    id="childhood"
+    aria-labelledby="tab-childhood"
+    tabindex="-1" data-active
+  >
+    <ImageCard
+      title="Childhood"
+      headingLevel={2}
+      image={childhoodImage}
+      alt="Lauren as a child in a purple dance costume and ballet slippers, one arm raised"
+    />
     <p>
       I began dancing at a young age and also became enamored with counting and pattern making as
       well. I always felt challenged and compelled by questions I explored in dance and STEM spaces
       separately and was encouraged to pursue dance as a hobby and STEM as a career.
     </p>
+    <div class="actions">
+      <button class="button" data-chapter="college">Next: College</button>
+      <a class="button secondary" href="/cv/">View CV</a>
+    </div>
   </div>
-  <div class="post" data-category="college">
+  <div
+    class="chapter flow"
+    role="tabpanel"
+    id="college"
+    aria-labelledby="tab-college"
+    tabindex="-1"
+  >
     <ImageCard
       title="College"
+      headingLevel={2}
       image={collegeImage}
-      theme="blue"
       alt="Lauren dancing during her college years"
     />
     <p>
@@ -39,22 +64,30 @@ import currentlyImage from '../../assets/currently.png'
       choreographed two works. One explored dance as a <a
         href="https://youtu.be/K2VHhsndGBs"
         target="_blank"
-        rel="noopener noreferrer"
-        aria-label="relational form of research">relational form of research</a
+        rel="noopener noreferrer">relational form of research</a
       > and the other explored dance as a medium for <a
         href="https://youtu.be/t5CXe_8BbQE"
         target="_blank"
-        rel="noopener noreferrer"
-        aria-label="mathematical research">mathematical research</a
+        rel="noopener noreferrer">mathematical research</a
       >. This intensive dance environment allowed me to begin to see dance making as a form of
       research in its own right that could also be generative to other disciplines.
     </p>
+    <div class="actions">
+      <button class="button" data-chapter="teaching">Next: Teaching</button>
+      <a class="button secondary" href="/cv/">View CV</a>
+    </div>
   </div>
-  <div class="post" data-category="teaching">
+  <div
+    class="chapter flow"
+    role="tabpanel"
+    id="teaching"
+    aria-labelledby="tab-teaching"
+    tabindex="-1"
+  >
     <ImageCard
       title="Teaching"
+      headingLevel={2}
       image={teachingImage}
-      theme="blue"
       alt="Lauren wearing a GoPro camera during her dissertation research"
     />
     <p>
@@ -64,12 +97,22 @@ import currentlyImage from '../../assets/currently.png'
       how to engage students' full bodies and selves in their learning led me to apply to graduate
       school.
     </p>
+    <div class="actions">
+      <button class="button" data-chapter="graduate-school">Next: Graduate School</button>
+      <a class="button secondary" href="/cv/">View CV</a>
+    </div>
   </div>
-  <div class="post" data-category="graduate-school">
+  <div
+    class="chapter flow"
+    role="tabpanel"
+    id="graduate-school"
+    aria-labelledby="tab-graduate-school"
+    tabindex="-1"
+  >
     <ImageCard
       title="Graduate School"
+      headingLevel={2}
       image={graduateSchoolImage}
-      theme="blue"
       alt="Lauren and her professors at Northwestern University"
     />
     <p>
@@ -80,14 +123,28 @@ import currentlyImage from '../../assets/currently.png'
         href="https://www.proquest.com/docview/2737513077?pq-origsite=gscholar&fromopenview=true"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="My dissertation research focused on choreographic ways of knowing as sites for STEM learning, design, and analysis"
         >My dissertation research focused on choreographic ways of knowing as sites for STEM
         learning, design, and analysis</a
       >.
     </p>
+    <div class="actions">
+      <button class="button" data-chapter="postdoctoral">Next: Postdoctoral</button>
+      <a class="button secondary" href="/cv/">View CV</a>
+    </div>
   </div>
-  <div class="post" data-category="postdoctoral">
-    <ImageCard title="Postdoctoral" image={postdoctoralImage} theme="blue" alt="Postdoctoral" />
+  <div
+    class="chapter flow"
+    role="tabpanel"
+    id="postdoctoral"
+    aria-labelledby="tab-postdoctoral"
+    tabindex="-1"
+  >
+    <ImageCard
+      title="Postdoctoral"
+      headingLevel={2}
+      image={postdoctoralImage}
+      alt="Lauren and three colleagues on either side of a research poster at a conference"
+    />
     <p>
       From 2023-2024 I was a postdoctoral associate at the University of Pennsylvania working with
       Drs. Yasmin Kafai & Danaë Metaxa on an NSF funded ITEST project (2333469) to study what high
@@ -108,123 +165,264 @@ import currentlyImage from '../../assets/currently.png'
       for designing expressive and expansive learning environments, which informs my research
       bringing dance and STEM disciplines together in syncretic ways.
     </p>
+    <div class="actions">
+      <a class="button" href="/#currently">See what I'm doing now</a>
+      <a class="button secondary" href="/cv/">View CV</a>
+    </div>
   </div>
-  <div class="post active" data-category="currently">
-    <ImageCard
-      title="Currently"
-      image={currentlyImage}
-      theme="blue"
-      alt="Lauren and her postdoctoral fellows at NYU"
-    />
-    <p>
-      I am a Visiting Assistant Professor in the Dance Education Doctorate Program at Teachers
-      College, Columbia University. In this role, I advise doctorate students as well as teach
-      courses that support students in narrowing down their dissertation topics (Doctoral Seminar 1)
-      and introduce students to embodied, qualitative methods of research in which students identify
-      a puzzling phenomenon from their experience as artists and dance educators and practice
-      methods of data collection and analysis to begin to disentangle and explain their phenomena
-      (Studio Seminar).
-    </p>
-    <p>
-      I am also a co-PI on the three-year NSF AISL project Choreographing Science <a
-        href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2115773&HistoricalAwards=false"
-        rel="noopener noreferrer"
-        target="_blank">(Award #2115773)</a
-      >. This project extends my previous work into scientific modeling as we are working to bring
-      scientists, middle schoolers, and choreographers together to use choreographic and
-      computational modeling tools to study emergent phenomena from partner scientists' own active
-      lines of research outline the four of us and the poster in between.
-    </p>
-  </div>
-  <button class="site-cta" data-cv>View CV</button>
+
+  <!-- A link to a chapter (/about/#college) opens it here, before the page is
+       first drawn, so Childhood never shows first. The script below does the
+       rest: the address, the scrolling, the keys. -->
+  <script is:inline>
+    {
+      const about = document.currentScript.parentElement
+      const open = about.querySelector(`.chapter[id="${CSS.escape(location.hash.slice(1))}"]`)
+      if (open) {
+        about.querySelectorAll('.chapter').forEach((chapter) => {
+          chapter.toggleAttribute('data-active', chapter === open)
+        })
+        about.querySelectorAll('[role="tab"]').forEach((tab) => {
+          const selected = tab.getAttribute('aria-controls') === open.id
+          tab.setAttribute('aria-selected', `${selected}`)
+          tab.tabIndex = selected ? 0 : -1
+        })
+      }
+    }
+  </script>
 </section>
 
+
+
 <style>
-  .about {
-    max-width: 800px;
-    margin: auto;
-    text-align: center;
+  /* A jump to a chapter stops at the tabs above it (--tabs-above, set by the
+     script), and lands where About will be once it has risen into view
+     (--rise, set only while it waits: see .lsa in global.css) */
+  .chapter {
+    scroll-margin-top: calc(var(--tabs-above, 0px) + var(--rise, 0px));
   }
 
-  .categories {
+  /* Chapter tabs. No tab is ever left on a row by itself: a phone gets two
+     columns with the last tab across both… */
+  .chapters {
     position: relative;
     z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0.5rem;
-    margin-bottom: 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-md);
   }
 
-  @media (min-width: 450px) {
-    .categories {
-      justify-content: center;
+  /* Narrow columns: less padding, so "Graduate School" keeps to one line */
+  .chapters .chip {
+    padding-inline: var(--space-2xs);
+  }
+
+  .chapters .chip:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* …a wider screen balances the rows, and one row takes over as soon as it
+     fits, even past the reading column */
+  @media (min-width: 640px) {
+    .chapters {
+      left: 50%;
+      display: block;
+      width: max-content;
+      max-width: calc(100vw - 2 * var(--gutter));
+      text-wrap: balance;
+      transform: translateX(-50%);
+    }
+
+    .chapters .chip {
+      margin: var(--space-2xs);
+      padding-inline: var(--space-sm);
     }
   }
 
-  .categories button {
-    padding: 0.5rem 1rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    border-radius: 0.5rem;
-    color: var(--color-black);
-    background-color: var(--color-grey);
-    font-weight: 600;
-    border: none;
-    transition: all var(--transition-normal);
-    cursor: pointer;
+  .chapter .actions {
+    margin-top: var(--space-xl);
   }
 
-  .categories button:hover {
-    background-color: var(--color-grey-dark);
+  /* One chapter at a time */
+  .about[data-tabs] .chapter:not([data-active]) {
+    display: none;
   }
 
-  .categories button.active {
-    color: var(--color-white);
-    background-color: var(--color-light-pink);
-    box-shadow: var(--box-shadow-normal);
+  /* Opening one: the card holds still while the photos fade from one to the
+     other, the title changes over, and the words slide up into place. Only
+     when the reader opens it, so nothing moves as the page loads. */
+  @media (prefers-reduced-motion: no-preference) {
+    .about[data-opened] .chapter[data-active] :global(.image-card img) {
+      animation: fade-in var(--duration-reveal) var(--ease-out);
+    }
+
+    .about[data-opened] .chapter[data-active] :global(.image-card-title) {
+      animation: fade-in var(--transition);
+    }
+
+    .about[data-opened] .chapter[data-active] p,
+    .about[data-opened] .chapter[data-active] .actions {
+      animation: rise-in var(--duration-reveal) var(--ease-out) both;
+      animation-delay: var(--stagger);
+    }
+
+    .about[data-opened] .chapter[data-active] .actions {
+      animation-delay: calc(2 * var(--stagger));
+    }
   }
 
-  .post {
-    visibility: hidden;
-    height: 0;
-    opacity: 0;
-    transition: opacity var(--transition-normal);
+  /* The last chapter's photo, laid over the new one as it fades out */
+  .about[data-opened] .chapter[data-active] :global(.image-card img.leaving) {
+    animation: fade-out var(--duration-reveal) var(--ease-out) forwards;
   }
 
-  .post.active {
-    visibility: visible;
-    height: auto;
-    opacity: 1;
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
   }
 
-  .post p {
-    margin-bottom: 1rem;
+  /* The chapter is focused when "Next" opens it, to carry on reading from its
+     top. Only the script can focus it (tabindex -1), so no ring is lost. */
+  .chapter:focus {
+    outline: none;
   }
 
-  .post p:last-child {
-    margin-bottom: 2rem;
+  /* Without JavaScript: no tabs, every chapter in a row */
+  .about:not([data-tabs]) .chapters,
+  .about:not([data-tabs]) .chapter button {
+    display: none;
+  }
+
+  .about:not([data-tabs]) .chapter:not(:last-child) {
+    margin-bottom: var(--space-xl);
   }
 </style>
 
 <script>
-  const categories = document.querySelectorAll('.categories button')
-  const posts = document.querySelectorAll('.post')
+  const tabList = document.querySelector<HTMLElement>('.chapters')
+  const tabs = [...document.querySelectorAll<HTMLElement>('.chapters [role="tab"]')]
+  const chapters = [...document.querySelectorAll<HTMLElement>('.chapter')]
 
-  categories.forEach((category) => {
-    category.addEventListener('click', () => {
-      const categoryName = category.getAttribute('data-category')
-      const activePost = document.querySelector(`.post[data-category="${categoryName}"]`)
+  // Open one chapter. The address keeps up, so a chapter can be linked to.
+  function openChapter(id: string) {
+    const chapter = chapters.find((chapter) => chapter.id === id)
+    if (!chapter) return
+    const last = chapters.find((chapter) => chapter.hasAttribute('data-active'))
 
-      categories.forEach((category) => {
-        category.classList.remove('active')
-        category.setAttribute('aria-pressed', 'false')
-      })
-      posts.forEach((post) => post.classList.remove('active'))
+    tabs.forEach((tab) => {
+      const selected = tab.getAttribute('aria-controls') === id
+      tab.setAttribute('aria-selected', `${selected}`)
+      tab.tabIndex = selected ? 0 : -1
+    })
+    chapters.forEach((chapter) => chapter.toggleAttribute('data-active', chapter.id === id))
+    fadeFrom(last, chapter)
+    history.replaceState(null, '', `#${id}`)
 
-      category.classList.add('active')
-      category.setAttribute('aria-pressed', 'true')
-      activePost?.classList.add('active')
+    // Scrolling to a chapter stops at the tabs above it, whether this script
+    // does the scrolling or the browser does, following a link to the chapter
+    // (plus About's rise while it waits to reveal, see .chapter's styles)
+    const tabsAbove = chapter.getBoundingClientRect().top - tabList!.getBoundingClientRect().top
+    chapter.style.setProperty('--tabs-above', `${tabsAbove}px`)
+
+    return chapter
+  }
+
+  // Scrolling to a chapter shows About straight away in its place, rather
+  // than rising into view (.lsa) after the scroll has measured where it was
+  function bringUp(chapter: HTMLElement | undefined) {
+    if (!chapter) return
+    about.classList.add('active')
+    about.getAnimations?.().forEach((animation) => animation.finish())
+    chapter.scrollIntoView()
+  }
+
+  // From the reader's first opening on, chapters arrive with their motion
+  const about = document.querySelector<HTMLElement>('.about')!
+  const opened = () => (about.dataset.opened = '')
+
+  // The photos fade from one to the other: a copy of the last one, already
+  // loaded, lies over the new one on its card and fades out as that fades in.
+  // The cards are the same size in the same place, so the copy sits where the
+  // last photo was.
+  function fadeFrom(last: HTMLElement | undefined, next: HTMLElement) {
+    about.querySelectorAll('img.leaving').forEach((copy) => copy.remove())
+    const photo = last?.querySelector('img')
+    const card = next.querySelector('.image-card')
+    if (!photo?.currentSrc || !card || last === next || !about.hasAttribute('data-opened')) return
+
+    const copy = photo.cloneNode() as HTMLImageElement
+    copy.removeAttribute('srcset')
+    copy.removeAttribute('sizes')
+    copy.src = photo.currentSrc
+    copy.alt = ''
+    copy.classList.add('leaving')
+    card.append(copy)
+
+    // Gone when it has faded, or straight away if nothing fades it
+    const fade = copy.getAnimations()[0]
+    if (fade) fade.finished.then(() => copy.remove(), () => copy.remove())
+    else copy.remove()
+  }
+
+  tabs.forEach((tab, index) => {
+    // A tab brings its chapter up under the tabs, as a link to it would
+    tab.addEventListener('click', () => {
+      opened()
+      bringUp(openChapter(tab.getAttribute('aria-controls')!))
+    })
+
+    // Arrow keys move along the tabs, as tabs do everywhere else
+    tab.addEventListener('keydown', (event) => {
+      const moves: Record<string, number> = {
+        ArrowRight: index + 1,
+        ArrowLeft: index - 1,
+        Home: 0,
+        End: tabs.length - 1,
+      }
+      // With a modifier held they're the browser's own shortcuts (Back, say)
+      const modified = event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+      if (!(event.key in moves) || modified) return
+
+      event.preventDefault()
+      const next = tabs[(moves[event.key] + tabs.length) % tabs.length]
+      next.focus()
+      next.click()
     })
   })
+
+  // "Next" at the foot of a chapter opens the following one from its top
+  document.querySelectorAll<HTMLElement>('.chapter [data-chapter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      opened()
+      const chapter = openChapter(button.dataset.chapter!)
+      bringUp(chapter)
+      chapter?.focus({ preventScroll: true })
+    })
+  })
+
+  // A link to a chapter (/about/#college) opens it, on arrival or while here
+  function openChapterInAddress({ scroll = true } = {}) {
+    const chapter = openChapter(location.hash.slice(1))
+    if (scroll) bringUp(chapter)
+  }
+
+  // Arriving by reload or by Back, the browser puts the reader where they
+  // were on the page: the chapter opens, and the scrolling is left to it
+  const [arrival] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  const returning = arrival?.type === 'reload' || arrival?.type === 'back_forward'
+
+  openChapterInAddress({ scroll: !returning })
+  window.addEventListener('hashchange', () => {
+    opened()
+    openChapterInAddress()
+  })
+
+  // The other chapters' photos load once the page has, so each is there to
+  // stand up the moment its chapter opens, rather than arriving after it
+  const warm = () =>
+    document.querySelectorAll<HTMLImageElement>('.chapter img').forEach((img) => (img.loading = 'eager'))
+  if (document.readyState === 'complete') warm()
+  else window.addEventListener('load', warm, { once: true })
 </script>

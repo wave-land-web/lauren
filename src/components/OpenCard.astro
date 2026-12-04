@@ -1,0 +1,127 @@
+---
+/**
+ * A card that opens something: a page when it has an href, otherwise whatever
+ * the page's script does with a click. The pages on Home and the projects on
+ * Research are both this card.
+ *
+ * Its title is the link or button, stretched over the whole card. Three
+ * states: at rest, black under the pointer, black with a ring under the
+ * keyboard.
+ */
+import type { HTMLAttributes, SvgComponent } from 'astro/types'
+import ArrowRight from '../icons/phosphor/arrow-right.svg'
+
+export interface Props extends HTMLAttributes<'div'> {
+  title: string
+  description: string
+  /** The page it opens. Without one, the title is a button. */
+  href?: string
+  /** An icon from src/icons, shown above the title */
+  icon?: SvgComponent
+}
+
+const { title, description, href, icon: Icon, class: className, ...attributes } = Astro.props
+const Target = href ? 'a' : 'button'
+---
+
+<div class:list={['open-card card', className]} {...attributes}>
+  {Icon && <Icon aria-hidden="true" class="icon" />}
+  <h3><Target class="target" href={href}>{title}</Target></h3>
+  <p>{description}</p>
+  <span class="icon-button" aria-hidden="true"><ArrowRight /></span>
+</div>
+
+<style>
+  /* Icon, title, then the description with the arrow in the bottom corner,
+     however tall the card is stretched */
+  .open-card {
+    position: relative;
+    display: grid;
+    grid-template:
+      'icon icon' auto
+      'title title' auto
+      'text arrow' 1fr
+      / 1fr auto;
+    column-gap: var(--space-sm);
+    height: 100%;
+    transition:
+      color var(--transition),
+      background-color var(--transition);
+  }
+
+  .icon {
+    grid-area: icon;
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+    margin-bottom: var(--space-sm);
+  }
+
+  h3 {
+    grid-area: title;
+    margin-bottom: var(--space-xs);
+  }
+
+  p {
+    grid-area: text;
+  }
+
+  .icon-button {
+    grid-area: arrow;
+    align-self: end;
+    transition: transform var(--transition);
+  }
+
+  /* The title looks like a title whether it's a link or a button, and takes
+     the card's color as it changes. (A color transition of its own would lag
+     a beat behind the card's and flicker.) */
+  .target {
+    padding: 0;
+    color: inherit;
+    text-align: start;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    transition: none;
+  }
+
+  /* It covers the whole card */
+  .target::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+  }
+
+  /* Under the pointer or the keyboard: black, and the arrow moves the way
+     you're going. The pointer only where there is one: on a phone a tap would
+     leave the card black. */
+  .open-card:has(:focus-visible) {
+    color: var(--color-white);
+    background-color: var(--color-black);
+  }
+
+  .open-card:has(:focus-visible) .icon-button {
+    transform: translateX(var(--space-2xs));
+  }
+
+  @media (hover: hover) {
+    .open-card:hover {
+      color: var(--color-white);
+      background-color: var(--color-black);
+    }
+
+    .open-card:hover .icon-button {
+      transform: translateX(var(--space-2xs));
+    }
+  }
+
+  /* Keyboard focus rings the card, not the title inside it */
+  .target:focus-visible {
+    outline: none;
+  }
+
+  .open-card:has(:focus-visible) {
+    outline: var(--focus-ring) solid var(--color-black);
+    outline-offset: var(--focus-ring);
+  }
+</style>

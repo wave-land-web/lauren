@@ -1,8 +1,12 @@
-<section class="commitments site-section">
-  <div class="content">
-    <h3>Over the past few decades...</h3>
-    <div class="content-body">
-      <p>
+---
+import RevealText from '../RevealText.astro'
+---
+
+<section class="commitments section narrow">
+  <div class="content lsa">
+    <h2 class="text-heading text-center">Over the past few decades...</h2>
+    <div class="content-body surface purple flow">
+      <RevealText>
         The field of the Learning Sciences has experienced generational shifts, from regarding
         conceptualizations of learning as an individual phenomenon to recognizing learning as a
         process mediated by dynamic histories, cultures, and social relations. Researchers are now
@@ -15,23 +19,23 @@
         and imagining and building humanizing worlds. Thus in this statement I articulate my
         commitments to engage identities as opportunities for praxis, privilege artistic ways of
         knowing, and foster collectivity and care.
-      </p>
+      </RevealText>
     </div>
   </div>
 
-  <div class="content">
-    <h3>Engaging Identities as Opportunities for Praxis</h3>
-    <div class="content-body">
-      <p>
+  <div class="content lsa">
+    <h2 class="text-heading text-center">Engaging Identities as Opportunities for Praxis</h2>
+    <div class="content-body surface purple flow">
+      <RevealText>
         As a sociocultural theorist of learning, I am acutely aware of the ways (felt and perceived)
-        identities shape how we see, understand, and engage in the world. My multifacated identities
-        as a white, straight, cis-genedered, able-bodied, Jewish, female (to name a few) influence
+        identities shape how we see, understand, and engage in the world. My multifaceted identities
+        as a white, straight, cis-gendered, able-bodied, Jewish, female (to name a few) influence
         not only how I approach research, teaching, and service, but also how my actions are
         received by others as either reproducing or challenging harmful social hierarchies. Thus, I
         intentionally create opportunities to interrogate and learn from collaborators', students,
         and my own subjective positionalities to create more dignifying worlds.
-      </p>
-      <p>
+      </RevealText>
+      <RevealText>
         For example, in my second writing sample my colleagues and I use an analytic lens that
         combines prolepsis and telos to help bring into focus how educators' ideologies of race,
         class, and gender influence what experiences from the past they draw on, which shapes their
@@ -53,8 +57,8 @@
         for others' participation), has been shaped by my whiteness. Thus, it is important to
         continually reflect and question what I read as productive, good, and desirable to make
         visible how white supremacy influences their social construction.
-      </p>
-      <p>
+      </RevealText>
+      <RevealText>
         Additionally, I have taken up the practice of continuously returning to data with others to
         illuminate norms and social dynamics that are obscured by my own positionality. When
         co-analyzing data with dancer collaborators, we recognized an interaction with four young
@@ -63,21 +67,21 @@
         dynamics in the movement space (boys in closer proximity to the teacher than girls) we then
         realized that these boys often stayed out of the teacher's line of sight. This nuance was
         salient to us as a group including one black male queer dance artist and one white female
-        queer dance artist, because marganilized students (especially students of color) often
+        queer dance artist, because marginalized students (especially students of color) often
         protect themselves from harmful stereotypes by participating in educational spaces at the
         periphery. We then understood the teacher's invitation to participate as a move that allowed
         these boys to contribute movements on their own terms. By centering an intersectional
         framework of race and gender, we saw the complexities young students of color navigated in
         our own design and the impactful ways this teacher helped steer this interaction towards a
         meaningful, empowering learning experience (manuscript in preparation).
-      </p>
+      </RevealText>
     </div>
   </div>
 
-  <div class="content">
-    <h3>Privileging Artistic Ways of Knowing</h3>
-    <div class="content-body">
-      <p>
+  <div class="content lsa">
+    <h2 class="text-heading text-center">Privileging Artistic Ways of Knowing</h2>
+    <div class="content-body surface purple flow">
+      <RevealText>
         My history and identity as a dance artist informs my political commitment to positioning
         dance as a form of research and dancers as collaborative research partners. Dance has too
         often been cast as an artistic and physical pursuit separate from the superior, thinking
@@ -98,14 +102,14 @@
         female stereotypes. Grounding this discussion in art pushed the group's ideas to include
         embodiment and movement as communicating sociopolitical discourses. I am excited to expand
         this pedagogical practice by including works of art as texts in my syllabi in the future.
-      </p>
+      </RevealText>
     </div>
   </div>
 
-  <div class="content">
-    <h3>Fostering Collectivity & Care</h3>
-    <div class="content-body">
-      <p>
+  <div class="content lsa">
+    <h2 class="text-heading text-center">Fostering Collectivity & Care</h2>
+    <div class="content-body surface purple flow">
+      <RevealText>
         In centering choreographic inquiry processes such as the practice of “physical research”
         that the dancers I collaborate with engage in (Vogelstein, ISLS, 2021), I also center
         collective practices in my research. For example, my dance collaborators and I have been
@@ -115,8 +119,8 @@
         environments where what counts as learning can often center hyper-individualism, normative
         and simplified views of correct thinking, and competitiveness. Such STEM environments
         typically ignore potential resources and cultural assets for creative production.
-      </p>
-      <p>
+      </RevealText>
+      <RevealText>
         Leveraging collectivity and fostering care in STEM learning environments is a central
         commitment in my research, mentorship and service. In mentoring Learning & Design master's
         students in their capstone projects, I started each year by meeting as a group to
@@ -135,48 +139,26 @@
         and beyond what is expected. She is intentionally present to celebrate our successes or
         grieve our losses. She is a powerful uniting force, and the DSA would not be what it is
         without her.”
-      </p>
+      </RevealText>
     </div>
   </div>
 </section>
 
 <style>
-  .content {
-    max-width: 800px;
-    margin: 0 auto 4rem;
+  /* Each commitment: a heading over a purple block */
+  .content:not(:last-child) {
+    margin-bottom: var(--space-xl);
   }
 
-  @media (min-width: 768px) {
-    .content {
-      margin-bottom: 8rem;
-    }
+  .content h2 {
+    padding: 0 var(--space-sm) var(--space-md);
   }
 
-  .content h3 {
-    padding: 2rem;
-    font-size: var(--size-lg);
-    text-align: center;
-  }
-
-  .content p {
-    font-size: var(--size-md);
-    text-align: center;
-  }
-
-  @media (min-width: 768px) {
-    .content p {
-      text-align: left;
-    }
-  }
-
-  .content p:not(:last-child) {
-    margin-bottom: 2rem;
-  }
-
+  /* Long passages: a full line between paragraphs */
   .content-body {
-    padding: 2rem;
-    color: var(--color-white);
-    background-color: var(--color-purple);
-    border-radius: 1.25rem;
+    --flow: var(--space-lg);
+
+    padding: var(--space-card);
+    border-radius: var(--radius-card);
   }
 </style>

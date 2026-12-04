@@ -1,0 +1,188 @@
+---
+import PageLayout from '../layouts/PageLayout.astro'
+import { email, scholar } from '../site'
+
+const pdf = '/files/lauren-vogelstein-cv.pdf'
+---
+
+<PageLayout href="/cv/">
+  <section class="cv section narrow">
+    <p class="intro text-lead text-center">
+      I study how embodied theories of learning, informed by the expressive and artistic practices
+      of dancers and choreographers, can reframe what is learned in STEM environments, how it can be
+      learned collectively, and who is involved in expanding the pedagogical implications of this
+      work. In other words, I study how people learn from an embodied and interactionist perspective
+      in order to better design expansive STEM learning environments for students.
+    </p>
+    <div class="actions download">
+      <a class="button" href={pdf}>Full CV (PDF)</a>
+    </div>
+
+    <div class="card lsa">
+      <h2 class="text-heading">Current Position</h2>
+      <div class="entry">
+        <div class="space-between">
+          <h3>Teachers College, Columbia University</h3>
+          <p>2025-Present</p>
+        </div>
+        <p>Assistant Professor of Technology, Media, &amp; Learning</p>
+      </div>
+    </div>
+
+    <div class="card lsa">
+      <h2 class="text-heading">Previous Positions</h2>
+      <div class="entry">
+        <div class="space-between">
+          <h3>Teachers College, Columbia University</h3>
+          <p>2024-2025</p>
+        </div>
+        <p>Visiting Assistant Professor of Dance Education</p>
+        <p>
+          Affiliated Researcher Arnhold Institute for Dance Education Research, Policy, &amp;
+          Leadership
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="space-between">
+          <h3>University of Pennsylvania</h3>
+          <p>2023-2024</p>
+        </div>
+        <p>Postdoctoral Associate</p>
+        <div class="space-between">
+          <p>
+            Engaging High School Youth in Algorithmic Justice Through Audits of Designed and
+            Everyday Machine Learning Applications
+          </p>
+          <p>NSF Funded Grant</p>
+        </div>
+        <p>
+          PIs Yasmin Kafai (University of Pennsylvania) &amp; Danaë Metaxa (University of
+          Pennsylvania)
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="space-between">
+          <h3>New York University</h3>
+          <p>2022-2023</p>
+        </div>
+        <p>Postdoctoral Associate</p>
+        <div class="space-between">
+          <p>Participating in Literacies &amp; Computer Science (PiLa-CS)</p>
+          <p>NSF Funded Grant</p>
+        </div>
+        <div class="space-between">
+          <p>Equity Centered Learning Environments Collaborative</p>
+          <p>Lucas Foundation Funded Initiative</p>
+        </div>
+        <p>
+          PIs Christopher Hoadley (SUNY Buffalo), Jasmine Ma (NYU), &amp; Laura Ascenzi-Moreno
+          (Brooklyn College)
+        </p>
+      </div>
+    </div>
+
+    <div class="card lsa">
+      <h2 class="text-heading">Education</h2>
+      <div class="entry">
+        <div class="space-between">
+          <h3>Vanderbilt University</h3>
+          <p>2022</p>
+        </div>
+        <p>PhD Learning and Design</p>
+        <p>
+          Dissertation: Choreographic ways of knowing as generative sites for STEM learning, design,
+          and analysis
+        </p>
+        <p>
+          Committee: Dr. Rogers Hall (co-chair), Dr. Corey Brady (co-chair), Dr. Noel Enyedy, &amp;
+          Dr. Dionne Champion
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="space-between">
+          <h3>Northwestern University</h3>
+          <p>2016</p>
+        </div>
+        <p>MA Learning Sciences</p>
+        <p>
+          Thesis: Lucy the Chipmunk Defender: Embodied learning on the elementary school playground
+        </p>
+        <p>Advisor: Dr. Reed Stevens</p>
+      </div>
+
+      <div class="entry">
+        <div class="space-between">
+          <h3>Fordham University/The Alvin Ailey School</h3>
+          <p>2013</p>
+        </div>
+        <p>BS Mathematics</p>
+        <p>BFA Dance, Concentration: Choreography</p>
+      </div>
+    </div>
+
+    <div class="contact lsa">
+      <h2>Get in touch</h2>
+      <div class="actions">
+        <a class="button" href={`mailto:${email}`}>Email me</a>
+        <a class="button secondary" href={scholar} target="_blank" rel="noopener noreferrer"
+          >Google Scholar</a
+        >
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .intro {
+    margin-bottom: var(--space-lg);
+  }
+
+  .download {
+    margin-bottom: var(--space-xl);
+  }
+
+  .card {
+    display: grid;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+  }
+
+  .entry {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  /* A place's name: bold, at the size of the text around it */
+  .entry h3 {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  /* Name and date: date under the name on a phone, beside it when there's room */
+  .space-between {
+    display: grid;
+    gap: 0 var(--space-sm);
+  }
+
+  @media (min-width: 640px) {
+    .space-between {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .space-between > :last-child {
+      text-align: end;
+    }
+  }
+
+  .contact {
+    margin-top: var(--space-xl);
+    text-align: center;
+  }
+
+  .contact h2 {
+    margin-bottom: var(--space-lg);
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+import { Picture } from 'astro:assets'
+import logo from '../../assets/reset-lab-logo.jpg'
+import { photo } from '../../photo'
+import { email } from '../../site'
+import Block from '../Block.astro'
+---
+
+<section class="lab section narrow">
+  <div class="part logo surface deep">
+    {/* The largest thing in view as the page opens, so it loads first. Drawn
+        inside the card's padding, so a little under the column's width. */}
+    <Picture
+      src={logo}
+      {...photo}
+      widths={[400, 800, 1200, 1600]}
+      sizes="(min-width: 832px) 736px, (min-width: 640px) calc(100vw - 6rem), calc(90vw - 2rem)"
+      alt="RESET: Researching Embodied Social Ensemble Technologies Lab"
+      priority
+    />
+  </div>
+
+  <div class="part lsa">
+    <h2 class="text-heading text-center">Goals</h2>
+    <p class="to-come">To come from Lauren: a short summary of the lab's goals.</p>
+  </div>
+
+  <div class="part lsa">
+    <h2 class="text-heading text-center">2026-2027</h2>
+    <p class="to-come">To come from Lauren: what the lab is doing this year.</p>
+  </div>
+
+  <div class="part lsa">
+    <h2 class="text-heading text-center">Students</h2>
+    <p class="to-come">To come from Lauren: a photo and a short bio for each student in the lab.</p>
+  </div>
+
+  <div class="part lsa" id="prospective-students">
+    <Block title="Prospective doctoral students" color="blue" headingLevel={2}>
+      <p>
+        I am currently looking for doctoral students in the Technology, Media, and Learning program
+        at Teachers College.
+      </p>
+      <p class="to-come">To come from Lauren: what prospective doctoral students should know.</p>
+      <a slot="actions" class="button secondary small" href={`mailto:${email}`}>Email me</a>
+    </Block>
+  </div>
+</section>
+
+<style>
+  .part:not(:last-child) {
+    margin-bottom: var(--space-xl);
+  }
+
+  /* Headings as on Commitments: centered over what they introduce */
+  .part > h2 {
+    padding: 0 var(--space-sm) var(--space-md);
+  }
+
+  /* The logo's own blue, carried out to the edges of a card */
+  .logo {
+    padding: var(--space-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+  }
+
+  .logo img {
+    width: 100%;
+  }
+
+  /* Stands in for content that hasn't arrived. Remove with the last one. */
+  .to-come {
+    padding: var(--space-card);
+    text-align: center;
+    color: var(--color-grey-text);
+    background-color: var(--color-grey);
+    border-radius: var(--radius-card);
+  }
+</style>

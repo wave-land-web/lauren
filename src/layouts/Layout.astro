@@ -1,16 +1,20 @@
 ---
-import CV from '../components/CV.astro'
+import cooperBold from '../assets/fonts/CooperBT-Bold.woff2?url'
+import cooperLight from '../assets/fonts/CooperBT-Light.woff2?url'
 import Footer from '../components/sections/Footer.astro'
 import '../styles/global.css'
 
 export interface Props {
   title: string
   description: string
+  /** Keeps the page out of search results, for a page that isn't one (the 404) */
+  noindex?: boolean
 }
 
-const { title, description } = Astro.props
+const { title, description, noindex = false } = Astro.props
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
-const socialImageURL = new URL('/og.png', canonicalURL)
+const socialImageURL = new URL('/og.jpg', Astro.site)
+const socialImageAlt = 'Lauren Vogelstein dancing outdoors, laughing, one arm raised'
 ---
 
 <!doctype html>
@@ -19,42 +23,84 @@ const socialImageURL = new URL('/og.png', canonicalURL)
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
 
+    {/* Scroll reveals (.lsa in global.css), the same as wavelandweb.com's. In
+        the head, so it runs before the first frame. Content is hidden only
+        once this runs (lsa-on), so the page shows without JavaScript. Arriving
+        by a page's crossfade, reveals already on screen show at once, so they
+        don't fade in a second time after it. Then each reveals once, as its
+        top passes 90% of the screen, however tall it is. */}
+    <script is:inline>
+      document.documentElement.classList.add('lsa-on')
+
+      function revealOnScreen() {
+        document.querySelectorAll('.lsa').forEach((el) => {
+          if (el.getBoundingClientRect().top < innerHeight) el.classList.add('active')
+        })
+      }
+
+      window.addEventListener('pagereveal', (event) => {
+        if (!event.viewTransition) return
+        const root = document.documentElement
+        root.classList.add('vt-arrival')
+        revealOnScreen()
+        // Not before the page has been read to the end and its reveals on
+        // screen shown, however long the crossfade took
+        const done = () => requestAnimationFrame(() => root.classList.remove('vt-arrival'))
+        event.viewTransition.finished.finally(() => {
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', done)
+          else done()
+        })
+      })
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const elements = document.querySelectorAll('.lsa')
+        if (document.documentElement.classList.contains('vt-arrival')) revealOnScreen()
+
+        if (!('IntersectionObserver' in window)) {
+          elements.forEach((el) => el.classList.add('active'))
+          return
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return
+              entry.target.classList.add('active')
+              observer.unobserve(entry.target)
+            })
+          },
+          { rootMargin: '0px 0px -10% 0px' },
+        )
+        elements.forEach((el) => observer.observe(el))
+      })
+    </script>
+
     <!-- SEO -->
     <title>{title}</title>
-    <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta
-      name="keywords"
-      content="Lauren Vogelstein, PhD, Postdoctoral Associate, STEM, STEAM, Science, Technology, Engineering, Art, Math, Education, New York University, Vanderbilt University"
-    />
     <meta name="generator" content={Astro.generator} />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <!-- Facebook -->
-    <meta property="og:url" content={canonicalURL} />
+    <!-- Link previews (Open Graph, which X, LinkedIn, Slack and iMessage all read) -->
+    <meta property="og:site_name" content="Lauren Vogelstein" />
+    <meta property="og:locale" content="en_US" />
+    {!noindex && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImageURL} />
-
-    <!-- Twitter -->
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="612" />
+    <meta property="og:image:alt" content={socialImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:domain" content="laurenvogelstein.com" />
-    <meta name="twitter:url" content={canonicalURL} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={socialImageURL} />
 
-    <!-- Preload Fonts -->
-    <link rel="preload" href="/fonts/CooperBT-Bold.woff2" as="font" type="font/woff2" crossorigin />
-    <link
-      rel="preload"
-      href="/fonts/CooperBT-Light.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <!-- Preload fonts: both weights are on screen as every page opens -->
+    <link rel="preload" href={cooperBold} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={cooperLight} as="font" type="font/woff2" crossorigin />
+
+    <!-- What a page adds: its banner photo to load first, structured data -->
+    <slot name="head" />
 
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -64,7 +110,6 @@ const socialImageURL = new URL('/og.png', canonicalURL)
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
-    <CV />
     <slot />
     <Footer />
   </body>
