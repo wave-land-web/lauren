@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets'
 import logo from '../../assets/reset-lab-logo.jpg'
+import { photo } from '../../photo'
 import { email } from '../../site'
 import Block from '../Block.astro'
 ---
@@ -11,8 +12,7 @@ import Block from '../Block.astro'
         inside the card's padding, so a little under the column's width. */}
     <Picture
       src={logo}
-      formats={['avif']}
-      fallbackFormat="webp"
+      {...photo}
       widths={[400, 800, 1200, 1600]}
       sizes="(min-width: 832px) 736px, (min-width: 640px) calc(100vw - 6rem), calc(90vw - 2rem)"
       alt="RESET: Researching Embodied Social Ensemble Technologies Lab"

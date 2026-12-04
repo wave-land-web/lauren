@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets'
 import currentlyImage from '../../assets/currently.jpg'
+import { photo } from '../../photo'
 import Block from '../Block.astro'
 ---
 
@@ -9,9 +10,8 @@ import Block from '../Block.astro'
   <div class="intro lsa">
     <Picture
       src={currentlyImage}
-      formats={['avif']}
-      fallbackFormat="webp"
-      widths={[400, 800, 1200, 1600]}
+      {...photo}
+      widths={[400, 800, 1200, 1600, 2000]}
       sizes="(min-width: 1232px) 663px, (min-width: 1024px) calc((100vw - 6rem) * 7 / 12), calc(100vw - 2rem)"
       alt="A large group of people standing close together and smiling in a seminar room, in front of a projector screen"
     />

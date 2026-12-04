@@ -8,6 +8,7 @@
 import { Picture } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
 import Play from '../icons/phosphor/play.svg'
+import { photo } from '../photo'
 
 /** One or the other */
 type Source =
@@ -48,8 +49,7 @@ const player = video.vimeo
         wide. The largest size is as big as the stills come. */}
     <Picture
       src={poster}
-      formats={['avif']}
-      fallbackFormat="webp"
+      {...photo}
       widths={[400, 640, 960, 1280]}
       sizes="(min-width: 1232px) 584px, (min-width: 768px) calc(50vw - 2rem), calc(100vw - 2rem)"
       alt=""

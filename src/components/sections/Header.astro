@@ -1,8 +1,9 @@
 ---
-import { Picture } from 'astro:assets'
+import { Image, Picture } from 'astro:assets'
 import Navigation from './Navigation.astro'
 import curvedName from '../../assets/curved-name.svg'
 import headshot from '../../assets/headshot.png'
+import { photo } from '../../photo'
 import RotatingTitles from '../animations/RotatingTitles.astro'
 ---
 
@@ -10,18 +11,12 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
   <Navigation />
   <div id="content" class="content">
     <div class="signature">
-      <Picture
-        src={curvedName}
-        formats={['svg']}
-        alt="Lauren Vogelstein, PhD"
-        loading="eager"
-        class="image-one"
-      />
+      {/* An SVG is served as it is, so a plain image, with no formats to choose from */}
+      <Image src={curvedName} alt="Lauren Vogelstein, PhD" loading="eager" class="image-one" />
       {/* The largest thing on screen as Home opens, so it loads first */}
       <Picture
         src={headshot}
-        formats={['avif']}
-        fallbackFormat="webp"
+        {...photo}
         widths={[300, headshot.width]}
         sizes="(max-height: 700px) 39vh, 300px"
         alt="Lauren Vogelstein Headshot"
@@ -94,9 +89,9 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
     height: 100svh;
   }
 
+  /* The name: a little under its own size, or nine tenths of a narrow phone */
   .signature .image-one {
-    width: 90%;
-    max-width: 450px;
+    width: min(90%, 392px);
   }
 
   .signature .image-two {
@@ -104,9 +99,12 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
   }
 
   @media (max-height: 700px) {
-    .signature .image-one,
     .signature .image-two {
       max-width: 39vh;
+    }
+
+    .signature .image-one {
+      max-width: calc(0.9 * 39vh);
     }
   }
 

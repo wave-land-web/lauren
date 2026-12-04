@@ -5,6 +5,7 @@
  * points down into it.
  */
 import { Picture } from 'astro:assets'
+import { photo } from '../photo'
 import type { SitePage } from '../site'
 
 export interface Props {
@@ -30,8 +31,7 @@ const { next } = Astro.props
       <div class="photo">
         <Picture
           src={next.image}
-          formats={['avif']}
-          fallbackFormat="webp"
+          {...photo}
           widths={[960, 1440, next.image.width]}
           sizes="(prefers-reduced-motion: reduce) max(100vw, 600px), (max-width: 639px) calc(600px + 40vh), max(100vw, calc(1000px + 60vh))"
           alt=""
