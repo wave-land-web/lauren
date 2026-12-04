@@ -43,7 +43,13 @@ const socialImageAlt = 'Lauren Vogelstein dancing outdoors, laughing, one arm ra
         const root = document.documentElement
         root.classList.add('vt-arrival')
         revealOnScreen()
-        event.viewTransition.finished.finally(() => root.classList.remove('vt-arrival'))
+        // Not before the page has been read to the end and its reveals on
+        // screen shown, however long the crossfade took
+        const done = () => requestAnimationFrame(() => root.classList.remove('vt-arrival'))
+        event.viewTransition.finished.finally(() => {
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', done)
+          else done()
+        })
       })
 
       document.addEventListener('DOMContentLoaded', () => {

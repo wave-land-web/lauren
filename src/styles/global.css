@@ -598,9 +598,10 @@ a:hover {
   Reveal a whole section or card, not single paragraphs, and never the largest
   thing on screen as a page opens. To stagger a row, set style="--i: 1" (2,
   3…) on each. Content is only hidden once lsa-on is set on <html>, so the
-  page still shows without JavaScript.
+  page still shows without JavaScript, and on screens only, so a printout
+  has everything.
 */
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .lsa-on .lsa {
     opacity: 0;
     translate: 0 var(--space-sm);
