@@ -971,17 +971,46 @@ for (const project of projectData) {
   const dialog = document.querySelector('.project-dialog')
   const details = document.querySelector('.project-details')
 
-  // A filter shows the projects of its type
-  filters.forEach((filter) => {
-    filter.addEventListener('click', () => {
-      const type = filter.dataset.type
+  // A filter shows the projects of its type and brings them up under the
+  // Projects heading, as About's tabs bring up their chapter. The address
+  // keeps up (/research/#current), so a filtered list can be linked to; All
+  // is the plain address.
+  const list = document.querySelector('.projects')
+  const types = [...filters].map((filter) => filter.dataset.type)
 
-      filters.forEach((other) => other.setAttribute('aria-pressed', `${other === filter}`))
-      projects.forEach((project) => {
-        project.classList.toggle('active', type === 'all' || project.dataset.type === type)
-      })
+  function showProjects(type, { scroll = true } = {}) {
+    if (!types.includes(type)) return
+    filters.forEach((filter) => filter.setAttribute('aria-pressed', `${filter.dataset.type === type}`))
+    projects.forEach((project) => {
+      project.classList.toggle('active', type === 'all' || project.dataset.type === type)
     })
+    const address = type === 'all' ? location.pathname + location.search : `#${type}`
+    history.replaceState(null, '', address)
+    if (scroll) list.scrollIntoView()
+  }
+
+  filters.forEach((filter) => {
+    filter.addEventListener('click', () => showProjects(filter.dataset.type))
   })
+
+  // A link to a filter opens it, on arrival or while here. Arriving, the
+  // list is brought up once the page has loaded, as until then the photos
+  // above it are still finding their size. By reload or by Back, the browser
+  // puts the reader where they were, so it's left to do the scrolling.
+  const [arrival] = performance.getEntriesByType('navigation')
+  const returning = arrival?.type === 'reload' || arrival?.type === 'back_forward'
+  // If the reader has started scrolling by then, they're left where they are.
+  const linked = location.hash.slice(1)
+  showProjects(linked || 'all', { scroll: false })
+  if (types.includes(linked) && !returning) {
+    const startY = scrollY
+    const bringUp = () => {
+      if (Math.abs(scrollY - startY) < 2) list.scrollIntoView()
+    }
+    if (document.readyState === 'complete') bringUp()
+    else window.addEventListener('load', bringUp, { once: true })
+  }
+  window.addEventListener('hashchange', () => showProjects(location.hash.slice(1) || 'all'))
 
   // A card opens its project in the dialog, starting from the top
   projects.forEach((card) => {

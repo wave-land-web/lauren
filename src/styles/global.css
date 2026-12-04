@@ -690,7 +690,8 @@ a:hover {
   /* A jump lands on where a part will be once it has risen, not where it
      waits, so a linked part doesn't end up short of the menu's air */
   .lsa-on .lsa:not(.active) {
-    scroll-margin-top: var(--space-sm); /* the rise, the same as its translate */
+    --rise: var(--space-sm); /* the same as its translate; parts inside can add it too */
+    scroll-margin-top: var(--rise);
   }
 
   .hero-in {
