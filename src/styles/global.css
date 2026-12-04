@@ -133,7 +133,7 @@
   --icon-button: 3rem; /* the round button around an icon */
   /* Every line icon's line, whatever its size: the Phosphor icons in
      src/icons/phosphor read it, and so do the menu button's lines */
-  --icon-stroke: 1.5px;
+  --icon-stroke: 1.75px;
 
   /* Shadow: light from straight above, tinted indigo rather than grey, and in
      layers (a tight contact shadow, then a wider, fainter spread) the way a
