@@ -56,9 +56,8 @@
   --color-purple: #312c85; /* indigo 900 */
   --color-pink: #c6005c; /* pink 700: actions, links, the current page or tab */
   --color-pink-deep: #a3004c; /* pink 800: hover */
-  --color-pink-light: #fb64b6; /* pink 400: decoration */
 
-  --color-pink-wash: #fb64b650; /* decoration */
+  --color-pink-wash: #fb64b650; /* pink 400: decoration */
   --color-purple-wash: #7c86ff50; /* indigo 400: decoration */
   --color-white-frosted: #fffafae6; /* the menu bar once you scroll */
   --color-shade: #00000050; /* darkens the page behind a dialog or the phone menu */
@@ -180,7 +179,7 @@ html {
   /* Keep anchor targets and keyboard focus clear of the fixed menu */
   scroll-padding-top: var(--nav-height);
 
-  scrollbar-color: var(--color-pink-light) var(--color-white);
+  scrollbar-color: var(--color-pink) var(--color-white);
   scrollbar-width: thin;
 }
 
