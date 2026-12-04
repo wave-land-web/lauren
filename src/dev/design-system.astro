@@ -10,6 +10,7 @@ import type { SvgComponent } from 'astro/types'
 import Block from '../components/Block.astro'
 import ArrowRight from '../icons/phosphor/arrow-right.svg'
 import OpenCard from '../components/OpenCard.astro'
+import RevealText from '../components/RevealText.astro'
 import Navigation from '../components/sections/Navigation.astro'
 import Layout from '../layouts/Layout.astro'
 import css from '../styles/global.css?raw'
@@ -293,7 +294,26 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
           <code>--parallax</code>
           <span class="text-small">0.3. A banner's photo moves at 70% of the scroll.</span>
         </li>
+        <li>
+          <code>--reveal-line</code>
+          <span class="text-small">70%. Where words darken in a long passage (<code>RevealText</code>).</span>
+        </li>
+        <li>
+          <code>--reveal-muted</code>
+          <span class="text-small">45%. How strong they wait below that line: 3:1 contrast at least.</span>
+        </li>
+        <li>
+          <code>--reveal-soft</code>
+          <span class="text-small">30em. How long the fade from faint to full runs along the lines.</span>
+        </li>
       </ul>
+      <RevealText class="text-lead">
+        Long passages guide the reader with RevealText. Their text waits faint below the reading
+        line and darkens as you scroll it up past, left to right along each line, so the eye keeps
+        its place. Scroll back up and it fades again. Use it for reading pages, like Teaching and
+        Commitments, and the Research write-ups, not for short copy or anything on screen as a page
+        opens.
+      </RevealText>
       <div class="grid">
         <div class="card lsa"><h3>Revealed on scroll</h3><p>A card with <code>.lsa</code>.</p></div>
         <div class="card lsa" style="--i: 1"><h3>A beat later</h3><p>The next, with <code>--i: 1</code>.</p></div>

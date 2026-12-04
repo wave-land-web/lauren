@@ -157,6 +157,13 @@
   --transition: var(--duration) var(--ease);
   --transition-slow: var(--duration-slow) var(--ease);
   --parallax: 0.3; /* how far a banner's photo trails the page as you scroll: 0 moves with it, 1 holds still */
+  /* Reveal text (RevealText.astro): how far down the screen the reading line
+     sits, how strong words wait below it (enough to keep 3:1 contrast on the
+     page, the cards and the color blocks), and how long the fade from faint to
+     full runs along the lines, about a line on a laptop */
+  --reveal-line: 70%;
+  --reveal-muted: 45%;
+  --reveal-soft: 30em;
 
   /* Stacking */
   --layer-menu: 2;
@@ -670,6 +677,74 @@ a:hover {
    rather than fading in a second time */
 .vt-arrival .lsa {
   transition: none;
+}
+
+/*
+  Reveal text: reading guidance for long passages (RevealText.astro). Text
+  waits faint below the reading line, --reveal-line down the screen, and
+  darkens as the line passes over it, left to right along each line, so the
+  eye keeps its place. Tied to the scroll, not a clock: scroll back up and it
+  fades again.
+
+  No word is wrapped on its own, so screen readers read the passage whole.
+  The passage's text sits in one inline span, painted with a gradient from
+  full to faint and clipped to the letters. An inline box's background runs
+  through its lines as if they were laid end to end, so moving the gradient's
+  edge (--reveal-at) from the start of that run to its end sweeps it through
+  the passage in reading order: at the start as the line reaches the
+  passage's top, past the end as it leaves the bottom. Links keep their own
+  color throughout. Browsers without scroll-driven animations (Firefox for
+  now), reduced motion and print show the text as it is.
+*/
+@property --reveal-at {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      view-timeline: --reveal block;
+      view-timeline-inset: var(--reveal-line) calc(100% - var(--reveal-line));
+    }
+
+    /* Longhands: the build would fold a shorthand and the timeline into one
+       `animation`, which browsers don't read yet */
+    .reveal-text {
+      --faint: color-mix(in srgb, currentColor var(--reveal-muted), transparent);
+
+      background-image: linear-gradient(
+        to right,
+        currentColor calc(var(--reveal-at) - var(--reveal-soft)),
+        var(--faint) var(--reveal-at)
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation-name: reveal-text;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --reveal;
+      /* Done a little before the line leaves the passage, so the last words
+         are full even where the page can't scroll quite that far */
+      animation-range: cover 0% cover 90%;
+    }
+
+    .reveal-text a {
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+}
+
+@keyframes reveal-text {
+  from {
+    --reveal-at: 0%;
+  }
+
+  to {
+    --reveal-at: calc(100% + var(--reveal-soft));
+  }
 }
 
 /* Reduced motion: no smooth scrolling, fades or slides */

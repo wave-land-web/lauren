@@ -755,6 +755,13 @@ const projectData = [
     `,
   },
 ]
+
+// Each paragraph of a write-up reveals as it's read, in RevealText's markup
+for (const project of projectData) {
+  project.modalHtml = project.modalHtml
+    .replaceAll('<p>', '<p class="reveal"><span class="reveal-text">')
+    .replaceAll('</p>', '</span></p>')
+}
 ---
 
 <div class="projects lsa">
@@ -834,10 +841,11 @@ const projectData = [
      page. It fades in rising a little, and leaves the same way, quicker. */
   .project-dialog {
     --fade: var(--duration-fast) var(--ease);
+    --reveal-line: 75%;
 
     width: 100%;
     max-width: min(40rem, 100% - 2 * var(--gutter));
-    max-height: 90%;
+    max-height: 90dvh;
     box-shadow: var(--shadow-lg);
     opacity: 0;
     translate: 0 var(--space-sm);
@@ -923,6 +931,21 @@ const projectData = [
     overflow-wrap: break-word;
   }
 
+  /* A write-up long enough to scroll reveals as it's read, like a long page
+     (Reveal text in global.css), with the reading line 75% down the dialog.
+     There's no page below to scroll up into, so it ends with room for its
+     last words to reach the line: a quarter of the dialog's height, less the
+     card's own padding. One that fits shows all its text at once. */
+  .project-dialog.scrolls .project-details {
+    padding-bottom: calc(0.25 * 90dvh - var(--space-card));
+  }
+
+  .project-dialog:not(.scrolls) :global(.reveal-text) {
+    -webkit-text-fill-color: currentColor;
+    background-image: none;
+    animation: none;
+  }
+
   /* Where focus lands when the dialog opens: a starting point, not a control */
   .project-details:focus {
     outline: none;
@@ -973,6 +996,10 @@ const projectData = [
       card.querySelector('.target')?.focus({ preventScroll: true })
       dialog.showModal()
       dialog.scrollTop = 0
+      // Only a write-up long enough to scroll reveals as it's read (see the
+      // styles): measured without the room it then gets at its end
+      dialog.classList.remove('scrolls')
+      dialog.classList.toggle('scrolls', dialog.scrollHeight > dialog.clientHeight)
       details.focus({ preventScroll: true })
     })
   })
