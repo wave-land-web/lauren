@@ -138,7 +138,7 @@
      menu is either flush with the content or clearly wider, never just off. */
   --width-frame: var(--width-page); /* the menu and the opening: the site's frame */
   --width-page: 1200px; /* a page's content: cards, photos, videos, side by side */
-  --width-text: 800px; /* a comfortable reading column */
+  --width-text: 680px; /* a comfortable reading column: about 75 characters a line */
   --nav-height: 5.85rem; /* the menu bar: the name on two lines (2 × 1.1 × --text-name), and its padding */
 
   /* Shape */
