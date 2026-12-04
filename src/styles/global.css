@@ -67,6 +67,7 @@
 
   --color-pink-wash: #fb64b650; /* pink 400: decoration */
   --color-purple-wash: #7c86ff50; /* indigo 400: decoration */
+  --color-blue-light: #0084d1; /* sky 600: decoration, the light behind Home's portrait */
   --color-white-frosted: #ffffffe6; /* the menu bar once you scroll */
   --color-shade: #00000050; /* darkens the page behind a dialog or the phone menu */
   --color-shade-photo: #0000008c; /* darkens any photo enough for white type to pass AA on it */
@@ -556,7 +557,7 @@ a:hover {
 .section.tinted {
   --ground: var(--color-tint);
 
-  border-image: linear-gradient(var(--color-tint) 0 0) fill 0 / / 0 100vmax;
+  border-image: linear-gradient(var(--color-tint) 0 0) fill 0 / 0 / 0 100vmax;
 }
 
 /* One or more buttons in a row, wrapping on small screens */

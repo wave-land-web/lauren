@@ -27,6 +27,7 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
         alt="Lauren Vogelstein Headshot"
         priority
         class="image-two"
+        pictureAttributes={{ class: 'portrait' }}
       />
     </div>
     <div class="info">
@@ -50,8 +51,11 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
 </header>
 
 <style>
+  /* Clips the sky behind the portrait to the hero */
   header {
     position: relative;
+    overflow: hidden; /* for Safari before 16 */
+    overflow: clip;
     background: var(--color-blue);
   }
 
@@ -106,9 +110,61 @@ import RotatingTitles from '../animations/RotatingTitles.astro'
     }
   }
 
+  /* The name stays over the sky that rises behind the portrait */
+  .signature .image-one {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* A soft sky across the hero, centred on her and running up and down
+     with her, brightest behind her body. The cut-out keeps a rim of the
+     photo's own light on her hair; this gives that light somewhere to come
+     from, so it doesn't read as an outline on flat blue. It hangs off the
+     portrait so it follows her at every screen size. (Clipping it at
+     .signature instead showed its box as a hard-edged panel in Safari.) */
+
+  .signature :global(.portrait) {
+    --at: 50% 56%; /* her body, in the box below */
+    position: relative;
+    isolation: isolate;
+  }
+
+  .signature :global(.portrait)::before,
+  .signature :global(.portrait)::after {
+    position: absolute;
+    inset: -60% -300% -40%;
+    z-index: -1;
+    content: '';
+    pointer-events: none;
+  }
+
+  /* Puffs of lighter blue, uneven and upright, the biggest behind her body */
+  .signature :global(.portrait)::before {
+    background:
+      radial-gradient(ellipse 130px 110px at calc(50% - 10px) 38%, rgb(255 224 190 / 0.12), transparent), /* the cream of her hair's light, only here */
+      radial-gradient(ellipse 250px 400px at 50% 55%, color-mix(in srgb, var(--color-blue-light) 40%, transparent), transparent),
+      radial-gradient(ellipse 170px 230px at calc(50% - 190px) 42%, color-mix(in srgb, var(--color-blue-light) 18%, transparent), transparent),
+      radial-gradient(ellipse 190px 260px at calc(50% + 185px) 48%, color-mix(in srgb, var(--color-blue-light) 16%, transparent), transparent),
+      radial-gradient(ellipse 200px 280px at calc(50% - 160px) 72%, color-mix(in srgb, var(--color-blue-light) 14%, transparent), transparent),
+      radial-gradient(ellipse 150px 250px at calc(50% + 200px) 75%, color-mix(in srgb, var(--color-blue-light) 12%, transparent), transparent),
+      radial-gradient(ellipse 210px 140px at calc(50% + 30px) 26%, color-mix(in srgb, var(--color-blue-light) 10%, transparent), transparent),
+      radial-gradient(ellipse 240px 380px at calc(50% + 560px) 52%, color-mix(in srgb, var(--color-blue-light) 8%, transparent), transparent),
+      radial-gradient(ellipse 220px 340px at calc(50% - 540px) 62%, color-mix(in srgb, var(--color-blue-light) 8%, transparent), transparent);
+  }
+
+  /* A faint cloud texture through the middle of it: SVG noise, tinted sky 400
+     (an SVG data URL can't read a custom property) */
+  .signature :global(.portrait)::after {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1400'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0022' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .74 0 0 0 0 .97 0 0 0 2.2 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E") no-repeat var(--at) / 1400px;
+    opacity: 0.3;
+    -webkit-mask-image: radial-gradient(ellipse 360px 540px at var(--at), #000, transparent);
+    mask-image: radial-gradient(ellipse 360px 540px at var(--at), #000, transparent);
+  }
+
   /* White under the portrait on a phone, white type on the blue beside it on
      a wide screen */
   .info {
+    position: relative; /* over the sky, so on a phone it stops at the white */
     align-self: center;
     padding: var(--space-xl) var(--space-lg);
     text-align: center;
