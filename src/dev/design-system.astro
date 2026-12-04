@@ -14,7 +14,8 @@ import css from '../styles/global.css?raw'
 
 // Each color's value, read from global.css, so the numbers here can't go stale
 const hex = (token: string) => css.match(new RegExp(`${token}:\\s*(#[0-9a-f]{6})\\b`, 'i'))?.[1] ?? '#000000'
-const white = hex('--color-white')
+// Against the page, the lower of the two whites, so the number is the worst case
+const white = hex('--color-page')
 
 // WCAG contrast between two hex colors
 const luminance = (color: string) => {
@@ -43,7 +44,9 @@ const colors = [
 
 // Backgrounds and decoration: no white text on these
 const quiet = [
-  { token: '--color-white', use: 'The page' },
+  { token: '--color-white', use: 'Cards, buttons, the menu bar' },
+  { token: '--color-page', use: 'The page, and the notches cut into blocks' },
+  { token: '--color-tint', use: 'A band that sets a section apart (.tinted)' },
   { token: '--color-grey', use: 'Tabs, placeholders' },
   { token: '--color-grey-dark', use: 'A tab under the pointer' },
 ]

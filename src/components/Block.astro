@@ -38,13 +38,17 @@ const Heading = `h${headingLevel}` as const
     border-radius: var(--radius-card);
   }
 
-  /* The notch: the title sits on the page color, cut into the block's corner */
+  /* The notch: the title sits on the color around the block (the page, or a
+     tinted band), cut into the block's corner */
   .block-title {
     align-self: flex-start;
     padding: var(--space-xs) var(--space-card) var(--space-sm);
     color: var(--color-black);
-    background-color: var(--color-white);
+    background-color: var(--ground, var(--color-page));
     border-radius: 0 0 var(--radius-card) 0;
+    /* Over the block's own edge by a pixel, so none of its color shows along
+       the notch when the block lands between pixels */
+    box-shadow: -1px -1px 0 var(--ground, var(--color-page));
   }
 
   .block-body {

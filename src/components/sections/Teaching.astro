@@ -101,9 +101,11 @@
       max-width: 27.5rem;
       margin: 0 var(--space-lg) var(--space-sm) 0;
       text-align: center;
-      background-color: var(--color-white);
-      /* Square where it meets the block's own corner, so no green shows around it */
+      background-color: var(--ground, var(--color-page));
+      /* Square where it meets the block's own corner, and over its edge by a
+         pixel, so no green shows around it */
       border-radius: 0 0 var(--radius-card) 0;
+      box-shadow: -1px -1px 0 var(--ground, var(--color-page));
     }
 
     .content span {

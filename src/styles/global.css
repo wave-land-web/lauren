@@ -41,10 +41,18 @@
     them, and never as text.
   */
   --color-black: #000000;
-  --color-white: #fffafa;
-  --color-grey: #f5f5f5;
-  --color-grey-dark: #e5e5e5;
-  --color-grey-text: #6b6b6b;
+
+  /* Three whites, each a step nearer the reader. The page is a warm white;
+     things that sit on it (cards, buttons, the menu bar) are pure white, so
+     they lift off it; a tinted band (pink 50) sets a section apart. The greys
+     are Tailwind's mauve, a grey with a little of the pink and indigo in it,
+     so they sit with the warm white instead of looking cold beside it. */
+  --color-white: #ffffff; /* cards, buttons, the menu bar; white type */
+  --color-page: #fffafa; /* the page, and the notches cut into blocks */
+  --color-tint: #fdf2f8; /* pink 50: a band that sets a section apart */
+  --color-grey: #f3f1f3; /* mauve 100: tabs, placeholders */
+  --color-grey-dark: #e7e4e7; /* mauve 200: a tab under the pointer */
+  --color-grey-text: #79697b; /* mauve 500: quiet text, AA on all of these */
 
   /* Taken from Tailwind's palette (borrowed values, not the library), so the
      colors share its lightness steps and sit well together. Deep blue is the
@@ -59,7 +67,7 @@
 
   --color-pink-wash: #fb64b650; /* pink 400: decoration */
   --color-purple-wash: #7c86ff50; /* indigo 400: decoration */
-  --color-white-frosted: #fffafae6; /* the menu bar once you scroll */
+  --color-white-frosted: #ffffffe6; /* the menu bar once you scroll */
   --color-shade: #00000050; /* darkens the page behind a dialog or the phone menu */
   --color-shade-photo: #0000008c; /* darkens any photo enough for white type to pass AA on it */
   --color-shadow: 30 26 77; /* indigo 950, as channels so each shadow sets its own opacity */
@@ -179,7 +187,7 @@ html {
   /* Keep anchor targets and keyboard focus clear of the fixed menu */
   scroll-padding-top: var(--nav-height);
 
-  scrollbar-color: var(--color-pink) var(--color-white);
+  scrollbar-color: var(--color-pink) var(--color-page);
   scrollbar-width: thin;
 }
 
@@ -192,7 +200,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: var(--color-black);
-  background-color: var(--color-white);
+  background-color: var(--color-page);
 }
 
 h1,
@@ -481,7 +489,8 @@ a:hover {
   --surface: var(--color-blue-deep);
 }
 
-/* An outlined box on the page color. One that opens something is an OpenCard. */
+/* An outlined box of white on the page. One that opens something is an
+   OpenCard. */
 .card {
   --link: initial;
   --link-hover: initial;
@@ -507,6 +516,14 @@ a:hover {
 
 .section.narrow {
   --section-width: var(--width-text);
+}
+
+/* A section set apart on a band of tint, edge to edge of the screen. --ground
+   tells what sits in it (a block's notch) which color it's cut out of. */
+.section.tinted {
+  --ground: var(--color-tint);
+
+  border-image: linear-gradient(var(--color-tint) 0 0) fill 0 / / 0 100vmax;
 }
 
 /* One or more buttons in a row, wrapping on small screens */
