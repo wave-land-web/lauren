@@ -490,6 +490,10 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
   hamburger?.addEventListener('click', handleMobileNavigationOnClick)
   mobileNavItems.forEach((item) => item.addEventListener('click', handleMobileNavigationOnClick))
 
+  // Leaving by any link (the name stays in reach over the open menu) closes
+  // it, so Back doesn't bring the page back with the menu still over it
+  window.addEventListener('pagehide', () => setMobileNavigation(false))
+
   // A page can open already scrolled: a reload, or a link to a part of it
   handleNavigationOnScroll()
 </script>

@@ -1002,6 +1002,11 @@ for (const project of projectData) {
   }
   window.addEventListener('hashchange', () => showProjects(location.hash.slice(1) || 'all'))
 
+  // The titles in a write-up's citations are in Cooper's italic, which no page
+  // loads up front. Fetched now, it's there before the first write-up opens,
+  // instead of swapping in over a stand-in and re-wrapping the text.
+  document.fonts.load('italic 300 1em Cooper')
+
   // A card opens its project in the dialog, starting from the top
   projects.forEach((card) => {
     card.addEventListener('click', () => {

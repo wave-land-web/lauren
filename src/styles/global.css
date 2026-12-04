@@ -19,7 +19,8 @@
 /* Cooper is one family with two weights, each with its own italic, so bold
    and italic are always the real thing, never one the browser fakes. Only
    the two uprights are preloaded (Layout.astro); the italics load where a
-   page uses them (titles in the Research write-ups). */
+   page uses them. Research fetches the light one as it opens, for the titles
+   in its write-ups (Projects.astro). */
 @font-face {
   font-family: 'Cooper';
   src: url('../assets/fonts/CooperBT-Light.woff2') format('woff2');
@@ -596,7 +597,19 @@ label {
   font-weight: var(--weight-bold);
 }
 
-input:not([type='checkbox'], [type='radio']),
+/* A field to type in or pick from. Ticks, sliders, pickers and an input used
+   as a button are left out and keep their own shape. */
+input:not(
+    [type='checkbox'],
+    [type='radio'],
+    [type='range'],
+    [type='color'],
+    [type='file'],
+    [type='image'],
+    [type='submit'],
+    [type='reset'],
+    [type='button']
+  ),
 select,
 textarea {
   display: block;
