@@ -354,9 +354,10 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
   }
 
   tabs.forEach((tab, index) => {
+    // A tab brings its chapter up under the tabs, as a link to it would
     tab.addEventListener('click', () => {
       opened()
-      openChapter(tab.getAttribute('aria-controls')!)
+      openChapter(tab.getAttribute('aria-controls')!)?.scrollIntoView()
     })
 
     // Arrow keys move along the tabs, as tabs do everywhere else

@@ -206,8 +206,9 @@
 html {
   scroll-behavior: smooth;
 
-  /* Keep anchor targets and keyboard focus clear of the fixed menu */
-  scroll-padding-top: var(--nav-height);
+  /* Anchor targets and keyboard focus land clear of the fixed menu, with
+     air under it, so a heading reads as the top of what you jumped to */
+  scroll-padding-top: calc(var(--nav-height) + var(--space-lg));
 
   scrollbar-color: var(--color-pink) var(--color-page);
   scrollbar-width: thin;
@@ -684,6 +685,12 @@ a:hover {
   .lsa-on .lsa.active {
     opacity: 1;
     translate: none;
+  }
+
+  /* A jump lands on where a part will be once it has risen, not where it
+     waits, so a linked part doesn't end up short of the menu's air */
+  .lsa-on .lsa:not(.active) {
+    scroll-margin-top: var(--space-sm); /* the rise, the same as its translate */
   }
 
   .hero-in {
