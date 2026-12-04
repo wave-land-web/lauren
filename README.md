@@ -1,0 +1,27 @@
+# laurenvogelstein.com
+
+Lauren Vogelstein's site: an Astro site, built to static HTML and hosted on Netlify. Every pull request gets a deploy preview.
+
+## Run it
+
+Node 22.
+
+```sh
+npm install
+npm run dev      # local site, with the design system at /design-system/
+npm run check    # type check
+npm run build    # static site in dist/
+```
+
+## Where things live
+
+- `src/site.ts`: the pages in menu order, their titles, descriptions and banner photos, and the contact links.
+- `src/pages/`: one file per page.
+- `src/components/sections/`: each page's content.
+- `src/components/Projects.astro`: the research projects and their write-ups.
+- `src/styles/global.css`: the design system. It holds every color, size, space, shadow and timing, plus the shared buttons, cards and surfaces. Change a value there and it changes everywhere.
+- `src/dev/design-system.astro`: a page that shows all of it. It's served only by `npm run dev` and is never built into the site.
+- `src/assets/`: photos. Astro resizes them and serves them as AVIF and WebP.
+- `src/icons/`: SVG icons, used with `<Icon name="…" />`.
+- `public/files/lauren-vogelstein-cv.pdf`: the CV download. To update it, replace the file and keep its name.
+- `public/_headers` and `public/_redirects`: Netlify's cache rules and redirects.
