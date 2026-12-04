@@ -402,13 +402,8 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     border-radius: var(--radius-sm);
   }
 
-  /* Pale pink is close to the white links beside it, so the current page
-     is underlined too: colour alone isn't enough to see it by */
   .mobile-nav a:not(.cv)[aria-current='page'] {
     color: var(--current);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
   }
 
   .mobile-nav-icons svg {
