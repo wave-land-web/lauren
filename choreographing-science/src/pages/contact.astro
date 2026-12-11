@@ -1,0 +1,31 @@
+---
+import Envelope from '../icons/envelope-simple.svg'
+import Layout from '../layouts/Layout.astro'
+import { email } from '../site'
+---
+
+<Layout
+  title="Contact"
+  section="contact"
+  description="Contact the Choreographing Science team about working together, talks and workshops, bringing the program to your community, or its resources."
+>
+  <section class="section wrap">
+    <div class="prose flow">
+      <p class="lead">Write to us at <a href={`mailto:${email}`}>{email}</a>.</p>
+      <p>Let us know if you are interested in:</p>
+      <ul>
+        <li>Exploring ways to work or collaborate with you</li>
+        <li>Inviting you to give a talk or lead a workshop</li>
+        <li>Bringing this program to my community or organization</li>
+        <li>More information on resources</li>
+        <li>Other</li>
+      </ul>
+      <p>
+        <a class="button" href={`mailto:${email}`}>
+          <Envelope aria-hidden="true" />
+          Email us
+        </a>
+      </p>
+    </div>
+  </section>
+</Layout>

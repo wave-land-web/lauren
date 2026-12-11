@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets'
+import logo from '../assets/logo.png'
+import { contact, sections, siteName } from '../site'
+
+const { pathname } = Astro.url
+const current = (href: string) => (href === pathname ? 'page' : undefined)
+const groups = sections.filter((section) => section.pages.length > 0)
+---
+
+<footer class="site-footer">
+  <div class="stripe"></div>
+
+  <div class="wrap inner">
+    <div class="about">
+      <a class="logo" href="/" aria-label={`${siteName}: home`}>
+        <Image src={logo} alt={siteName} widths={[220, 440, 707]} sizes="220px" />
+      </a>
+      <p>
+        {siteName} was funded by the National Science Foundation (NSF #2115773).
+      </p>
+      <p><a href={contact.href} aria-current={current(contact.href)}>Contact us</a></p>
+    </div>
+
+    <nav class="map" aria-label="Site map">
+      {
+        groups.map((section) => (
+          <div>
+            <h2>{section.label}</h2>
+            <ul class="links">
+              {section.pages.map((page) => (
+                <li>
+                  <a href={page.href} aria-current={current(page.href)}>
+                    {page.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--section-gap);
+    background: #faf7fb;
+    font-size: var(--text-sm);
+  }
+
+  .inner {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-7);
+  }
+
+  .about {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    max-width: 22rem;
+    color: var(--color-ink-soft);
+  }
+
+  .logo {
+    display: block;
+    width: 13.75rem;
+    margin-left: -0.25rem;
+  }
+
+  .logo img {
+    width: 100%;
+    mix-blend-mode: multiply;
+  }
+
+  .map {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  h2 {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .links {
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+  }
+
+  .links li {
+    margin: 0;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    color: var(--color-ink);
+    font-weight: 500;
+    text-decoration-color: transparent;
+  }
+
+  .links a[aria-current] {
+    color: var(--color-violet);
+    font-weight: 700;
+  }
+
+  @media (hover: hover) {
+    .links a:hover {
+      color: var(--color-violet);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* Side by side, the three lists start on one line even when a heading
+     above one of them takes two */
+  @media (min-width: 40rem) {
+    .map {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      row-gap: 0;
+    }
+
+    .map > div {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+
+    h2 {
+      align-self: end;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+</style>

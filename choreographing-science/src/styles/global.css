@@ -1,0 +1,509 @@
+/*
+ * Choreographing Science: the design system, in one file.
+ *
+ * 1. Tokens: every color, size, space and timing
+ * 2. Base: how plain HTML looks (text, links, lists, quotes, media)
+ * 3. Layout: the page's widths and the space between its parts
+ * 4. Shared pieces: stripe, buttons, download tiles
+ *
+ * Written for a phone first; wider screens add to it in min-width queries.
+ * The look is the project's own, carried over from its TERC site: the logo's
+ * green, pink, purple and blue, a purple menu bar and a four-color stripe.
+ */
+
+/* ---------- 1. Tokens ---------- */
+
+:root {
+  /* The logo's four colors. Bright, so they're for stripes, bands and
+     borders; text uses the -ink version, which passes AA on white. */
+  --color-green: #00b847;
+  --color-pink: #f60673;
+  --color-purple: #802183;
+  --color-blue: #05adeb;
+
+  --color-green-ink: #007935;
+  --color-pink-ink: #c40058;
+  --color-blue-ink: #00668f;
+
+  /* The menu bar and links */
+  --color-violet: #993399;
+  --color-violet-dark: #7a2579;
+
+  /* Text and surfaces */
+  --color-ink: #231a2a;
+  --color-ink-soft: #5d5466;
+  --color-line: #e6e1ea;
+  --color-page: #ffffff;
+  --color-white: #ffffff;
+
+  /* Each section has an accent and a pale tint of it for its title band.
+     A page sets its section on <body data-section>. */
+  --accent: var(--color-violet);
+  --accent-ink: var(--color-violet);
+  --tint: #f6ecf6;
+
+  --font-sans: 'Montserrat Variable', system-ui, sans-serif;
+  --font-serif: 'IBM Plex Serif', Georgia, serif;
+
+  /* Type sizes: fluid between a phone and a laptop */
+  --text-sm: 0.875rem;
+  --text-base: clamp(1rem, 0.97rem + 0.2vw, 1.0625rem);
+  --text-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem);
+  --text-h3: clamp(1.125rem, 1.05rem + 0.5vw, 1.375rem);
+  --text-h2: clamp(1.375rem, 1.2rem + 0.9vw, 1.75rem);
+  --text-h1: clamp(2rem, 1.5rem + 2.6vw, 3.25rem);
+  --text-display: clamp(2rem, 1.4rem + 3vw, 3rem);
+
+  --leading-body: 1.7;
+  --leading-tight: 1.2;
+
+  /* Space: one scale, used for every gap and padding */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Space at the page's edges, and between a page's big parts */
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+  --section-gap: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+
+  /* Widths: the page, and a column of text (about 75 characters a line) */
+  --width-page: 70rem;
+  --width-text: 42.5rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-pill: 999px;
+
+  --stripe-thick: 0.625rem;
+  --stripe-thin: 0.1875rem;
+
+  --icon-stroke: 1.75px;
+
+  --shadow-sm: 0 1px 2px rgb(35 26 42 / 0.08), 0 2px 6px -1px rgb(35 26 42 / 0.1);
+  --shadow-md: 0 2px 4px rgb(35 26 42 / 0.06), 0 10px 24px -6px rgb(35 26 42 / 0.18);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 180ms;
+
+  /* The menu bar's height, so a jump to a heading lands below it */
+  --bar-height: 3.25rem;
+}
+
+[data-section='team'] {
+  --accent: var(--color-blue);
+  --accent-ink: var(--color-blue-ink);
+  --tint: #e3f5fd;
+}
+
+[data-section='camp'] {
+  --accent: var(--color-green);
+  --accent-ink: var(--color-green-ink);
+  --tint: #e2f6e9;
+}
+
+[data-section='resources'] {
+  --accent: var(--color-pink);
+  --accent-ink: var(--color-pink-ink);
+  --tint: #feeaf2;
+}
+
+/* ---------- 2. Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar-height) + var(--space-6));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: var(--text-h1);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  font-weight: 600;
+}
+
+p,
+ul,
+ol,
+blockquote,
+figure {
+  margin: 0;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-violet);
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition:
+    color var(--duration) var(--ease),
+    text-decoration-color var(--duration) var(--ease);
+}
+
+@media (hover: hover) {
+  a:hover {
+    color: var(--color-violet-dark);
+    text-decoration-color: currentColor;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-violet);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* A bare list is content and has markers; a list with a class is layout */
+ul:not([class]),
+ol:not([class]) {
+  padding-left: 1.25em;
+}
+
+ul:not([class]) > li::marker {
+  color: var(--accent);
+}
+
+ol:not([class]) > li::marker {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+li + li,
+li > ul:not([class]),
+li > ol:not([class]) {
+  margin-top: var(--space-2);
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* A nested numbered list reads a, b, c under 1, 2, 3 */
+ol:not([class]) ol:not([class]) {
+  list-style-type: lower-alpha;
+}
+
+blockquote {
+  padding-left: var(--space-5);
+  border-left: var(--stripe-thin) solid var(--accent);
+  font-style: italic;
+}
+
+blockquote em {
+  font-style: inherit;
+}
+
+img,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+svg {
+  flex: none;
+}
+
+/* ---------- 3. Layout ---------- */
+
+/* The page's width, centered, with room at the edges */
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--width-page));
+  margin-inline: auto;
+}
+
+/* A column of running text, in the middle of the page */
+.prose {
+  max-width: var(--width-text);
+  margin-inline: auto;
+}
+
+/* Space between the things in a run of text: one rule, with more room
+   above a heading than below it */
+.flow > * + * {
+  margin-top: var(--space-4);
+}
+
+.flow > * + :is(figure, .media),
+.flow > :is(figure, .media) + * {
+  margin-top: var(--space-6);
+}
+
+.flow > * + :is(h2, .rule-heading) {
+  margin-top: var(--space-7);
+}
+
+.flow > * + h3 {
+  margin-top: var(--space-6);
+}
+
+.flow > :is(h2, .rule-heading) + *,
+.flow > h3 + * {
+  margin-top: var(--space-4);
+}
+
+.flow > p:has(> .button) {
+  margin-top: var(--space-5);
+}
+
+/* A page's big parts */
+.section {
+  padding-block: var(--section-gap);
+}
+
+.section + .section {
+  padding-top: 0;
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.6;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 20;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- 4. Shared pieces ---------- */
+
+/* The four-color stripe from the logo: green, pink, purple, blue, twice */
+.stripe {
+  height: var(--stripe-thick);
+  background: linear-gradient(
+    to right,
+    var(--color-green) 0 12.5%,
+    var(--color-pink) 0 25%,
+    var(--color-purple) 0 37.5%,
+    var(--color-blue) 0 50%,
+    var(--color-green) 0 62.5%,
+    var(--color-pink) 0 75%,
+    var(--color-purple) 0 87.5%,
+    var(--color-blue) 0
+  );
+}
+
+/* A heading with the thin stripe under it, the way sections open */
+.rule-heading {
+  padding-bottom: var(--space-3);
+  border-bottom: var(--stripe-thin) solid;
+  border-image: linear-gradient(
+      to right,
+      var(--color-green) 0 12.5%,
+      var(--color-pink) 0 25%,
+      var(--color-purple) 0 37.5%,
+      var(--color-blue) 0 50%,
+      var(--color-green) 0 62.5%,
+      var(--color-pink) 0 75%,
+      var(--color-purple) 0 87.5%,
+      var(--color-blue) 0
+    )
+    1;
+}
+
+/* A link that looks like a button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-violet);
+  color: var(--color-white);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.button svg {
+  font-size: 1.25em;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--color-violet-dark);
+    color: var(--color-white);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.button:active {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Download tiles: a picture of the thing, and its name, as one link */
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+
+.downloads.pair {
+  max-width: 30rem;
+}
+
+@media (min-width: 48rem) {
+  .downloads:not(.pair) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.download {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+.download img {
+  width: 100%;
+  transition: transform var(--duration) var(--ease);
+}
+
+.download span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.download svg {
+  font-size: 1.2em;
+}
+
+@media (hover: hover) {
+  .download:hover img {
+    transform: translateY(-3px);
+  }
+}
+
+/* Photos and videos in a run of text */
+.media img,
+.media video,
+.media iframe {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.media video,
+.media iframe {
+  aspect-ratio: 16 / 9;
+  background: var(--color-ink);
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-nav,
+  .section-nav,
+  .site-footer {
+    display: none;
+  }
+}

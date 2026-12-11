@@ -2,9 +2,12 @@
 
 Lauren Vogelstein's site: an Astro site, built to static HTML and hosted on Netlify. Every pull request gets a deploy preview.
 
+The Choreographing Science project site is a second, separate Astro project in
+[`choreographing-science/`](choreographing-science/README.md), with its own Netlify site.
+
 ## Run it
 
-Node 22.
+Node 24 (the version in `.nvmrc`, which Netlify builds with).
 
 ```sh
 npm install

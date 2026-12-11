@@ -1,0 +1,127 @@
+---
+import { contact, sectionOf } from '../site'
+
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+const { pathname } = Astro.url
+const section = sectionOf(pathname)
+
+// Team's row of pages ends with Contact, as its sidebar did on the old site
+const pages = section ? (section.key === 'team' ? [...section.pages, contact] : section.pages) : []
+---
+
+<header class="page-header">
+  <div class="wrap">
+    {section && <p class="eyebrow">{section.label}</p>}
+    <h1>{title}</h1>
+  </div>
+  <div class="stripe"></div>
+</header>
+
+{
+  pages.length > 1 && (
+    <nav class="section-nav" aria-label={section?.label}>
+      <div class="wrap">
+        <ul class="pages">
+          {pages.map((page) => (
+            <li>
+              <a href={page.href} aria-current={page.href === pathname ? 'page' : undefined}>
+                {page.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  )
+}
+
+<style>
+  .page-header {
+    background: var(--tint);
+    text-align: center;
+  }
+
+  .page-header .wrap {
+    padding-block: var(--space-6) var(--space-6);
+  }
+
+  .eyebrow {
+    margin-bottom: var(--space-2);
+    color: var(--accent-ink);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* The section's pages, in a row under the title; it scrolls sideways on a
+     phone rather than wrapping */
+  .section-nav {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .pages {
+    display: flex;
+    gap: var(--space-5);
+    justify-content: safe center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .section-nav li {
+    flex: none;
+    margin: 0;
+  }
+
+  .section-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    border-bottom: 3px solid transparent;
+    color: var(--color-ink-soft);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      color var(--duration) var(--ease),
+      border-color var(--duration) var(--ease);
+  }
+
+  .section-nav a[aria-current] {
+    border-color: var(--accent);
+    color: var(--color-ink);
+  }
+
+  .section-nav :focus-visible {
+    outline-offset: -3px;
+  }
+
+  @media (hover: hover) {
+    .section-nav a:hover {
+      color: var(--color-ink);
+      border-color: var(--color-line);
+    }
+
+    .section-nav a[aria-current]:hover {
+      border-color: var(--accent);
+    }
+  }
+
+  @media (min-width: 52rem) {
+    .page-header .wrap {
+      padding-block: var(--space-7) var(--space-7);
+    }
+
+    .pages {
+      gap: var(--space-6);
+    }
+
+    .section-nav a {
+      font-size: var(--text-base);
+    }
+  }
+</style>

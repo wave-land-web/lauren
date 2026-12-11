@@ -1,0 +1,63 @@
+---
+import '@fontsource-variable/montserrat/wght.css'
+import '@fontsource-variable/montserrat/wght-italic.css'
+import '@fontsource/ibm-plex-serif/latin-400.css'
+import '@fontsource/ibm-plex-serif/latin-600.css'
+import '../styles/global.css'
+
+import { getImage } from 'astro:assets'
+import homePhoto from '../assets/home.png'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import PageHeader from '../components/PageHeader.astro'
+import { sectionOf, siteName, type SectionKey } from '../site'
+
+interface Props {
+  /** The page's name: its heading, and the start of the tab's title */
+  title?: string
+  description: string
+  /** Only for a page outside the menu's sections (Contact) */
+  section?: SectionKey
+}
+
+const { title, description } = Astro.props
+const section = Astro.props.section ?? sectionOf(Astro.url.pathname)?.key ?? 'home'
+
+const pageTitle = title ? `${title} | ${siteName}` : siteName
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const preview = await getImage({ src: homePhoto, format: 'jpg', width: 1200 })
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#993399" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title ?? siteName} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(preview.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+
+  <body data-section={section}>
+    <a class="skip-link" href="#main">Skip to the page</a>
+    <Header />
+
+    <main id="main">
+      {title && <PageHeader title={title} />}
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

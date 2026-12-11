@@ -1,0 +1,5 @@
+# This folder is its own Netlify project (base directory: choreographing-science),
+# separate from laurenvogelstein.com at the root of the repo.
+[build]
+  command = "npm run build"
+  publish = "dist"

@@ -1,0 +1,23 @@
+---
+import { getImage } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+
+interface Props {
+  /** The video's file in public/video */
+  src: string
+  /** The still shown before it plays */
+  still: ImageMetadata
+  /** What the video is, for someone who can't see it */
+  label: string
+}
+
+const { src, still, label } = Astro.props
+const poster = await getImage({ src: still, format: 'webp', width: 1280 })
+---
+
+<figure class="media">
+  {/* Nothing downloads until someone presses play */}
+  <video controls playsinline preload="none" poster={poster.src} aria-label={label} width="1280" height="720">
+    <source src={src} type="video/mp4" />
+  </video>
+</figure>
