@@ -999,7 +999,14 @@ for (const project of projectData) {
     if (document.readyState === 'complete') bringUp()
     else window.addEventListener('load', bringUp, { once: true })
   }
-  window.addEventListener('hashchange', () => showProjects(location.hash.slice(1) || 'all'))
+  // While here: a filter's address opens it; the plain address (by Back,
+  // say) shows All and leaves the page where it is. Any other jump on the
+  // page, like "Skip to content", is not about the filters.
+  window.addEventListener('hashchange', () => {
+    const type = location.hash.slice(1)
+    if (type) showProjects(type)
+    else showProjects('all', { scroll: false })
+  })
 
   // The titles in a write-up's citations are in Cooper's italic, which no page
   // loads up front. Fetched now, it's there before the first write-up opens,

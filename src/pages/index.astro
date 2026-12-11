@@ -70,8 +70,8 @@ const person = {
       <h2>Explore</h2>
       <ul class="cards">
         {
-          pages.map(({ href, label, blurb }, i) => (
-            <li class="lsa" style={`--i: ${i % 3}`}>
+          pages.map(({ href, label, blurb }) => (
+            <li class="lsa">
               <OpenCard href={href} title={label} description={blurb} />
             </li>
           ))
@@ -92,15 +92,29 @@ const person = {
     gap: var(--space-lg);
   }
 
-  @media (min-width: 640px) {
+  /* The cards in a row fade in one after another, left to right, so the
+     stagger follows the number of columns */
+  @media (min-width: 640px) and (max-width: 1023.98px) {
     .cards {
       grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cards > :nth-child(2n) {
+      --i: 1;
     }
   }
 
   @media (min-width: 1024px) {
     .cards {
       grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cards > :nth-child(3n + 2) {
+      --i: 1;
+    }
+
+    .cards > :nth-child(3n) {
+      --i: 2;
     }
   }
 </style>

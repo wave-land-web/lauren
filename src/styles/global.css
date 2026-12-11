@@ -489,11 +489,17 @@ button {
   margin-inline-end: var(--space-2xs);
 }
 
+/* A button's words keep their color under a pointer or a tap: without this
+   the plain link's hover color would reach them on a touch screen, pink on
+   pink. (A secondary button's own color, set below, still wins.) */
+.button:hover {
+  color: var(--color-white);
+}
+
 /* Hover only where there's a pointer: on a touch screen a tap would leave it
    behind, looking like the current page */
 @media (hover: hover) {
   .button:hover {
-    color: var(--color-white);
     background-color: var(--color-pink-deep);
   }
 
