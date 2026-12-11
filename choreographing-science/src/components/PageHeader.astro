@@ -1,5 +1,5 @@
 ---
-import { contact, sectionOf } from '../site'
+import { contact, sectionOf, sections } from '../site'
 
 interface Props {
   title: string
@@ -9,8 +9,10 @@ const { title } = Astro.props
 const { pathname } = Astro.url
 const section = sectionOf(pathname)
 
-// Team's row of pages ends with Contact, as its sidebar did on the old site
-const pages = section ? (section.key === 'team' ? [...section.pages, contact] : section.pages) : []
+// Team's row of pages ends with Contact, as its sidebar did on the old site,
+// so the Contact page shows that row too: the way back to Team's pages
+const row = pathname === contact.href ? sections.find(({ key }) => key === 'team') : section
+const pages = row ? (row.key === 'team' ? [...row.pages, contact] : row.pages) : []
 ---
 
 <header class="page-header">
@@ -23,7 +25,7 @@ const pages = section ? (section.key === 'team' ? [...section.pages, contact] : 
 
 {
   pages.length > 1 && (
-    <nav class="section-nav" aria-label={section?.label}>
+    <nav class="section-nav" aria-label={row?.label}>
       <div class="wrap">
         <ul class="pages">
           {pages.map((page) => (
@@ -58,18 +60,17 @@ const pages = section ? (section.key === 'team' ? [...section.pages, contact] : 
     text-transform: uppercase;
   }
 
-  /* The section's pages, in a row under the title; it scrolls sideways on a
-     phone rather than wrapping */
+  /* The section's pages, in a row under the title. On a phone the row wraps
+     onto a second line, so no page is off the edge of the screen. */
   .section-nav {
     border-bottom: 1px solid var(--color-line);
   }
 
   .pages {
     display: flex;
-    gap: var(--space-5);
-    justify-content: safe center;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    column-gap: var(--space-5);
+    justify-content: center;
   }
 
   .section-nav li {
@@ -117,7 +118,7 @@ const pages = section ? (section.key === 'team' ? [...section.pages, contact] : 
     }
 
     .pages {
-      gap: var(--space-6);
+      column-gap: var(--space-6);
     }
 
     .section-nav a {
