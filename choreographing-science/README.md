@@ -24,7 +24,7 @@ npm run build    # static site in dist/
 - `src/site.ts`: the pages in menu order, and the address "Contact us" writes to. The menu bar,
   the row of pages under each title and the footer are drawn from it.
 - `src/pages/`: one file per page. Addresses are the same as on the TERC site, so old links
-  carry over once TERC redirects.
+  carry over once TERC redirects. `public/_redirects` does the same for the old PDF addresses.
 - `src/data/publications.ts`: the publications on Research Findings. To add one, copy an entry.
 - `src/components/Person.astro`: one person on the People page: name, photo and bio.
 - `src/components/Video.astro`: a video served from this site, behind a still.
@@ -40,4 +40,8 @@ npm run build    # static site in dist/
 
 The words are the live TERC pages as of Dec 11, 2026, word for word, checked against the files
 Kim Descoteaux (TERC) gathered. The site's search and its contact form were not carried over:
-nine pages don't need a search, and the form is now an email address.
+nine pages don't need a search, and the form is now an email address. The language menu (a
+Google Translate plugin) was left out too: browsers translate pages on their own.
+
+The seven supplemental activities are still files in Google Drive, linked as they were on the
+TERC site. They were not in Kim's folders.
