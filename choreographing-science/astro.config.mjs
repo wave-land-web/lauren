@@ -1,8 +1,48 @@
 import sitemap from '@astrojs/sitemap'
-import { defineConfig } from 'astro/config'
+import { defineConfig, fontProviders } from 'astro/config'
+
+// The font files come from their installed packages, Latin letters only, so
+// a build never waits on a font service
+const montserrat = '@fontsource-variable/montserrat/files/montserrat-latin-wght'
+const plexSerif = '@fontsource/ibm-plex-serif/files/ibm-plex-serif-latin'
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://choreographingscience.laurenvogelstein.com',
+  // Every address ends in a slash, in dev as on the live site
+  trailingSlash: 'always',
+  // Astro 7 strips whitespace the way JSX does by default, which can drop the
+  // space between a link or an italic and the word beside it. The pages are
+  // long-form text, so whitespace is only removed where HTML says it's safe.
+  compressHTML: true,
   integrations: [sitemap()],
+  // Astro serves the fonts from this site and gives each a fallback sized to
+  // match, so the text doesn't jump when the font arrives. Layout.astro puts
+  // them on the page as --font-sans and --font-serif.
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: 'Montserrat',
+      cssVariable: '--font-sans',
+      fallbacks: ['sans-serif'],
+      options: {
+        variants: [
+          { weight: '100 900', style: 'normal', src: [`${montserrat}-normal.woff2`] },
+          { weight: '100 900', style: 'italic', src: [`${montserrat}-italic.woff2`] },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'IBM Plex Serif',
+      cssVariable: '--font-serif',
+      fallbacks: ['serif'],
+      options: {
+        variants: [
+          { weight: 400, style: 'normal', src: [`${plexSerif}-400-normal.woff2`] },
+          { weight: 600, style: 'normal', src: [`${plexSerif}-600-normal.woff2`] },
+        ],
+      },
+    },
+  ],
 })

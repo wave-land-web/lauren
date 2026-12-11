@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets'
+import { Picture } from 'astro:assets'
+import { photo } from '../photo'
 import homePhoto from '../assets/home.png'
 import Layout from '../layouts/Layout.astro'
 ---
@@ -12,14 +13,14 @@ import Layout from '../layouts/Layout.astro'
       <h1>Choreographing Science</h1>
       <p class="lead">Choreographing Science was a National Science Foundation (NSF) funded project that brought together middle school youth, professional choreographers, and scientists to explore cutting-edge research through dance, computation, and collaboration. By linking choreography and coding, participants investigated how small parts interact within larger systems—whether as moving bodies in dance or as agents in computer models—to generate complex patterns and meaning.</p>
     </div>
-    <Image
+    <Picture
+      {...photo}
       class="hero-photo"
       src={homePhoto}
       alt="Young people and choreographers perform on a stage lit in blue, beside two projections of a computer model"
       widths={[480, 932]}
       sizes="(min-width: 52rem) 50vw, 100vw"
-      loading="eager"
-      fetchpriority="high"
+      priority
     />
   </section>
 
@@ -57,9 +58,9 @@ import Layout from '../layouts/Layout.astro'
     padding-block: var(--space-6) var(--section-gap);
   }
 
-  /* Home's title is the project's name in its logo green */
+  /* Home's title is the project's name, in the logo's purple */
   h1 {
-    color: var(--color-green-ink);
+    color: var(--color-purple);
     font-family: var(--font-sans);
     font-size: var(--text-display);
     font-weight: 700;
@@ -74,7 +75,7 @@ import Layout from '../layouts/Layout.astro'
   /* The purple band with the project in one line */
   .pull {
     padding-block: var(--space-6);
-    background: var(--color-violet);
+    background: var(--color-purple);
     color: var(--color-white);
     font-size: var(--text-h2);
     font-weight: 500;
@@ -86,7 +87,7 @@ import Layout from '../layouts/Layout.astro'
   .quote {
     margin-top: var(--space-6);
     font-size: var(--text-lead);
-    line-height: 1.6;
+    line-height: var(--leading-lead);
   }
 
   .quote footer {

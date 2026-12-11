@@ -29,9 +29,15 @@ npm run build    # static site in dist/
 - `src/components/Person.astro`: one person on the People page: name, photo and bio.
 - `src/components/Video.astro`: a video served from this site, behind a still.
 - `src/styles/global.css`: the design system. Every color, size and space, how plain HTML
-  looks, and the shared pieces (stripe, buttons, download tiles). Each section has its own
-  accent color, set by `data-section` on the page.
-- `src/assets/`: photos and artwork. Astro resizes them and serves them as WebP.
+  looks, and the shared pieces (stripe, buttons, download tiles). The colors are the logo's
+  four, exactly: purple for the menu bar, links and buttons; green, pink and blue for stripes,
+  bands and borders, never for words. Each section has one as its accent, set by
+  `data-section` on the page. Pages fade into one another with a CSS view transition, as on
+  laurenvogelstein.com.
+- `astro.config.mjs`: the site's address and its two fonts (Montserrat and IBM Plex Serif),
+  which Astro serves from this site with a fallback sized to match.
+- `src/assets/`: photos and artwork. Astro resizes them and serves them as AVIF, with WebP
+  for browsers without it; `src/photo.ts` is the one place that says so.
 - `src/icons/`: Phosphor line icons, the same set and line width as laurenvogelstein.com.
 - `public/files/`: the PDFs people download. `public/video/`: the two videos, compressed to
   720p from the originals.

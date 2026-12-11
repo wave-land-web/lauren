@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets'
+import { Picture } from 'astro:assets'
+import { photo } from '../photo'
 import logo from '../assets/logo.png'
 import CaretDown from '../icons/caret-down.svg'
 import Envelope from '../icons/envelope-simple.svg'
@@ -14,7 +15,7 @@ const current = (href: string) => (href === pathname ? 'page' : undefined)
 <header class="site-header">
   <div class="wrap bar">
     <a class="logo" href="/" aria-label={`${siteName}: home`}>
-      <Image src={logo} alt={siteName} widths={[260, 520, 707]} sizes="260px" loading="eager" />
+      <Picture {...photo} src={logo} alt={siteName} widths={[260, 520, 707]} sizes="260px" loading="eager" />
     </a>
 
     <a class="contact" href={contact.href} aria-current={current(contact.href)}>
@@ -124,12 +125,12 @@ const current = (href: string) => (href === pathname ? 'page' : undefined)
   }
 
   .contact[aria-current] {
-    color: var(--color-violet);
+    color: var(--color-purple);
   }
 
   @media (hover: hover) {
     .contact:hover {
-      color: var(--color-violet);
+      color: var(--color-purple);
     }
   }
 
@@ -138,7 +139,7 @@ const current = (href: string) => (href === pathname ? 'page' : undefined)
     position: sticky;
     top: 0;
     z-index: 10;
-    background: var(--color-violet);
+    background: var(--color-purple);
     color: var(--color-white);
     font-family: var(--font-serif);
     font-weight: 600;
@@ -308,12 +309,12 @@ const current = (href: string) => (href === pathname ? 'page' : undefined)
     }
 
     .submenu a[aria-current] {
-      color: var(--color-violet);
+      color: var(--color-purple);
       font-weight: 700;
     }
 
     .submenu :focus-visible {
-      outline-color: var(--color-violet);
+      outline-color: var(--color-purple);
       outline-offset: 0;
     }
 

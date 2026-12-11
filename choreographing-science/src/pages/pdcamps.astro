@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets'
+import { Picture } from 'astro:assets'
+import { photo } from '../photo'
 import campPhoto from '../assets/camp.png'
 import pdPhoto from '../assets/pd.png'
 import still from '../assets/still-group-presentation.jpg'
@@ -21,7 +22,8 @@ import Layout from '../layouts/Layout.astro'
       <p>We started each session with an embodied warm-up, grounding ourselves in the kinds of movement activities that would fill the camps. Professional choreographers got to preview how youth’s ideas and embodied exploration could cultivate scientific inquiry. Professional scientists were supported in communicating their research in kid-friendly ways and framing their explanations as starting points for shared exploration with middle schoolers. Professional scientists were also supported in building “starter” NetLogo models of their systems to share at the camps, learning to break down their research topics into entities, rules, and patterns. Everyone got to experience a variety of choreographic tools and a complex systems lens.</p>
       <p>During these sessions, the professional scientists and professional choreographers also joined the design team to review and co-develop plans for camp activities.</p>
       <figure class="media">
-        <Image
+        <Picture
+          {...photo}
           src={pdPhoto}
           alt="Six people on a video call, each standing with one hand on their chest and one on their belly"
           widths={[680, 1360, 1686]}
@@ -39,7 +41,8 @@ import Layout from '../layouts/Layout.astro'
         label="A camp group's presentation: dancers on stage beside a projected computer model, with captions"
       />
       <figure class="media">
-        <Image
+        <Picture
+          {...photo}
           src={campPhoto}
           alt="Two photos from a camp: a man working a small marionette, and a woman with a model spine draped over her shoulder"
           widths={[680, 1258]}

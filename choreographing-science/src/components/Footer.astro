@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets'
+import { Picture } from 'astro:assets'
+import { photo } from '../photo'
 import logo from '../assets/logo.png'
 import { contact, sections, siteName } from '../site'
 
@@ -14,7 +15,7 @@ const groups = sections.filter((section) => section.pages.length > 0)
   <div class="wrap inner">
     <div class="about">
       <a class="logo" href="/" aria-label={`${siteName}: home`}>
-        <Image src={logo} alt={siteName} widths={[220, 440, 707]} sizes="220px" />
+        <Picture {...photo} src={logo} alt={siteName} widths={[220, 440, 707]} sizes="220px" />
       </a>
       <p>
         {siteName} was funded by the National Science Foundation (NSF #2115773).
@@ -75,9 +76,12 @@ const groups = sections.filter((section) => section.pages.length > 0)
     mix-blend-mode: multiply;
   }
 
+  /* Packed to the top, so a taller column beside it can't stretch the space
+     between a heading and its list */
   .map {
     display: grid;
     gap: var(--space-6);
+    align-content: start;
   }
 
   h2 {
@@ -98,29 +102,30 @@ const groups = sections.filter((section) => section.pages.length > 0)
     margin: 0;
   }
 
+  /* Padding makes each link 2rem tall to tap, and a link that takes two
+     lines starts level with its neighbors */
   .links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2rem;
+    display: inline-block;
+    padding-block: var(--space-1);
     color: var(--color-ink);
     font-weight: 500;
     text-decoration-color: transparent;
   }
 
   .links a[aria-current] {
-    color: var(--color-violet);
+    color: var(--color-purple);
     font-weight: 700;
   }
 
   @media (hover: hover) {
     .links a:hover {
-      color: var(--color-violet);
+      color: var(--color-purple);
       text-decoration-color: currentColor;
     }
   }
 
-  /* Side by side, the three lists start on one line even when a heading
-     above one of them takes two */
+  /* Side by side, the three headings start on one line and so do the three
+     lists, even when one heading takes two lines */
   @media (min-width: 40rem) {
     .map {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -133,15 +138,24 @@ const groups = sections.filter((section) => section.pages.length > 0)
       grid-row: span 2;
       grid-template-rows: subgrid;
     }
-
-    h2 {
-      align-self: end;
-    }
   }
 
   @media (min-width: 64rem) {
     .inner {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+
+  /* With the room, the middle list is as wide as its heading, the longest of
+     the three, so every heading sits on one line */
+  @media (min-width: 75rem) {
+    .inner {
+      grid-template-columns: minmax(16rem, 1fr) auto;
+    }
+
+    .map {
+      grid-template-columns: auto max-content auto;
+      column-gap: var(--space-7);
     }
   }
 </style>

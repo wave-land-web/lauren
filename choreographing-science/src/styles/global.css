@@ -14,20 +14,17 @@
 /* ---------- 1. Tokens ---------- */
 
 :root {
-  /* The logo's four colors. Bright, so they're for stripes, bands and
-     borders; text uses the -ink version, which passes AA on white. */
+  /* The logo's four colors, exactly as they are in the logo, and nothing
+     else. Purple is the one dark enough to read: it's the menu bar, the
+     links and the buttons, with white on it. Green, pink and blue are for
+     stripes, bands, borders and bullets, never for words. */
   --color-green: #00b847;
   --color-pink: #f60673;
   --color-purple: #802183;
   --color-blue: #05adeb;
 
-  --color-green-ink: #007935;
-  --color-pink-ink: #c40058;
-  --color-blue-ink: #00668f;
-
-  /* The menu bar and links */
-  --color-violet: #993399;
-  --color-violet-dark: #7a2579;
+  /* Purple, pressed or pointed at */
+  --color-purple-dark: #651a68;
 
   /* Text and surfaces */
   --color-ink: #231a2a;
@@ -36,14 +33,13 @@
   --color-page: #ffffff;
   --color-white: #ffffff;
 
-  /* Each section has an accent and a pale tint of it for its title band.
-     A page sets its section on <body data-section>. */
-  --accent: var(--color-violet);
-  --accent-ink: var(--color-violet);
+  /* Each section has one of the four as its accent, and a pale tint of it
+     for its title band. A page sets its section on <body data-section>. */
+  --accent: var(--color-purple);
   --tint: #f6ecf6;
 
-  --font-sans: 'Montserrat Variable', system-ui, sans-serif;
-  --font-serif: 'IBM Plex Serif', Georgia, serif;
+  /* --font-sans (Montserrat) and --font-serif (IBM Plex Serif) are set in
+     astro.config.mjs, where the fonts are loaded */
 
   /* Type sizes: fluid between a phone and a laptop */
   --text-sm: 0.875rem;
@@ -54,8 +50,13 @@
   --text-h1: clamp(2rem, 1.5rem + 2.6vw, 3.25rem);
   --text-display: clamp(2rem, 1.4rem + 3vw, 3rem);
 
-  --leading-body: 1.7;
-  --leading-tight: 1.2;
+  /* Line heights. Body text gets more air once its lines are long (the
+     wider-screen value is set below the tokens); the bigger the type, the
+     less it needs. */
+  --leading-body: 1.6;
+  --leading-lead: 1.5;
+  --leading-heading: 1.25;
+  --leading-display: 1.12;
 
   /* Space: one scale, used for every gap and padding */
   --space-1: 0.25rem;
@@ -90,26 +91,31 @@
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration: 180ms;
+  --duration-page: 300ms; /* one page fading into the next */
 
   /* The menu bar's height, so a jump to a heading lands below it */
   --bar-height: 3.25rem;
 }
 
+@media (min-width: 40rem) {
+  :root {
+    --leading-body: 1.7;
+    --leading-lead: 1.6;
+  }
+}
+
 [data-section='team'] {
   --accent: var(--color-blue);
-  --accent-ink: var(--color-blue-ink);
   --tint: #e3f5fd;
 }
 
 [data-section='camp'] {
   --accent: var(--color-green);
-  --accent-ink: var(--color-green-ink);
   --tint: #e2f6e9;
 }
 
 [data-section='resources'] {
   --accent: var(--color-pink);
-  --accent-ink: var(--color-pink-ink);
   --tint: #feeaf2;
 }
 
@@ -144,6 +150,9 @@ body {
   font-size: var(--text-base);
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
+  /* A word too long for a phone's line (an email address, a link written
+     out) breaks instead of pushing the page sideways */
+  overflow-wrap: break-word;
 }
 
 main {
@@ -155,20 +164,21 @@ h2,
 h3,
 h4 {
   margin: 0;
-  line-height: var(--leading-tight);
-  text-wrap: balance;
+  line-height: var(--leading-heading);
 }
 
 h1 {
   font-family: var(--font-serif);
   font-size: var(--text-h1);
   font-weight: 400;
+  line-height: var(--leading-display);
   letter-spacing: -0.01em;
 }
 
 h2 {
   font-size: var(--text-h2);
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 h3 {
@@ -184,13 +194,26 @@ figure {
   margin: 0;
 }
 
+/* How lines break. Short text (headings, captions, labels) splits into
+   lines of about equal length; running text avoids leaving a word alone on
+   its last line. */
+h1,
+h2,
+h3,
+h4,
+figcaption,
+summary {
+  text-wrap: balance;
+}
+
 p,
-li {
+li,
+blockquote {
   text-wrap: pretty;
 }
 
 a {
-  color: var(--color-violet);
+  color: var(--color-purple);
   font-weight: 600;
   text-decoration-line: underline;
   text-decoration-thickness: 0.08em;
@@ -203,13 +226,13 @@ a {
 
 @media (hover: hover) {
   a:hover {
-    color: var(--color-violet-dark);
+    color: var(--color-purple-dark);
     text-decoration-color: currentColor;
   }
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-violet);
+  outline: 3px solid var(--color-purple);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -225,7 +248,7 @@ ul:not([class]) > li::marker {
 }
 
 ol:not([class]) > li::marker {
-  color: var(--accent-ink);
+  color: var(--color-purple);
   font-weight: 700;
 }
 
@@ -255,6 +278,17 @@ blockquote {
 
 blockquote em {
   font-style: inherit;
+}
+
+/* A <picture> only chooses which file its <img> shows; the <img> is laid
+   out as if the wrapper weren't there. Its <source> lines take no room: left
+   alone, each would become a cell of its own in a grid. */
+picture {
+  display: contents;
+}
+
+source {
+  display: none;
 }
 
 img,
@@ -326,7 +360,7 @@ svg {
 
 .lead {
   font-size: var(--text-lead);
-  line-height: 1.6;
+  line-height: var(--leading-lead);
 }
 
 .visually-hidden {
@@ -398,7 +432,7 @@ svg {
   min-height: 2.75rem;
   padding: var(--space-2) var(--space-5);
   border-radius: var(--radius-pill);
-  background: var(--color-violet);
+  background: var(--color-purple);
   color: var(--color-white);
   font-weight: 600;
   line-height: 1.3;
@@ -416,7 +450,7 @@ svg {
 
 @media (hover: hover) {
   .button:hover {
-    background: var(--color-violet-dark);
+    background: var(--color-purple-dark);
     color: var(--color-white);
     transform: translateY(-1px);
     box-shadow: var(--shadow-md);
@@ -452,6 +486,7 @@ svg {
   text-align: center;
   text-decoration: none;
   line-height: 1.35;
+  text-wrap: balance;
 }
 
 .download img {
@@ -488,6 +523,20 @@ svg {
   aspect-ratio: 16 / 9;
   background: var(--color-ink);
   border: 0;
+}
+
+/* Pages fade into one another, the same way laurenvogelstein.com's do.
+   (Browsers without cross-document view transitions change pages as before.) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-page);
+  animation-timing-function: var(--ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
