@@ -18,10 +18,13 @@ export function linkAnnotation() {
         name: 'href',
         title: 'Web address',
         description:
-          'Paste the full address, starting with https://. For a page on this site, the part after laurenvogelstein.com is enough, like /lab/. For an email address, start with mailto:',
+          'Paste the full address, starting with https://. For an email link, type mailto: and then the email address.',
         type: 'url',
         validation: (rule) =>
-          rule.required().uri({ scheme: ['http', 'https', 'mailto'], allowRelative: true }),
+          rule
+            .required()
+            .uri({ scheme: ['http', 'https', 'mailto'], allowRelative: true })
+            .error('Paste the full web address, starting with https://'),
       }),
     ],
   })

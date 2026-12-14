@@ -1,6 +1,7 @@
 import { defineConfig } from 'sanity'
 import { presentationTool } from 'sanity/presentation'
 import { structureTool } from 'sanity/structure'
+import { PublishNote } from './src/sanity/components/PublishNote'
 import { resolve } from './src/sanity/presentation/resolve'
 import { dataset, projectId } from './src/sanity/project'
 import { schemaTypes, singletons } from './src/sanity/schemaTypes'
@@ -31,8 +32,9 @@ export default defineConfig({
   projectId,
   dataset,
   plugins: [
-    structureTool({ structure }),
+    structureTool({ title: 'Content', structure }),
     presentationTool({
+      title: 'Preview',
       resolve,
       previewUrl: { initial: previewOrigin },
       allowOrigins: ['http://localhost:*', previewOrigin],
@@ -44,7 +46,15 @@ export default defineConfig({
     templates: (templates) =>
       templates.filter(({ schemaType }) => !singletonTypes.has(schemaType)),
   },
+  form: { components: { input: PublishNote } },
+  // One person edits this site, a page at a time. Scheduling, releases, tasks
+  // and comments are more than that needs, so they're out of the way.
+  releases: { enabled: false },
+  scheduledDrafts: { enabled: false },
+  tasks: { enabled: false },
+  announcements: { enabled: false },
   document: {
+    comments: { enabled: false },
     actions: (actions, { schemaType }) =>
       singletonTypes.has(schemaType)
         ? actions.filter(({ action }) => action && singletonActions.has(action))

@@ -11,7 +11,7 @@ export const home = defineType({
     defineField({
       name: 'intro',
       title: 'Opening line',
-      description: 'The larger text beside the photo.',
+      description: 'The larger text beside the photo. One or two sentences.',
       type: 'text',
       rows: 4,
       validation: (rule) => rule.required(),
@@ -25,7 +25,7 @@ export const home = defineType({
           name: 'alt',
           title: 'Describe the photo',
           description:
-            'One sentence for people who can\'t see it, read aloud by screen readers. Say who and what is in it.',
+            "One sentence saying who and what is in it. Screen readers read it aloud to people who can't see the photo.",
           type: 'string',
           validation: (rule) => rule.required(),
         }),
@@ -34,19 +34,19 @@ export const home = defineType({
     }),
     defineField({
       name: 'researching',
-      description: 'The blue block.',
+      description: 'The blue "Researching" block: what you are working on now.',
       type: 'richText',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'teaching',
-      description: 'The green block.',
+      description: 'The green "Teaching" block: what you are teaching now.',
       type: 'richText',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'advising',
-      description: 'The purple block.',
+      description: 'The purple "Advising" block: who you are advising now.',
       type: 'richText',
       validation: (rule) => rule.required(),
     }),

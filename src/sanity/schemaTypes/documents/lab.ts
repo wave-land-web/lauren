@@ -7,29 +7,32 @@ import { defineArrayMember, defineField, defineType } from 'sanity'
  */
 export const lab = defineType({
   name: 'lab',
-  title: 'Lab',
+  title: 'Lab page',
   type: 'document',
   icon: UsersIcon,
   fields: [
     defineField({
       name: 'goals',
-      description: "A short summary of the lab's goals.",
+      title: 'Lab goals',
+      description:
+        "A short summary of what the lab is for. Like every part of this page, it's left off the page while it's empty.",
       type: 'richText',
     }),
     defineField({
       name: 'yearHeading',
       title: 'This year: heading',
-      description: 'The year the text below is about, like "2026-2027".',
+      description: 'The heading over the text below, like "2026-2027".',
       type: 'string',
     }),
     defineField({
       name: 'yearBody',
       title: 'This year: what the lab is doing',
+      description: 'What the lab is working on this year.',
       type: 'richText',
     }),
     defineField({
       name: 'students',
-      description: 'Drag to change the order they appear in.',
+      description: 'Add each student with the button below. Drag them into the order you want.',
       type: 'array',
       of: [
         defineArrayMember({
@@ -45,14 +48,14 @@ export const lab = defineType({
             defineField({
               name: 'photo',
               description:
-                'Shown as a square. After uploading, drag the circle onto the face so it stays in the picture.',
+                'Optional. Shown as a square. To keep the face in the picture, click the crop icon on the photo and drag the circle onto the face.',
               type: 'image',
               options: { hotspot: true },
             }),
             defineField({
               name: 'bio',
               title: 'Short bio',
-              description: 'Two or three sentences.',
+              description: 'Two or three sentences about them and their work.',
               type: 'text',
               rows: 4,
               validation: (rule) => rule.required(),
@@ -66,9 +69,9 @@ export const lab = defineType({
       name: 'prospectiveStudents',
       title: 'Prospective doctoral students',
       description:
-        'What someone thinking of applying should know. The "Email me" button under it stays.',
+        'What someone thinking of applying should know. While it\'s empty, the page says you are looking for doctoral students in Technology, Media, and Learning. The "Email me" button always shows.',
       type: 'richText',
     }),
   ],
-  preview: { prepare: () => ({ title: 'Lab' }) },
+  preview: { prepare: () => ({ title: 'Lab page' }) },
 })

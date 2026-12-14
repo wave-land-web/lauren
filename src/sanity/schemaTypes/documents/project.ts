@@ -11,14 +11,16 @@ export const project = defineType({
   fields: [
     defineField({
       name: 'title',
+      title: 'Project name',
+      description: 'As it appears on the project\'s card on the Research page.',
       type: 'string',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'slug',
-      title: 'Short name for links',
+      title: 'Link name',
       description:
-        "Made from the title. Press Generate once for a new project, then leave it alone: it's how the site finds the project's icon.",
+        'For a new project, press Generate, then leave it alone. Changing it later breaks links to the project and loses its icon.',
       type: 'slug',
       options: { source: 'title' },
       validation: (rule) => rule.required(),
@@ -34,7 +36,7 @@ export const project = defineType({
     defineField({
       name: 'status',
       title: 'Current or previous?',
-      description: 'Which filter on the Research page shows this project.',
+      description: 'Whether it shows under Current or Previous on the Research page.',
       type: 'string',
       options: {
         list: [
@@ -48,6 +50,7 @@ export const project = defineType({
     }),
     defineField({
       name: 'links',
+      title: 'Link buttons',
       description:
         'Optional. Buttons at the top of the write-up, like "Project Website" or "NSF Award".',
       type: 'array',
@@ -66,8 +69,13 @@ export const project = defineType({
             defineField({
               name: 'url',
               title: 'Web address',
+              description: 'The full address, starting with https://',
               type: 'url',
-              validation: (rule) => rule.required().uri({ scheme: ['http', 'https'] }),
+              validation: (rule) =>
+                rule
+                  .required()
+                  .uri({ scheme: ['http', 'https'] })
+                  .error('Paste the full web address, starting with https://'),
             }),
           ],
           preview: { select: { title: 'label', subtitle: 'url' } },
@@ -78,7 +86,7 @@ export const project = defineType({
       name: 'body',
       title: 'Write-up and publications',
       description:
-        'What the project is, then its publications, one per paragraph. Make your own name bold, put titles of proceedings and journals in italics, and end each citation with a link to the paper (the word "PDF" or "Citation", linked).',
+        'Describe the project, then list its publications, one per paragraph. In each citation: your name in bold, the journal or proceedings in italics, and a linked "PDF" or "Citation" at the end.',
       type: 'richText',
       validation: (rule) => rule.required(),
     }),
