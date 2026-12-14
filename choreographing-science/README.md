@@ -1,7 +1,7 @@
 # Choreographing Science
 
 The Choreographing Science project site, moved from terc.edu/choreographing-science to
-choreographingscience.laurenvogelstein.com. An Astro site, built to static HTML. It lives in
+choreographing-science.laurenvogelstein.com. An Astro site, built to static HTML. It lives in
 Lauren Vogelstein's repo but is its own project, with its own Netlify site (base directory:
 `choreographing-science`).
 

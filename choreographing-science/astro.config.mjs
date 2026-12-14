@@ -8,7 +8,7 @@ const plexSerif = '@fontsource/ibm-plex-serif/files/ibm-plex-serif-latin'
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://choreographingscience.laurenvogelstein.com',
+  site: 'https://choreographing-science.laurenvogelstein.com',
   // Every address ends in a slash, in dev as on the live site
   trailingSlash: 'always',
   // Astro 7 strips whitespace the way JSX does by default, which can drop the
