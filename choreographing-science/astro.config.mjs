@@ -16,6 +16,10 @@ export default defineConfig({
   // long-form text, so whitespace is only removed where HTML says it's safe.
   compressHTML: true,
   integrations: [sitemap()],
+  // The build reads this folder's tsconfig only. Left to find one by itself,
+  // Vite also picks up the main site's tsconfig in the folder above, which
+  // can't be read where only this folder's packages are installed (Netlify).
+  vite: { tsconfig: './tsconfig.json' },
   // Astro serves the fonts from this site and gives each a fallback sized to
   // match, so the text doesn't jump when the font arrives. Layout.astro puts
   // them on the page as --font-sans and --font-serif.
