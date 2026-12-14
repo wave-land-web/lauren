@@ -18,15 +18,26 @@ export interface Props extends HTMLAttributes<'div'> {
   href?: string
   /** An icon from src/icons, shown above the title */
   icon?: SvgComponent
+  /** The id of a <dialog> its button opens, with no script where browsers can */
+  opens?: string
 }
 
-const { title, description, href, icon: Icon, class: className, ...attributes } = Astro.props
+const {
+  title,
+  description,
+  href,
+  icon: Icon,
+  opens,
+  class: className,
+  ...attributes
+} = Astro.props
 const Target = href ? 'a' : 'button'
+const command = !href && opens ? { commandfor: opens, command: 'show-modal' } : {}
 ---
 
 <div class:list={['open-card card', className]} {...attributes}>
   {Icon && <Icon aria-hidden="true" class="icon" />}
-  <h3><Target class="target" href={href}>{title}</Target></h3>
+  <h3><Target class="target" href={href} {...command}>{title}</Target></h3>
   <p>{description}</p>
   <span class="icon-button" aria-hidden="true"><ArrowRight /></span>
 </div>

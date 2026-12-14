@@ -17,6 +17,8 @@
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/montserrat": "^5.2.8",
     "@fontsource/ibm-plex-serif": "^5.2.7",
+    "@portabletext/to-html": "^6.0.0",
+    "@sanity/client": "^8.18.0",
     "astro": "^7.4.14"
   },
   "devDependencies": {

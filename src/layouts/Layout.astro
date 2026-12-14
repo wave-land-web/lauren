@@ -1,7 +1,9 @@
 ---
 import cooperBold from '../assets/fonts/CooperBT-Bold.woff2?url'
 import cooperLight from '../assets/fonts/CooperBT-Light.woff2?url'
+import { VisualEditing } from '@sanity/astro/visual-editing'
 import Footer from '../components/sections/Footer.astro'
+import { visualEditing } from '../sanity/lib/client'
 import '../styles/global.css'
 
 export interface Props {
@@ -11,7 +13,9 @@ export interface Props {
   noindex?: boolean
 }
 
-const { title, description, noindex = false } = Astro.props
+// The editing preview is never for search engines (its headers say so too,
+// in src/middleware.ts)
+const { title, description, noindex = visualEditing } = Astro.props
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const socialImageURL = new URL('/og.jpg', Astro.site)
 const socialImageAlt = 'Lauren Vogelstein dancing outdoors, laughing, one arm raised'
@@ -112,5 +116,8 @@ const socialImageAlt = 'Lauren Vogelstein dancing outdoors, laughing, one arm ra
     <a class="skip-link" href="#content">Skip to content</a>
     <slot />
     <Footer />
+    {/* Click-to-edit, for the editor's Presentation tool. Only the editing
+        preview loads it; the live site gets nothing from this line. */}
+    <VisualEditing enabled={visualEditing} />
   </body>
 </html>

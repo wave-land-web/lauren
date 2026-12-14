@@ -25,7 +25,10 @@ npm run build    # static site in dist/
   the row of pages under each title and the footer are drawn from it.
 - `src/pages/`: one file per page. Addresses are the same as on the TERC site, so old links
   carry over once TERC redirects. `public/_redirects` does the same for the old PDF addresses.
-- `src/data/publications.ts`: the publications on Research Findings. To add one, copy an entry.
+- `src/sanity.ts`: reads the publications on Research Findings from Sanity as the site is
+  built. Lauren adds and edits them in the editor at laurenvogelstein.com/admin ("Choreographing
+  Science: publications"), and publishing there rebuilds this site. Their fields are defined in
+  the main site (`src/sanity/schemaTypes/documents/findingsPublication.ts`).
 - `src/components/Person.astro`: one person on the People page: name, photo and bio.
 - `src/components/Video.astro`: a video served from this site, behind a still.
 - `src/styles/global.css`: the design system. Every color, size and space, how plain HTML

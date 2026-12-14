@@ -7,3 +7,10 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# The editor is for Lauren, not for search engines (also robots.txt, and it's
+# left out of the sitemap)
+/admin
+  X-Robots-Tag: noindex
+/admin/*
+  X-Robots-Tag: noindex

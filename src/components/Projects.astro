@@ -1,764 +1,41 @@
 ---
+import { stegaClean } from '@sanity/client/stega'
 import type { SvgComponent } from 'astro/types'
 import X from '../icons/phosphor/x.svg'
+import { client, visualEditing } from '../sanity/lib/client'
+import { PROJECTS_QUERY } from '../sanity/lib/queries'
+import { renderText } from '../sanity/lib/text'
 import OpenCard from './OpenCard.astro'
 
-// Each project's icon is the file in src/icons/projects named for its id. A
-// missing one stops the build, so a card never ships without its icon.
+// The projects are written in the editor (/admin, "Research projects") and
+// listed in the order they're dragged into there.
+//
+// Each project's icon is the file in src/icons/projects named for its short
+// name. A project added in the editor has none until one is drawn, and wears
+// the general one meanwhile.
 const icons = import.meta.glob<SvgComponent>('../icons/projects/*.svg', {
   eager: true,
   import: 'default',
 })
-const iconFor = (id: string) => {
-  const icon = icons[`../icons/projects/${id}.svg`]
-  if (!icon) throw new Error(`No icon for project "${id}": add src/icons/projects/${id}.svg`)
-  return icon
-}
+const iconFor = (slug: string) =>
+  icons[`../icons/projects/${slug}.svg`] ?? icons['../icons/projects/project.svg']
 
-const projectData = [
-  {
-    id: 'choreographing-science',
-    title: 'Choreographing Science',
-    description: '(Co-PI NSF AISL Award #2115773 2021-2025)',
-    type: 'current',
-    modalHtml: /* HTML */ `
-      <h2>Choreographing Science</h2>
-      <div class="links">
-        <a
-          href="https://www.terc.edu/choreographing-science/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Project Website</a
-        >
-        <a
-          href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2115773&HistoricalAwards=false"
-          target="_blank"
-          rel="noopener noreferrer"
-          >NSF Award</a
-        >
-      </div>
-      <p>
-        This is an NSF funded AISL design based research project aimed at developing dance-science
-        camps for middle schoolers, scientists, and choreographers to collaboratively engage in
-        scientific inquiry that leverages choreographic modeling and agent based modeling. Our
-        primary aims are for scientists to see youths' ideas and dance-based perspectives as
-        generative for their research and for middle schoolers to feel valued in authentic
-        scientific inquiry. Our findings point to the expansive use of dance to support new ideas of
-        science concepts through robust and equitable forms of participation.
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Wagh, A., Champion, D. (2025). Towards Expansive and
-        Equitable Modeling: Syncretic Modeling through the Lenses of Dance, Science, and
-        Computation. In
-        <em
-          >Proceedings of the 19th International Conference of the Learning Sciences-ICLS 2025</em
-        >, pp. 1449-1453. International Society of the Learning Sciences.
-        <a
-          href="https://repository.isls.org/bitstream/1/11293/1/ICLS2025_1449-1453.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >PDF</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, & Steinberg, R. (2026). Designing at the Speed of Trust:
-        Unearthing implicit values & vibes. In
-        <em
-          >Proceedings of the 20th International Conference of the Learning Sciences-ICLS 2026</em
-        >, pp. 1958-1962. International Society of the Learning Sciences.
-        <a
-          href="https://doi.org/10.22318/icls2026.371716"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Champion, D., Wagh, A., & Appleby, L. (2024) Growing into
-        Collective Forms of Scientific Inquiry: The dignifying affirmation of timid, half-baked
-        ideas.
-        Published in the
-        <em
-          >proceedings of the International Society of the Learning Sciences Annual Meeting 2024</em
-        >.
-        <a
-          href="https://repository.isls.org/bitstream/1/10651/1/ICLS2024_1179-1182.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >PDF</a
-        >
-      </p>
-      <p>
-        Wagh, A., <strong>Vogelstein, L.</strong>, & Champion, D. (2024). Fused Representations:
-        Linking Choreographic and Digital NetLogo Modeling through Intermodal Inquiry.
-        Published in the
-        <em
-          >proceedings of the International Society of the Learning Sciences Annual Meeting 2024</em
-        >.
-        <a
-          href="https://repository.isls.org/bitstream/1/11160/1/ICLS2024_714-721.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >PDF</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong> (2024). Using Choreographic Lenses to Provide Evidence of
-        (Embodied) Learning: Pushing beyond word-based evidence of changes in participation. In
-        <strong>Vogelstein, L.</strong> & Woods, P. symposium, Doing Learning Sciences Research In &
-        Through the Arts.
-        Published in the
-        <em
-          >proceedings of the International Society of the Learning Sciences Annual Meeting 2024</em
-        >.
-        <a
-          href="https://repository.isls.org/bitstream/1/10851/1/ICLS2024_2013-2020.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >PDF</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Burley, X., Springer, A., Champion, D., Wagh, A.,
-        Steinberg, R., & Varone, D. (2024). Leveraging co-analysis to disrupt normative citation
-        practices in interdisciplinary collaborations with artists. In Pierson, A., & Keifert, D. T.
-        symposium, Co-Research in Video Analysis: Shifts Towards Ethical Validity.
-        Published in the
-        <em
-          >proceedings of the International Society of the Learning Sciences Annual Meeting 2024</em
-        >.
-        <a
-          href="https://repository.isls.org/bitstream/1/10834/1/ICLS2024_1894-1901.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >PDF</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Steinberg, R., Thomas, C., Champion, D., Wagh, A., &
-        Appleby, L. (2024). Cultivating care through choreographic forms of interaction analysis. In
-        Love, C. & Jen, T. symposium, Caring Relations Across Interaction Analysis Labs.
-        Published in the
-        <em
-          >proceedings of the International Society of the Learning Sciences Annual Meeting 2024</em
-        >.
-        <a
-          href="https://repository.isls.org/bitstream/1/10839/1/ICLS2024_1926-1933.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >PDF</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Champion, D., & Wagh, A. (2022, April).
-        <em>Conjecture Mapping Design & Theoretical Conjectures Explicitly to a Funding Audience</em
-        >. Paper presented in
-        symposium Conjecture Mapping: New Approaches to broadening processes of educational design
-        research at the 2022 American Education Research Association Conference San Diego, CA.
-      </p>
-    `,
-  },
-  {
-    id: 'algorithmic-audits-by-youth',
-    title: 'Algorithmic Audits by Youth',
-    description: '(Postdoctoral Associate 2023-2024)',
-    type: 'current',
-    modalHtml: /* HTML */ `
-      <h2>Algorithmic Audits by Youth</h2>
-      <div class="links">
-        <a
-          href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2333469&HistoricalAwards=false"
-          target="_blank"
-          rel="noopener noreferrer"
-          >NSF Award</a
-        >
-      </div>
-      <p>
-        This NSF funded RAPID ITEST project addresses the need to support high schooler's emergent
-        understandings of the biases inherent in Artificial Intelligence (AI) and Machine Learning
-        (ML) systems as these technologies rapidly develop and influence their everyday lives. The
-        project, which includes phases of student co-design sessions, after school programming, and
-        summer computational design workshops, incorporates participatory design research to expand
-        conceptual clarity on algorithm auditing as an embodied computational literacy. The aims of
-        this project are to (1) understand students' everyday engagement with TikTok filters as
-        existing audit-like practices and AI/ML literacies and (2) explore how leveraging these
-        audit practices to design their own filters can support their understandings of biases in
-        AI/ML systems. As a postdoctoral associate on this project, my research has focused on youth
-        participants' critical understandings of how AI/ML technologies (mis)represent their bodies.
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Morales-Navarro, L., Kafai, Y., & Metaxa, D. (Under
-        review). Youth Auditing for Algorithmic Justice as Computational Empowerment.
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Konda, V., Fields, D., Kafai, Y., Morales-Navarro, L., &
-        Metaxa, D. (2025). Rapid Testing, Duck Lips, and Tilted Cameras: Youth Everyday Algorithm
-        Auditing Practices with Generative AI Filters. In
-        <em
-          >Proceedings of the 19th International Conference of the Learning Sciences-ICLS 2025</em
-        >, pp. 1844-1848. International Society of the Learning Sciences.
-        <a
-          href="https://repository.isls.org/bitstream/1/11377/1/ICLS2025_1844-1848.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >PDF</a
-        >
-      </p>
-      <p>
-        Morales-Navarro, L., Kafai, Y. B., <strong>Vogelstein, L.</strong>, Yu, E., & Metaxa, D.
-        (2025). Learning About Algorithm Auditing in Five Steps: Scaffolding How High School Youth
-        Can Systematically and Critically Evaluate Machine Learning Applications. In
-        <em>Proceedings of the AAAI Conference on Artificial Intelligence</em> (Vol. 39, No. 28, pp.
-        29186-29194).
-        <a
-          href="https://ojs.aaai.org/index.php/AAAI/article/view/35192"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Morales-Navarro, L., Fields, D., Kafai, Y., & Metaxa, D.
-        (Under Review). Toward Syncretic AI Auditing Activities: What teens' everyday engagement
-        with apps from Pinterest to TikTok reveals about transformative agency.
-      </p>
-    `,
-  },
-  {
-    id: 'pila-cs',
-    title: 'PiLa-CS',
-    description: '(Postdoctoral Associate 2022-2024)',
-    type: 'previous',
-    modalHtml: /* HTML */ `
-      <h2>PiLa-CS</h2>
-      <div class="links">
-        <a href="https://www.pila-cs.org/" target="_blank" rel="noopener noreferrer"
-          >Project Website</a
-        >
-        <a
-          href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1837446"
-          target="_blank"
-          rel="noopener noreferrer"
-          >NSF Award</a
-        >
-      </div>
-      <p>
-        Participating in Literacies and Computer Science (PiLa-CS) is an NSF STEM+C (PIs Drs.
-        Christopher Hoadley, Jasmine Ma, & Laura Ascenzi-Moreno) Research Practice Partnership
-        between New York City schools and researchers at New York University and the City University
-        of New York to support bi/multilingual kids participating in the CS for All initiative. My
-        role in the project focused on supporting and learning from teachers as they developed
-        equity-oriented design and teaching practices for integrating CS into their classrooms of
-        bi/multilingual learners. Through co-design of professional development sessions and follow
-        up observations and interviews with teachers, we explored the theoretical and design-based
-        implications of using syncretism to bring together everyday and academic ways of knowing in
-        ways that disrupt hegemonic knowledge hierarchies.
-      </p>
-      <p>
-        Advancing Educational Equity in Computer Science: A guide for educators and their allies.
-        Written & Edited by Computer Science Educational Justice Collective. Published by SUNY
-        Press. (2025)
-        <a
-          href="https://aeecs.pressbooks.sunycreate.cloud/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Book Website</a
-        >
-      </p>
-      <p>
-        Daniel, B., <strong>Vogelstein, L.</strong>, Vogel, S., & Hoadley, C. (2026). What
-        conversation is this code a part of? In Ayalon, A. symposium, Advancements in Equity
-        Research in Computing Through Embodiment Computational Framework. In
-        <em
-          >Proceedings of the 20th International Conference of the Learning Sciences-ICLS 2026</em
-        >, pp. 2463-2464. International Society of the Learning Sciences.
-        <a
-          href="https://repository.isls.org/bitstream/1/12961/1/ICLS2026_2461-2470.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >PDF</a
-        >
-      </p>
-      <p>
-        Hoadley, C., Vogel, S., <strong>Vogelstein, L.</strong>, & Daniel, B. (2026). Bridging
-        Research and Practice: Expanding Access to Transformative Computer Science Teacher Learning.
-        In
-        <em
-          >Proceedings of the 20th International Conference of the Learning Sciences-ICLS 2026</em
-        >, pp. 2693-2695. International Society of the Learning Sciences.
-        <a
-          href="https://doi.org/10.22318/icls2026.725975"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Ma, J. Y., Vogel, S., Radke, S., Hoadley, C.,
-        Ascenzi-Moreno, L., Barrales, W., Wy, J., & Wu, F. (2024). “An interesting mental exercise”:
-        Making space for teachers' syncretic pedagogical content knowledge. In Jones, K., & McBride,
-        C. symposium, Applying Syncretic Frameworks in the Learning Sciences.
-        Published in the
-        <em
-          >proceedings of the International Society of the Learning Sciences Annual Meeting 2024</em
-        >.
-        <a
-          href="https://repository.isls.org/bitstream/1/10853/1/ICLS2024_2021-2028.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >PDF</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, McBride, C., Ma, J., Wilkerson, M., Vogel, S., Barrales,
-        W., Ascenzi-Moreno, L., Hoadley, C., & Gutiérrez, K. (2023). Storytelling “in theory”:
-        Re-imagining computational literacies through the lenses of syncretism and translanguaging.
-        In
-        <em
-          >Proceedings of the International Society of the Learning Sciences Annual Meeting 2023
-          ICLS</em
-        >, 800-807.
-        <a
-          href="https://repository.isls.org/handle/1/10331"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        James, S., <strong>Vogelstein, L.</strong>, Ma, J., Vogel, S., Barrales, W., Ascenzi-Moreno,
-        L., & Hoadley, C. (2023). Research as Relational: Stories of ever-present learning between
-        undergraduate research interns and project researchers. In
-        <em
-          >Proceedings of the International Society of the Learning Sciences Annual Meeting 2023
-          ICLS</em
-        >, 617-624. Nominated for best student paper award.
-        <a
-          href="https://repository.isls.org/handle/1/10306"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, & McBride, C. (Under Review). Expansive Pedagogies in the
-        Boundaries: Teacher sensemaking about syncretic designs for generative computing learning.
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Vogel, S., Ma, J. Y., Hoadley, C., Ascenzi-Moreno, L., &
-        Barrales, W. (April, 2024).
-        <em
-          >In-Service CS Teachers' & Researchers' Notions of Equity in a Professional Learning
-          Community</em
-        >. 2024 American Education Research Association Conference Philadelphia, PA.
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Vogel, S., Hoadley, C., Radke, S. C., Ascenzi-Moreno, L.,
-        Ma, J. Y., Barrales, W., & James, S. (2023, April).
-        <em
-          >Moving Towards Syncretic Literacies to Validate Student Sense-Making in
-          Computing-Integrated Language Arts</em
-        >. 2023 American Education Research Association Conference Chicago, IL.
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Vogel, S., Barrales, W., Ascenzi-Moreno, L., Hoadley, C., &
-        Ma, J. (2022, April).
-        <em
-          >Translanguaging Towards More Expansive Computing Education: Reflections from a
-          Professional Learning Community</em
-        >. 2022 American Education Research Association Conference San Diego, CA.
-      </p>
-    `,
-  },
-  {
-    id: 'camps',
-    title: 'CAMPS',
-    description: '(Graduate Research Assistant 2017-2021)',
-    type: 'previous',
-    modalHtml: /* HTML */ `
-      <h2>CAMPS</h2>
-      <p>
-        Computational And Mathematics Play Spaces (CAMPS) was a design based research NSF funded
-        STEM+C study (PIs Drs. Melissa Gresalfi & Corey Brady) aimed at exploring how to incorporate
-        mathematical and computational thinking together in the context of art making. As a graduate
-        research assistant on the project, I leveraged my expertise on embodiment and dance to
-        co-design dance-based math & computational activities with dancers and support middle school
-        teachers to lead these activities in a summer day-camp for middle school learners.
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Steinberg, R., Thomas, C., & Brady, C. (Under Review,
-        Revise & Resubmit). Interdisciplinary Collaboration in Design Research: A process of
-        composing across design, analysis, and relations. <em>Cognition & Instruction</em>.
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, & Brady, C. (2019). Taking the patch perspective: A
-        Comparative analysis of a patch based participatory simulation. In
-        <em>Proceedings of the 2019 Conference on Computer Supported Collaborative Learning</em>
-        Lyon, France, 512-519.
-        <a href="https://repository.isls.org/handle/1/1611" target="_blank" rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        Brady, C., & <strong>Vogelstein, L</strong>. (2020) Patches as an expressive medium for
-        agent-based modeling and programming. <em>Proceedings of Constructionism, 2020</em>,
-        436-448.
-        <a
-          href="https://hdl.handle.net/2262/92768"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        Brady, C. & <strong>Vogelstein, L.</strong> (2023). Epistemic Rekeying: Epistemic tensions
-        across disciplines as opportunities for artistic response. In
-        <em
-          >Proceedings of the Annual Conference of the North American Chapter of the International
-          Group for the Psychology of Mathematics Education 2023 Volume 2</em
-        >, 301-309.
-        <a
-          href="https://www.pmena.org/pmenaproceedings/PMENA%2045%202023%20Proceedings%20Vol%202.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Brady, C., Steinberg, R., & Thomas, C. (2021). Developing
-        computational double awareness through rule-based dance games. In
-        <strong>Vogelstein, L</strong>. & Solomon, F. symposium, Embodying, STEM: Learning at the
-        Intersection of Dance and STEM.
-        In
-        <em
-          >Proceedings of the International Society of the Learning Sciences Annual Meeting 2021</em
-        >, 819-826.
-        <a
-          href="https://repository.isls.org/handle/1/7588"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein. L.</strong>, Brady, C., Steinberg, R., Thomas, C. (2021). Flares in the
-        soup game: Improvisational collective choreography and computational expressivity. In Wagh,
-        A. & Dickies, A. symposium, Expansive Modeling: Broadening the scope of modeling in K-12
-        education. In
-        <em
-          >Proceedings of the International Society of the Learning Sciences Annual Meeting 2021</em
-        >, 832-833.
-        <a
-          href="https://repository.isls.org/handle/1/7589"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        Brady, C., <strong>Vogelstein, L.</strong>, Gresalfi, M., Knowe, M. (2021). Circular
-        reasoning: Shifting epistemological frames across mathematics and coding activities.
-        In <em>Proceedings of the Psychology of Mathematics Education North American Chapter</em>
-        annual meeting, Philadelphia, PA, 1182-1190.
-        <a
-          href="https://www.pmena.org/pmenaproceedings/PMENA%2043%202021%20Proceedings.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        Gresalfi, M., Bell, A., Brady, C., & <strong>Vogelstein, L.</strong> (2019). Same place, new
-        rules: The joint accomplishment of engagement. In Cheng, B. H. symposium, Theorizing and
-        measuring collective productive disciplinary engagement. In
-        <em>Proceedings of the 2019 Conference on Computer Supported Collaborative Learning</em>,
-        Lyon, France, 775-782.
-        <a
-          href="https://repository.isls.org/handle/1/4504"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-    `,
-  },
-  {
-    id: 'physical-research',
-    title: 'Physical Research',
-    description: '(2017-2022)',
-    type: 'previous',
-    modalHtml: /* HTML */ `
-      <h2>Physical Research</h2>
-      <p>
-        A two year ethnographic study of a contemporary dance company's choreographic inquiry
-        practice they referred to as “physical research.” As the second study of my dissertation, I
-        attended rehearsals weekly over the course of two seasons of the company's work to document
-        their practice of physical research via field notes and video recordings. Findings have
-        pointed to the interactional structure of physical research as an embodied and ensemble
-        practice in which a choreographer and dancers create proposals and responses to each others'
-        ideas physically as they learn together.
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong> (2021). Mathematical physical research: Mathematical agency
-        in the practices of professional dancers.
-        <em
-          >Proceedings of the International Society of the Learning Sciences Annual Meeting 2021</em
-        >
-        (pp. 299-306). Best student paper nominee for Learning Sciences.
-        <a
-          href="https://drive.google.com/file/d/1NuYhdOKDgpp_omNH6qXKYmAh2G5_c9iv/view"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong> (2020) Physical research: Professional dancers exploring
-        collective possibilities in a solidifying substrate.
-        <em>Proceedings of the International Conference of the Learning Sciences</em>, 2020,
-        737-739.
-        <a
-          href="https://repository.isls.org/handle/1/6741"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong> & Hall, R. (2020). The push that never made sense to me: the
-        substrate of dancers' professional intrinsic and extrinsic vision. In Keifert, D. T. &
-        Enyedy, N. symposium, Analytical designs: Goodwin's substrates as a tool for studying
-        learning. In <em>proceedings of the International Conference of the Learning Sciences</em>,
-        2020, 1471-1478.
-        <a
-          href="https://repository.isls.org/handle/1/6352"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L</strong> & Radke, S. (2020). Making use of video for other purposes:
-        When participants use video data as part of their practice. In Hennessey Elliott, C. &
-        Radke, S. symposium, Whose video?: Surveying implications for participants engagement in
-        video recording practices in ethnographic research. In
-        <em>proceedings of the International Conference of the Learning Sciences</em>, 2020,
-        414-421.
-        <a
-          href="https://repository.isls.org/handle/1/6666"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-    `,
-  },
-  {
-    id: 'ensemble-math',
-    title: 'Ensemble Math',
-    description: '(2017-2022)',
-    type: 'previous',
-    modalHtml: /* HTML */ `
-      <h2>Ensemble Math</h2>
-      <p>
-        The first study in my dissertation explored how reenacting ensemble choreography could be
-        the grounds for expansive mathematical activity. Designed as a Vygotskian double stimulation
-        interview, participants in small groups viewed a mathematically salient piece of
-        <a
-          href="https://www.youtube.com/watch?v=N_qXm9HY9Ro"
-          target="_blank"
-          rel="noopener noreferrer"
-          >ensemble choreography from the Rio Olympic opening ceremony</a
-        >
-        and then were given the task of reenacting certain movement phrases (e.g., folding a similar
-        square prop into a triangle). I interviewed four quartets for this project, two quartets of
-        middle school youth, one quartet of scientists who became STEM educators, one quartet of
-        professional dancers.
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Brady, C., & Hall, R. (2019). Reenacting mathematical
-        concepts found in large-scale dance performance can provide both material and method for
-        ensemble learning. <em>ZDM Mathematics Education</em> 51(2).
-        <a
-          href="https://link.springer.com/article/10.1007/s11858-019-01030-2"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        <strong>Vogelstein, L.</strong>, Brady, C., & Hall, R. (2017). Putting our bodies on the
-        line: Mathematizing ensemble performances. In Proceedings of the
-        <em>Psychology of Mathematics Education North American Chapter</em> annual meeting,
-        Indianapolis, IA, 383-386.
-        <a
-          href="https://www.pmena.org/pmenaproceedings/PMENA%2039%202017%20Proceedings.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        Hall, R., & <strong>Vogelstein, L</strong>. (2018). How did they do that? Using
-        video-elicited re-enactments to invite ensemble learning in mathematical activity. In
-        Nemirovsky, R. symposiym Video Data and the Learning Event: Four Case Studies. In
-        <em>Proceedings of the International Conference of the Learning Sciences</em>, London,
-        England, 1195-1202.
-        <a
-          href="https://repository.isls.org/bitstream/1/593/1/266.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-    `,
-  },
-  {
-    id: 'gem-step',
-    title: 'GEM STEP',
-    description: '(Graduate Research Assistant 2021-2022)',
-    type: 'previous',
-    modalHtml: /* HTML */ `
-      <h2>GEM STEP</h2>
-      <div class="links">
-        <a href="https://embodiedplay.org/" target="_blank" rel="noopener noreferrer"
-          >Project Website</a
-        >
-        <a
-          href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1908791"
-          target="_blank"
-          rel="noopener noreferrer"
-          >NSF Award</a
-        >
-      </div>
-      <p>
-        Generalized Embodied Modeling to support Science through Technology Enhanced Play (GEM
-        exploring embodied forms of computational modeling and play in an augmented reality STEP) is
-        an NSF funded DRK-12 project (PIs Drs. Noel Enyedy, Corey Brady, & Joshua Danish)
-        environment. I supported the design, implementation, and analysis of a three month design
-        workshop with high schoolers who designed activities that used the augmented reality
-        modeling system to teach middle schoolers about various issues related to environmental
-        sustainability.
-      </p>
-      <p>
-        Jen, T., Brady, C., & <strong>Vogelstein, L.</strong> (2025). Youth as designers of embodied
-        participatory simulations of ecosystems: Negotiating shared visions of thinking, acting, and
-        feeling for sustainability.
-        <em>Journal of Science Education & Technology</em>.
-        <a
-          href="https://link.springer.com/content/pdf/10.1007/s10956-025-10219-y.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          >PDF</a
-        >
-      </p>
-      <p>
-        Jen, T., Brady, C., <strong>Vogelstein, L.</strong>, & Ayalon, E. (2023). Designing for
-        feelings: Disruptive beginnings in youths' designs of mixed reality activities for
-        sustainability. In
-        <em
-          >Proceedings of the International Society of the Learning Sciences Annual Meeting 2023
-          ICLS</em
-        >, 950-953.
-        <a
-          href="https://repository.isls.org/handle/1/10367"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        Brady, C., <strong>Vogelstein, L.</strong>, Jen, T., & Dim, E. (2022). The Design of
-        Embodied Participatory Simulations as a Collaborative Learning Environment. In
-        <em
-          >Proceedings of the International Society of the Learning Sciences Annual Meeting 2022
-          CSCL</em
-        >, 203-210.
-        <a
-          href="https://repository.isls.org/handle/1/8277"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        Brady, C., Jen, T., <strong>Vogelstein, L.</strong>, & Dim, E. (2022). Designing with
-        Feeling: How students constructed participatory simulations for groups of young learners to
-        understand and care about sustainability in ecosystems. In
-        <em>Proceedings of the 2022 Conference on Interaction Design and Children</em>, 315-326.
-        <a
-          href="https://dl.acm.org/doi/pdf/10.1145/3501712.3529725"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        Mathayas, N., Xintian, T., Danish, J., <strong>Vogelstein, L.</strong>, & Cosic, L. (2022).
-        Building meaningful participation using embodied Mixed Reality technologies. In
-        <strong>Vogelstein, L.</strong> & Mathayas, N. symposium, Moving toward dignity-affirming
-        invitations to embodied participation in the design of learning environments. In
-        <em
-          >Proceedings of the International Society of the Learning Sciences Annual Meeting 2022
-          ICLS</em
-        >, 1739-1746.
-        <a
-          href="https://repository.isls.org/handle/1/8579"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-    `,
-  },
-  {
-    id: 'steam-maker-pedagogies',
-    title: 'STEAM Maker Pedagogies',
-    description: '(Graduate Research Assistant 2017-2021)',
-    type: 'previous',
-    modalHtml: /* HTML */ `
-      <h2>STEAM Maker Pedagogies</h2>
-      <p>
-        A small ethnographic project funded by Vanderbilt University (PIs Drs. Tesha
-        Sengupta-Irving, Corey Brady, & Emily Phillips Galloway) to study artist mentors' pedagogy
-        in a public library maker space. I collected ethnographic data on the professional
-        development and pedagogical practices of the maker space facilitators. Our investigations
-        illuminated important insights on the role of moment-to-moment pedagogical interactions and
-        how assumptions informed student experiences of racialization and dignity in their learning.
-      </p>
-      <p>
-        Sengupta-Irving, T., <strong>Vogelstein, L.</strong>, Brady, C., Phillips-Galloway, E.
-        (2022). Prolepsis & telos: Interpreting pedagogy and recovering the role of imagination in
-        the mediation of youth learning.
-        <em>Journal of the Learning Sciences</em>. DOI: 10.1080/10508406.2022.2114833
-      </p>
-      <p>
-        Sengupta-Irving, T., <strong>Vogelstein, L.</strong>, Brady C., Galloway, E. P., (2020) The
-        pedagogical moves of artist mentors in a public library makerspace.
-        <em>Proceedings of the International Conference of the Learning Sciences</em>, 2020,
-        2297-2299.
-        <a href="https://repository.isls.org/handle/1/6536" target="_blank" rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-      <p>
-        Sengupta-Irving, T., & <strong>Vogelstein, L.</strong> (2018). Mentors in the making: A case
-        study of heterogeneity in meaning making at a public library makerspace. In
-        <em>Proceedings of the International Conference of the Learning Sciences</em>, London,
-        England, 1693-1694.
-        <a href="https://repository.isls.org/handle/1/807" target="_blank" rel="noopener noreferrer"
-          >Citation</a
-        >
-      </p>
-    `,
-  },
-]
+// In the editing preview, text from Sanity carries invisible marks for
+// click-to-edit. They're cleaned off anything used as a name or an address.
+const projects = (await client.fetch(PROJECTS_QUERY)).map((project) => {
+  const slug = stegaClean(project.slug) ?? ''
+  return {
+    ...project,
+    slug,
+    status: stegaClean(project.status) === 'previous' ? 'previous' : 'current',
+    dialog: `project-${slug}`,
+  }
+})
 
-// Each paragraph of a write-up reveals as it's read, in RevealText's markup
-for (const project of projectData) {
-  project.modalHtml = project.modalHtml
-    .replaceAll('<p>', '<p class="reveal"><span class="reveal-text">')
-    .replaceAll('</p>', '</span></p>')
+// No projects means something is wrong, not that there's no research. On the
+// live site that stops the build, and the page stays as it was.
+if (!projects.length && !visualEditing) {
+  throw new Error('Sanity has no published research projects. Publish them in /admin.')
 }
 ---
 
@@ -772,29 +49,48 @@ for (const project of projectData) {
 
   <div class="project-container">
     {
-      projectData.map(({ id, type, title, description }) => (
+      projects.map(({ slug, status, title, role, dialog }) => (
         <OpenCard
           class="project active"
-          data-type={type}
-          data-id={id}
-          icon={iconFor(id)}
-          title={title}
-          description={description}
+          data-type={status}
+          icon={iconFor(slug)}
+          title={title ?? ''}
+          description={role ? `(${role})` : ''}
+          opens={dialog}
         />
       ))
     }
   </div>
 
-  <!-- One dialog for every project: the script fills it with the one opened.
-       A native modal <dialog>: the browser keeps focus inside, closes it on
-       Escape, hands focus back to the card, and the form closes it without
-       script. -->
-  <dialog class="project-dialog card" aria-label="Project details">
-    <form method="dialog">
-      <button class="close icon-button" aria-label="Close project"><X aria-hidden="true" /></button>
-    </form>
-    <div class="project-details flow" tabindex="-1"></div>
-  </dialog>
+  <!-- Each project's write-up is in the page, in a dialog of its own, so it
+       can be searched and found. A native modal <dialog>: the browser keeps
+       focus inside, closes it on Escape, hands focus back to the card, and
+       the form closes it without script. Where a button can open a dialog by
+       itself (commandfor), the cards work without script too. -->
+  {
+    projects.map(({ title, links, body, dialog }) => (
+      <dialog class="project-dialog card" id={dialog} aria-labelledby={`${dialog}-title`}>
+        <form method="dialog">
+          <button class="close icon-button" aria-label="Close project">
+            <X aria-hidden="true" />
+          </button>
+        </form>
+        <div class="project-details flow" tabindex="-1">
+          <h2 id={`${dialog}-title`}>{title}</h2>
+          {links && links.length > 0 && (
+            <div class="links">
+              {links.map(({ label, url }) => (
+                <a href={stegaClean(url)} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
+              ))}
+            </div>
+          )}
+          <Fragment set:html={renderText(body, { reveal: true })} />
+        </div>
+      </dialog>
+    ))
+  }
 </div>
 
 <style>
@@ -921,8 +217,7 @@ for (const project of projectData) {
     background-color: var(--color-black);
   }
 
-  /* The project's write-up arrives as HTML from the script, and is spaced as
-     running text (.flow). One long enough to scroll reveals as it's read,
+  /* The project's write-up is spaced as running text (.flow). One long enough to scroll reveals as it's read,
      like a long page (Reveal text in global.css), with the reading line 75%
      down the dialog. There's no page below to scroll up into, so it ends with room for its
      last words to reach the line: a quarter of the dialog's height, less the
@@ -956,20 +251,18 @@ for (const project of projectData) {
   }
 </style>
 
-<script define:vars={{ projectData }}>
-  const filters = document.querySelectorAll('.filter')
-  const projects = document.querySelectorAll('.project')
-  const dialog = document.querySelector('.project-dialog')
-  const details = document.querySelector('.project-details')
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('.filter')
+  const projects = document.querySelectorAll<HTMLElement>('.project')
 
   // A filter shows the projects of its type and brings them up under the
   // Projects heading, as About's tabs bring up their chapter. The address
   // keeps up (/research/#current), so a filtered list can be linked to; All
   // is the plain address.
-  const list = document.querySelector('.projects')
+  const list = document.querySelector('.projects')!
   const types = [...filters].map((filter) => filter.dataset.type)
 
-  function showProjects(type, { scroll = true } = {}) {
+  function showProjects(type: string, { scroll = true } = {}) {
     if (!types.includes(type)) return
     filters.forEach((filter) => filter.setAttribute('aria-pressed', `${filter.dataset.type === type}`))
     projects.forEach((project) => {
@@ -981,14 +274,14 @@ for (const project of projectData) {
   }
 
   filters.forEach((filter) => {
-    filter.addEventListener('click', () => showProjects(filter.dataset.type))
+    filter.addEventListener('click', () => showProjects(filter.dataset.type!))
   })
 
   // A link to a filter opens it, on arrival or while here. Arriving, the
   // list is brought up once the page has loaded, as until then the photos
   // above it are still finding their size. By reload or by Back, the browser
   // puts the reader where they were, so it's left to do the scrolling.
-  const [arrival] = performance.getEntriesByType('navigation')
+  const [arrival] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
   const returning = arrival?.type === 'reload' || arrival?.type === 'back_forward'
   // If the reader has started scrolling by then, they're left where they are.
   const linked = location.hash.slice(1)
@@ -1015,51 +308,56 @@ for (const project of projectData) {
   // instead of swapping in over a stand-in and re-wrapping the text.
   document.fonts.load('italic 300 1em Cooper')
 
-  // A card opens its project in the dialog, starting from the top
+  // A card opens its project's dialog, starting from the top. The card's
+  // button names the dialog (commandfor), and a browser that knows how opens
+  // it unaided; this runs first either way, and that then finds it open.
   projects.forEach((card) => {
-    card.addEventListener('click', () => {
-      const project = projectData.find((project) => project.id === card.dataset.id)
-      if (!project?.modalHtml) return
+    const target = card.querySelector<HTMLElement>('.target')
+    const dialog = document.getElementById(target?.getAttribute('commandfor') ?? '')
+    if (!(dialog instanceof HTMLDialogElement)) return
 
-      details.innerHTML = project.modalHtml
-      dialog.setAttribute('aria-label', project.title)
+    card.addEventListener('click', () => {
+      if (dialog.open) return
+
       // The dialog hands focus back to whatever had it, so give it to the
       // card's title first: a click elsewhere on the card focuses nothing
-      card.querySelector('.target')?.focus({ preventScroll: true })
+      target?.focus({ preventScroll: true })
       dialog.showModal()
       dialog.scrollTop = 0
       // Only a write-up long enough to scroll reveals as it's read (see the
       // styles): measured without the room it then gets at its end
       dialog.classList.remove('scrolls')
       dialog.classList.toggle('scrolls', dialog.scrollHeight > dialog.clientHeight)
-      details.focus({ preventScroll: true })
+      dialog.querySelector<HTMLElement>('.project-details')?.focus({ preventScroll: true })
     })
   })
 
-  // A click on the shaded page around the dialog closes it. Such a click lands
+  // A click on the shaded page around a dialog closes it. Such a click lands
   // on the dialog itself, outside its box; it only counts if the press started
   // there too, so dragging a text selection past the edge doesn't close it.
-  const isOutside = (event) => {
-    if (event.target !== dialog) return false
+  document.querySelectorAll<HTMLDialogElement>('.project-dialog').forEach((dialog) => {
+    const isOutside = (event: MouseEvent) => {
+      if (event.target !== dialog) return false
 
-    const box = dialog.getBoundingClientRect()
+      const box = dialog.getBoundingClientRect()
 
-    return (
-      event.clientX < box.left ||
-      event.clientX > box.right ||
-      event.clientY < box.top ||
-      event.clientY > box.bottom
-    )
-  }
+      return (
+        event.clientX < box.left ||
+        event.clientX > box.right ||
+        event.clientY < box.top ||
+        event.clientY > box.bottom
+      )
+    }
 
-  let pressedOutside = false
+    let pressedOutside = false
 
-  dialog.addEventListener('pointerdown', (event) => {
-    pressedOutside = isOutside(event)
-  })
-  dialog.addEventListener('click', (event) => {
-    if (pressedOutside && isOutside(event)) dialog.close()
+    dialog.addEventListener('pointerdown', (event) => {
+      pressedOutside = isOutside(event)
+    })
+    dialog.addEventListener('click', (event) => {
+      if (pressedOutside && isOutside(event)) dialog.close()
 
-    pressedOutside = false
+      pressedOutside = false
+    })
   })
 </script>

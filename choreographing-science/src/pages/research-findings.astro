@@ -1,6 +1,8 @@
 ---
-import { publications } from '../data/publications'
 import Layout from '../layouts/Layout.astro'
+import { getPublications, renderLine, renderSummary } from '../sanity'
+
+const publications = await getPublications()
 ---
 
 <Layout
@@ -36,9 +38,9 @@ import Layout from '../layouts/Layout.astro'
           <article class="entry flow">
             <p class="citation">
               {publication.authors}{' '}
-              <a href={publication.url}>{publication.title}</a>. <Fragment set:html={publication.source} />
+              <a href={publication.url}>{publication.title}</a>. <Fragment set:html={renderLine(publication.source)} />
             </p>
-            <Fragment set:html={publication.summary} />
+            <Fragment set:html={renderSummary(publication.summary)} />
             <p>
               <em>Read this {publication.kind} if you want to learn more about:</em>
             </p>
