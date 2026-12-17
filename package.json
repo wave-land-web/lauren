@@ -31,7 +31,7 @@
     "@sanity/image-url": "^2.2.0",
     "@sanity/orderable-document-list": "^3.0.2",
     "@sanity/ui": "^4.4.16",
-    "astro": "^7.4.14",
+    "astro": "^7.5.2",
     "groq": "^7.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
