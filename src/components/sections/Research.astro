@@ -1,6 +1,8 @@
 ---
-import { scholar } from '../../site'
+import { getSite } from '../../site'
 import Projects from '../Projects.astro'
+
+const { scholar } = await getSite()
 ---
 
 <section class="research section">

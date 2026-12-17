@@ -1,17 +1,45 @@
-import type { ImageMetadata } from 'astro'
+import { stegaClean } from '@sanity/client/stega'
 import type { SvgComponent } from 'astro/types'
-import bannerAbout from './assets/divider-about.png'
-import bannerChoreography from './assets/divider-choreography.png'
-import bannerCommitments from './assets/divider-commitments.png'
-import bannerResearch from './assets/divider-research.jpg'
-import bannerTeaching from './assets/divider-teaching.png'
-import Envelope from './icons/phosphor/envelope-simple.svg'
 import GoogleScholar from './icons/google-scholar.svg'
+import Envelope from './icons/phosphor/envelope-simple.svg'
+import { client, required, visualEditing } from './sanity/lib/client'
+import { focusOf, originalImage } from './sanity/lib/image'
+import { SITE_QUERY } from './sanity/lib/queries'
+
+/**
+ * The site's pages, menu, contact links and footer lines.
+ *
+ * The words are written in the editor (/admin): each page's "Banner and
+ * search" tab, and Site settings. What stays here is what the editor can't
+ * change: which pages there are, and their addresses.
+ */
+
+const name = 'Lauren Vogelstein'
+
+/** The menu's pages, by the name of each one's document in the editor */
+const menuAddresses = {
+  about: '/about/',
+  research: '/research/',
+  lab: '/lab/',
+  teaching: '/teaching/',
+  commitments: '/commitments/',
+  choreography: '/choreography/',
+} as const
+
+/** Every page with a banner: the menu's, and the CV beside it */
+const addresses = { ...menuAddresses, cv: '/cv/' } as const
+
+type MenuKey = keyof typeof menuAddresses
+type PageKey = keyof typeof addresses
+
+const menuKeys = Object.keys(menuAddresses) as MenuKey[]
 
 export interface SitePage {
   href: string
-  /** Its name in the menu and on its banner */
+  /** Its name in the menu and the footer's site map */
   label: string
+  /** The title on its banner, on its Home card, and where the page before points to it */
+  heading: string
   /** Browser tab and search result title */
   title: string
   /** Search result and link preview description */
@@ -20,103 +48,105 @@ export interface SitePage {
   blurb: string
   /** The line under the page's title on its banner */
   lede?: string
-  /** Banner photo */
-  image?: ImageMetadata
-  /** Where Lauren's face is in the banner photo, as a CSS position ('22% 18%'):
-      a spot 22% across the photo sits 22% across the banner, so it stays in
-      view however a screen crops the photo. 0% for a face at the photo's very
-      edge keeps all of it. */
+  /** Banner photo: the file as it was uploaded, and its size */
+  image?: { src: string; width: number; height: number }
+  /** The circle drawn on the banner photo in the editor (around Lauren), as a
+      CSS position ('22% 18%') that keeps her in view however a screen crops
+      the photo. See focusOf in src/sanity/lib/image.ts. */
   imageFocus?: string
+  /** Left out of the menu, the footer and Home's cards. The page is still built. */
+  hidden: boolean
 }
 
-const name = 'Lauren Vogelstein'
-
-/** The pages in the menu, in menu order */
-export const pages: SitePage[] = [
-  {
-    href: '/about/',
-    label: 'About',
-    title: `About · ${name}`,
-    description: "Lauren Vogelstein's path from dance and mathematics to the learning sciences.",
-    blurb: 'My path from dance and mathematics to the learning sciences.',
-    image: bannerAbout,
-    imageFocus: '22% 18%',
-  },
-  {
-    href: '/research/',
-    label: 'Research',
-    title: `Research · ${name}`,
-    description:
-      'Research projects and publications on dance, embodiment and computation in STEM learning.',
-    blurb: 'Projects and publications on dance, embodiment and computation in STEM learning.',
-    lede: 'I work to widen the resources made available for learning and doing STEM in order to provide spaces where youth feel the expressiveness of their joint sense-making is valued and nurtured.',
-    image: bannerResearch,
-    imageFocus: '0% 30%',
-  },
-  {
-    href: '/lab/',
-    label: 'Lab',
-    title: `RESET Lab · ${name}`,
-    description:
-      'The Researching Embodied Social Ensemble Technologies Lab at Teachers College, Columbia University, with information for prospective doctoral students.',
-    blurb: 'The RESET Lab at Teachers College, and how to join as a doctoral student.',
-    lede: 'Researching Embodied Social Ensemble Technologies Lab at Teachers College, Columbia University',
-  },
-  {
-    href: '/teaching/',
-    label: 'Teaching',
-    title: `Teaching · ${name}`,
-    description: "How Lauren Vogelstein teaches: honoring the sense in learners' sensemaking.",
-    blurb: 'How I teach, and the commitments behind it.',
-    lede: 'Continually working through what it means for learning to occur through shifts in participation in communities of practice.',
-    image: bannerTeaching,
-    imageFocus: '11% 41%',
-  },
-  {
-    href: '/commitments/',
-    label: 'Commitments',
-    title: `Commitments · ${name}`,
-    description:
-      "Lauren Vogelstein's commitments to engaging identities, privileging artistic ways of knowing, and fostering collectivity and care.",
-    blurb:
-      'Engaging identities, privileging artistic ways of knowing, and fostering collectivity and care.',
-    image: bannerCommitments,
-  },
-  {
-    href: '/choreography/',
-    label: 'Choreography',
-    title: `Choreography · ${name}`,
-    description: 'Five choreographic works by Lauren Vogelstein, 2012 to 2017, with video.',
-    blurb: 'Five works from 2012 to 2017, on video.',
-    image: bannerChoreography,
-    imageFocus: '0% 39%',
-  },
-]
-
-/** The CV sits beside the menu, not in it */
-export const cv: SitePage = {
-  href: '/cv/',
-  label: 'CV',
-  title: `CV · ${name}`,
-  description:
-    'Curriculum vitae of Lauren Vogelstein, Assistant Professor of Technology, Media, & Learning at Teachers College, Columbia University.',
-  blurb: 'Positions, education and the full CV to download.',
+export interface Contact {
+  label: string
+  href: string
+  icon: SvgComponent
+  external?: boolean
 }
 
-/** The order a reader is led through the site: each page ends by pointing to the next */
-const path = [...pages, cv]
+async function load() {
+  const { settings: saved, pages: documents } = await client.fetch(SITE_QUERY)
+  const settings = required(saved, 'Site settings')
 
-export const page = (href: string) => path.find((page) => page.href === href)!
+  // Text from the editor carries invisible marks for click-to-edit in the
+  // editing preview. They stay on words a visitor reads, and are cleaned off
+  // anything used as an address, or in the page's <head>.
+  const build = (key: PageKey, menu?: { label: string | null; hidden: boolean | null }): SitePage => {
+    const document = required(
+      documents.find((document) => document._id === key),
+      `page "${key}"`,
+    )
+    const heading = document.bannerTitle ?? ''
+    const searchTitle = stegaClean(document.seoTitle)
+    return {
+      href: addresses[key],
+      label: menu?.label ?? heading,
+      heading,
+      title: searchTitle ? `${searchTitle} · ${name}` : name,
+      description: stegaClean(document.seoDescription) ?? '',
+      blurb: document.homeCardLine ?? '',
+      lede: document.lede ?? undefined,
+      image: originalImage(document.bannerPhoto),
+      imageFocus: focusOf(document.bannerPhoto),
+      hidden: menu?.hidden === true,
+    }
+  }
 
-/** The page a page ends by pointing to. The last one has none. */
-export const nextAfter = (href: string): SitePage | undefined =>
-  path[path.findIndex((page) => page.href === href) + 1]
+  // The menu's pages, in the order they're dragged into in Site settings. A
+  // page the list has lost still goes on the end, never off the site.
+  const listed = (settings.menu ?? []).flatMap((item) => {
+    const key = menuKeys.find((key) => key === stegaClean(item.page))
+    return key ? [{ ...item, key }] : []
+  })
+  const inMenu = [
+    ...listed.map((item) => build(item.key, item)),
+    ...menuKeys.filter((key) => !listed.some((item) => item.key === key)).map((key) => build(key)),
+  ].filter((page, index, all) => all.findIndex(({ href }) => href === page.href) === index)
 
-export const email = 'lev2124@tc.columbia.edu'
-export const scholar = 'https://scholar.google.com/citations?user=Lg9Z34kAAAAJ&hl=en'
+  /** The CV sits beside the menu, not in it */
+  const cv = { ...build('cv'), label: settings.cvLabel ?? 'CV' }
 
-/** Ways to reach Lauren, shown as icons in the menu and the footer, each named in a tooltip */
-export const contacts: { label: string; href: string; icon: SvgComponent; external?: boolean }[] = [
-  { label: 'Email', href: `mailto:${email}`, icon: Envelope },
-  { label: 'Google Scholar', href: scholar, icon: GoogleScholar, external: true },
-]
+  /** The pages in the menu, in menu order */
+  const pages = inMenu.filter((page) => !page.hidden)
+
+  /** The order a reader is led through the site: each page ends by pointing to the next */
+  const path = [...inMenu, cv]
+
+  const email = stegaClean(settings.email) ?? ''
+  const scholar = stegaClean(settings.scholar) ?? ''
+
+  /** Ways to reach Lauren, shown as icons in the menu and the footer, each named in a tooltip */
+  const contacts: Contact[] = [
+    { label: 'Email', href: `mailto:${email}`, icon: Envelope },
+    { label: 'Google Scholar', href: scholar, icon: GoogleScholar, external: true },
+  ]
+
+  return {
+    pages,
+    cv,
+    page: (href: string) => path.find((page) => page.href === href)!,
+    /** The page a page ends by pointing to: the next one that isn't hidden. The last has none. */
+    nextAfter: (href: string): SitePage | undefined =>
+      path.slice(path.findIndex((page) => page.href === href) + 1).find((page) => !page.hidden),
+    email,
+    scholar,
+    contacts,
+    footer: {
+      siteMap: settings.footerSiteMapHeading ?? '',
+      contact: settings.footerContactHeading ?? '',
+      connect: settings.footerConnectHeading ?? '',
+      copyright: settings.footerCopyright ?? '',
+    },
+  }
+}
+
+export type Site = Awaited<ReturnType<typeof load>>
+
+let site: Promise<Site> | undefined
+
+/**
+ * The live site is built once, so it asks Sanity once and every page shares
+ * the answer. The editing preview asks each time, so it shows the latest draft.
+ */
+export const getSite = (): Promise<Site> => (visualEditing ? load() : (site ??= load()))

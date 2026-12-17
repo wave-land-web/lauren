@@ -1,12 +1,14 @@
 ---
 import ArrowUpRight from '../../icons/phosphor/arrow-up-right.svg'
-import { contacts, cv, email, pages } from '../../site'
+import { getSite } from '../../site'
+
+const { contacts, cv, email, footer, pages } = await getSite()
 ---
 
 <footer>
   <div class="wrapper">
     <div class="footer-section">
-      <h2>Site Map:</h2>
+      <h2>{footer.siteMap}</h2>
       <ul class="site-map">
         {
           pages.map(({ href, label }) => (
@@ -19,11 +21,11 @@ import { contacts, cv, email, pages } from '../../site'
       </ul>
     </div>
     <div class="footer-section">
-      <h2>Contact Me:</h2>
+      <h2>{footer.contact}</h2>
       <p><a href={`mailto:${email}`}>{email}</a></p>
     </div>
     <div class="footer-section">
-      <h2>Connect with me:</h2>
+      <h2>{footer.connect}</h2>
       <ul class="icons">
         {
           contacts.map(({ label, href, icon: Icon, external }) => (
@@ -45,7 +47,7 @@ import { contacts, cv, email, pages } from '../../site'
   </div>
   <div class="legal text-small">
     <p>
-      &copy; {new Date().getFullYear()} laurenvogelstein.com. All rights reserved.
+      &copy; {new Date().getFullYear()} {footer.copyright}
     </p>
     <p>
       Website by

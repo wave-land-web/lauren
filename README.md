@@ -22,15 +22,15 @@ types for the site's queries (`src/sanity/sanity.types.ts`, not committed).
 
 ## Where things live
 
-- `src/site.ts`: the pages in menu order, their titles, descriptions and banner photos, and the contact links.
+- `src/site.ts`: which pages there are and their addresses. Everything else about them (menu order and names, banner, Home card line, search text), the contact links and the footer's lines are read from the editor here, once per build, and handed to the menu, the footer and each page.
 - `src/pages/`: one file per page.
 - `src/components/sections/`: each page's content.
 - `src/components/Projects.astro`: the Research page's project cards and the dialog each one opens. The projects themselves are written in the editor.
-- `src/components/sections/Header.astro`: Home's opening. The portrait is a cut-out PNG (`src/assets/headshot.png`) with a soft sky drawn behind it in CSS, centred on her. If the photo changes, check that the sky still sits behind her body.
+- `src/components/sections/Header.astro`: Home's opening. Its words are written in the editor. The portrait is a cut-out PNG (`src/assets/headshot.png`) with a soft sky drawn behind it in CSS, centred on her. If the photo changes, check that the sky still sits behind her body.
 - `src/components/RevealText.astro`: the reading guidance on Teaching and Commitments. Wrap a passage in it and its text darkens as it's scrolled past a reading line (scroll-driven CSS, in global.css under "Reveal text"). The Research write-ups get the same markup when the site builds.
 - `src/styles/global.css`: the design system. It holds every color, size, space, shadow and timing; how plain HTML looks (text, links, lists, quotes, forms); and the shared buttons, cards and surfaces. Change a value there and it changes everywhere. Running text (paragraphs, lists) gets its spacing from a `.flow` around it.
 - `src/dev/design-system.astro`: a page that shows all of it. It's served only by `npm run dev` and is never built into the site.
-- `src/assets/`: photos. Astro resizes them and serves them as AVIF and WebP.
+- `src/assets/`: photos. Astro resizes them and serves them as AVIF and WebP. The banner photos aren't here: they're uploaded in the editor, and Astro fetches each from Sanity as it builds and treats it the same way.
 - `src/icons/`: SVG icons, imported as components (`import X from '../icons/phosphor/x.svg'`, then `<X />`). `phosphor/` holds the site's line icons, whose width is `--icon-stroke` in global.css. `google-scholar.svg` is Google Scholar's mark redrawn in the same line, since Phosphor has none. `projects/` holds one per Research project.
 - `src/pages/files/lauren-vogelstein-cv.pdf.ts`: the CV download. Lauren uploads the PDF in the editor; the build copies it to this address, which never changes.
 - `public/_headers` and `public/_redirects`: Netlify's cache rules and redirects.
@@ -41,21 +41,39 @@ Lauren edits her own content at `/admin`, which is Sanity Studio served by this 
 (`@sanity/astro`). The content is kept in the Sanity project "Lauren's Professional Website"
 (`kv87xif0`, dataset `production`), and the site reads it as it's built.
 
-What she edits there, and nothing else:
+The editor's list reads like the site's menu. What she edits there, and nothing else:
 
-- **Home: Currently**: the opening line, the photo and the three blocks' text.
-- **Research projects**: add, edit, drag into order, mark current or previous. A new project
-  wears a general icon until one is added to `src/icons/projects/`, named for the project's
-  short name.
-- **Lab**: goals, this year, students, prospective students. A part left empty is left off the page.
-- **CV**: the PDF.
+- **Home**: the hero's words (the rotating titles, the opening line, the introduction), the
+  Currently section (opening line, photo, the three blocks' text), and Home's search text.
+  The portrait and the name drawn over it are fixed.
+- **About, Teaching, Commitments, Choreography**: each page's "Banner and search" tab (below).
+  Their own content is still in the code.
+- **Research**: the projects (add, edit, drag into order, mark current or previous), and the
+  page's "Banner and search". A new project wears a general icon until one is added to
+  `src/icons/projects/`, named for the project's short name.
+- **Lab**: goals, this year, students, prospective students (a part left empty is left off the
+  page), and "Banner and search".
+- **CV**: the PDF, and "Banner and search".
+- **Site settings**: the menu, the contact email and Google Scholar link, and the footer's lines.
 - **Choreographing Science: publications**: the list on that site's Research Findings page.
+
+"Banner and search" is the same tab on every page: the banner's title, the line under it and
+its photo, the page's line on its Home card, and its title and description for search engines
+and link previews. The spot she marks on a banner photo (the editor's crop tool) is the spot
+kept in view however a screen crops the photo.
+
+The menu is the site's six pages and stays that. She can drag them into a new order, rename
+them and hide them; she can't add a link or a page, because each page is built for the site.
+A hidden page leaves the menu, the footer, Home's cards and the "Next" banners, but stays at
+its address.
 
 Where it lives:
 
 - `sanity.config.ts`, `sanity.cli.ts`: the editor's setup, and the command line's.
 - `src/sanity/project.ts`: the project id and dataset.
 - `src/sanity/schemaTypes/`: the fields of each thing she edits, with the help text she sees.
+  `shared/pageFields.ts` is the "Banner and search" tab; `documents/pages.ts` holds the pages
+  that have nothing else in the editor yet.
 - `src/sanity/structure.ts`: the editor's list.
 - `src/sanity/lib/`: the site's side. `queries.ts` (what each page asks for), `client.ts`,
   `text.ts` (rich text to HTML) and `image.ts` (photos at several widths).

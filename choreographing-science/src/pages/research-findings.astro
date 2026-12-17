@@ -45,7 +45,7 @@ const publications = await getPublications()
               <em>Read this {publication.kind} if you want to learn more about:</em>
             </p>
             <ul>
-              {publication.readIf.map((point) => <li>{point}</li>)}
+              {publication.readIf.filter((point) => point?.trim()).map((point) => <li>{point}</li>)}
             </ul>
           </article>
         ))

@@ -1,8 +1,42 @@
 import { defineQuery } from 'groq'
 
-/** Home's Currently section */
+/**
+ * What every page draws on: the menu, the contact links and the footer's
+ * lines from Site settings, and each page's banner, Home card line and
+ * search text.
+ */
+export const SITE_QUERY = defineQuery(`
+  {
+    "settings": *[_id == "settings"][0]{
+      menu[]{ _key, page, label, hidden },
+      cvLabel,
+      email,
+      scholar,
+      footerSiteMapHeading,
+      footerContactHeading,
+      footerConnectHeading,
+      footerCopyright
+    },
+    "pages": *[_id in ["about", "research", "lab", "teaching", "commitments", "choreography", "cv"]]{
+      _id,
+      bannerTitle,
+      lede,
+      bannerPhoto{ asset, "url": asset->url, hotspot, crop },
+      homeCardLine,
+      seoTitle,
+      seoDescription
+    }
+  }
+`)
+
+/** Home: its opening, its Currently section and its search text */
 export const HOME_QUERY = defineQuery(`
   *[_id == "home"][0]{
+    heroTitles,
+    heroLead,
+    heroBody,
+    seoTitle,
+    seoDescription,
     intro,
     photo{ asset, alt },
     researching,

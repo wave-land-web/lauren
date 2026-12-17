@@ -33,6 +33,9 @@ export default defineConfig({
   // between inline elements in the long-form copy (CV, project write-ups).
   compressHTML: true,
   ...(visualEditing ? { output: 'server', adapter: netlify(), devToolbar: { enabled: false } } : {}),
+  // The banner photos are uploaded in the editor and kept by Sanity. The site
+  // fetches each as it's built and serves its own AVIF and WebP copies.
+  image: { domains: ['cdn.sanity.io'] },
   integrations: [
     sanity({
       projectId,

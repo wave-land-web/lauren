@@ -1,12 +1,21 @@
 ---
+import { stegaClean } from '@sanity/client/stega'
 import OpenCard from '../components/OpenCard.astro'
 import Currently from '../components/sections/Currently.astro'
 import Header from '../components/sections/Header.astro'
 import Layout from '../layouts/Layout.astro'
-import { email, pages, scholar } from '../site'
+import { client, required } from '../sanity/lib/client'
+import { HOME_QUERY } from '../sanity/lib/queries'
+import { getSite } from '../site'
 
-const description =
-  'Lauren Vogelstein is an Assistant Professor of Technology, Media, & Learning at Teachers College, Columbia University. She designs and studies STEAM learning environments where the A in STEAM is as respected as the STEM disciplines involved.'
+// Written in the editor (/admin, "Home"): the opening's words, the Currently
+// section and the search text. The cards under Explore are the menu's pages,
+// each with the line written on its own page.
+const home = required(await client.fetch(HOME_QUERY), 'Home')
+const { email, pages, scholar } = await getSite()
+
+const title = stegaClean(home.seoTitle) ?? 'Lauren Vogelstein'
+const description = stegaClean(home.seoDescription) ?? ''
 
 // Who the site is about, in the form search engines read (schema.org). Every
 // fact here is already on the site: the hero, the CV page and the footer.
@@ -46,7 +55,7 @@ const person = {
 }
 ---
 
-<Layout title="Lauren Vogelstein" description={description}>
+<Layout title={title} description={description}>
   <script
     slot="head"
     is:inline
@@ -63,16 +72,16 @@ const person = {
     }
   </script>
 
-  <Header />
+  <Header home={home} />
   <main>
-    <Currently />
+    <Currently home={home} />
     <section class="explore section tinted">
       <h2>Explore</h2>
       <ul class="cards">
         {
-          pages.map(({ href, label, blurb }) => (
+          pages.map(({ href, heading, blurb }) => (
             <li class="lsa">
-              <OpenCard href={href} title={label} description={blurb} />
+              <OpenCard href={href} title={heading} description={blurb} />
             </li>
           ))
         }

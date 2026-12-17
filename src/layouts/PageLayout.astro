@@ -3,23 +3,24 @@ import { getImage } from 'astro:assets'
 import PageEnd from '../components/PageEnd.astro'
 import SectionDivider from '../components/SectionDivider.astro'
 import Navigation from '../components/sections/Navigation.astro'
-import { nextAfter, page } from '../site'
+import { getSite } from '../site'
 import Layout from './Layout.astro'
 
 export interface Props {
-  /** The page's address, as listed in src/site.ts */
+  /** The page's address, one of those in src/site.ts */
   href: string
 }
 
 const { href } = Astro.props
-const { title, description, label, lede, image, imageFocus } = page(href)
-const next = nextAfter(href)
+const site = await getSite()
+const { title, description, heading, lede, image, imageFocus } = site.page(href)
+const next = site.nextAfter(href)
 
 // The banner photo is a CSS background, so it's made here in both formats:
 // AVIF for the browsers that take it (about half the size), WebP for the rest
 const banner = image && {
-  avif: (await getImage({ src: image, format: 'avif' })).src,
-  webp: (await getImage({ src: image, format: 'webp' })).src,
+  avif: (await getImage({ ...image, format: 'avif' })).src,
+  webp: (await getImage({ ...image, format: 'webp' })).src,
 }
 ---
 
@@ -43,7 +44,7 @@ const banner = image && {
     <Navigation />
   </header>
   <main id="content">
-    <SectionDivider title={label} image={banner} focus={imageFocus} description={lede} />
+    <SectionDivider title={heading} image={banner} focus={imageFocus} description={lede} />
     <slot />
     {next && <PageEnd next={next} />}
   </main>

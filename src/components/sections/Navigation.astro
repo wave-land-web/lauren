@@ -1,5 +1,7 @@
 ---
-import { contacts, cv, pages } from '../../site'
+import { getSite } from '../../site'
+
+const { contacts, cv, pages } = await getSite()
 
 const withoutSlash = (path: string) => path.replace(/\/$/, '')
 const currentPath = withoutSlash(Astro.url.pathname)

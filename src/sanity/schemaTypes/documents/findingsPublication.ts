@@ -74,7 +74,15 @@ export const findingsPublication = defineType({
       description: 'Add one point at a time. Each becomes a bullet point on the page.',
       type: 'array',
       of: [defineArrayMember({ type: 'string' })],
-      validation: (rule) => rule.required().min(1),
+      validation: (rule) =>
+        rule
+          .required()
+          .min(1)
+          .custom((points: string[] | undefined) =>
+            (points ?? []).every((point) => point?.trim())
+              ? true
+              : 'One of the points is empty. Type its words, or remove it.',
+          ),
     }),
     orderRankField({ type: 'findingsPublication' }),
   ],

@@ -6,13 +6,14 @@ import { client } from '../../sanity/lib/client'
 import { responsiveImage } from '../../sanity/lib/image'
 import { LAB_QUERY } from '../../sanity/lib/queries'
 import { renderText } from '../../sanity/lib/text'
-import { email } from '../../site'
+import { getSite } from '../../site'
 import Block from '../Block.astro'
 
 // Written in the editor (/admin, "Lab"). A part with nothing in it yet is
 // left off the page. The logo, and the prospective students block with its
 // email button, are always here: Home links to that block.
 const lab = await client.fetch(LAB_QUERY)
+const { email } = await getSite()
 const goals = renderText(lab?.goals)
 const year = renderText(lab?.yearBody)
 const students = lab?.students ?? []

@@ -1,13 +1,27 @@
+---
+import { stegaClean } from '@sanity/client/stega'
+
+export interface Props {
+  /** The titles, in the order they take their turns (Home's "Hero" tab in the editor) */
+  titles: string[]
+}
+
+// A title left blank in the editor isn't drawn as an empty tag
+const titles = Astro.props.titles.filter((title) => stegaClean(title)?.trim())
+---
+
 {/* A tab stop, so the keyboard or a tap can hold the titles still as a
-    resting pointer does */}
+    resting pointer does. Each title wears one of three colors, in turn. */}
 <div class="titles" tabindex="0" role="group" aria-label="My roles, held still while focused">
-  <p data-index="1" class="text-label active">Learning Scientist</p>
-  <p data-index="2" class="text-label">Dancer</p>
-  <p data-index="3" class="text-label">Collaborator</p>
+  {
+    titles.map((title, i) => (
+      <p data-index={(i % 3) + 1} class:list={['text-label', { active: i === 0 }]}>{title}</p>
+    ))
+  }
 </div>
 
 <style>
-  /* Three tags, one at a time: each drops in from above as the last one
+  /* The tags, one at a time: each drops in from above as the last one
      carries on down and fades. Waiting above, showing, leaving below. */
   .titles {
     position: relative;
@@ -97,11 +111,19 @@
     // each time so it follows a change to the setting
     if (prefersReducedMotion.matches) return
 
-    // The one that left last time goes back to wait above, unseen
+    const next = titles[(index + 1) % titles.length]
+
+    // The one that left last time goes back to wait above, unseen. With only
+    // two titles that's the one coming in now, so it's put there at once,
+    // without a slide, or it would rise from below, where it left.
     titles.forEach((title) => title.classList.remove('leaving'))
+    next.style.transition = 'none'
+    void next.offsetWidth
+    next.style.transition = ''
+
     titles[index].classList.replace('active', 'leaving')
     index = (index + 1) % titles.length
-    titles[index].classList.add('active')
+    next.classList.add('active')
   }
 
   // The titles hold still while a pointer rests on them or focus is on them
@@ -112,7 +134,8 @@
     focused = held.focused ?? focused
 
     clearInterval(timer)
-    if (!hovered && !focused) timer = window.setInterval(showNext, 3000)
+    // A single title has nothing to take turns with
+    if (titles.length > 1 && !hovered && !focused) timer = window.setInterval(showNext, 3000)
   }
 
   box.addEventListener('mouseenter', () => hold({ hovered: true }))

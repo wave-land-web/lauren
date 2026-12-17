@@ -1,14 +1,17 @@
 ---
 import { stegaClean } from '@sanity/client/stega'
-import { client, required } from '../../sanity/lib/client'
 import { responsiveImage } from '../../sanity/lib/image'
-import { HOME_QUERY } from '../../sanity/lib/queries'
+import type { HOME_QUERY_RESULT } from '../../sanity/sanity.types'
 import { renderText } from '../../sanity/lib/text'
 import Block from '../Block.astro'
 
-// Written in the editor (/admin, "Home: Currently"): the opening line, the
-// photo and the three blocks' text. The headings and buttons are fixed.
-const home = required(await client.fetch(HOME_QUERY), 'Home: Currently')
+export interface Props {
+  /** Home, as written in the editor (its "Currently" tab): the opening line,
+      the photo and the three blocks' text. The headings and buttons are fixed. */
+  home: NonNullable<HOME_QUERY_RESULT>
+}
+
+const { home } = Astro.props
 const photo = home.photo?.asset && responsiveImage(home.photo, { widths: [400, 800, 1200, 1600, 2000] })
 ---
 

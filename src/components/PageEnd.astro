@@ -13,6 +13,12 @@ export interface Props {
 }
 
 const { next } = Astro.props
+
+// Never wider than the photo itself, which would only enlarge it
+const widths = next.image && [
+  ...[960, 1440].filter((width) => width < next.image!.width),
+  next.image.width,
+]
 ---
 
 <aside
@@ -30,9 +36,9 @@ const { next } = Astro.props
     next.image && (
       <div class="photo">
         <Picture
-          src={next.image}
+          {...next.image}
           {...photo}
-          widths={[960, 1440, next.image.width]}
+          widths={widths}
           sizes="(prefers-reduced-motion: reduce) max(100vw, 600px), (max-width: 639px) calc(600px + 40vh), max(100vw, calc(1000px + 60vh))"
           alt=""
         />
@@ -40,8 +46,8 @@ const { next } = Astro.props
     )
   }
   <p class="text-lead">Next</p>
-  <h2 class="text-display">{next.label}</h2>
-  <a class="button" href={next.href}>Go to {next.label}</a>
+  <h2 class="text-display">{next.heading}</h2>
+  <a class="button" href={next.href}>Go to {next.heading}</a>
 </aside>
 
 <style>
@@ -87,8 +93,8 @@ const { next } = Astro.props
     transition: transform var(--duration-slow) var(--ease-out);
   }
 
-  /* Lauren stays in view however the banner crops the photo (see imageFocus
-     in src/site.ts) */
+  /* Lauren stays in view however the banner crops the photo: the circle drawn
+     on it in the editor (see imageFocus in src/site.ts) */
   .photo :global(img) {
     width: 100%;
     height: 100%;
