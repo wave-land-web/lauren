@@ -71,7 +71,9 @@ async function load() {
 
   // Text from the editor carries invisible marks for click-to-edit in the
   // editing preview. They stay on words a visitor reads, and are cleaned off
-  // anything used as an address, or in the page's <head>.
+  // anything used as an address, or in the page's <head>. A menu name is
+  // cleaned too: it's only ever the words of a link to its page, and in the
+  // preview a click on marked words opens the editor instead of the page.
   const build = (key: PageKey, menu?: { label: string | null; hidden: boolean | null }): SitePage => {
     const document = required(
       documents.find((document) => document._id === key),
@@ -81,7 +83,7 @@ async function load() {
     const searchTitle = stegaClean(document.seoTitle)
     return {
       href: addresses[key],
-      label: menu?.label ?? heading,
+      label: stegaClean(menu?.label ?? heading),
       heading,
       title: searchTitle ? `${searchTitle} · ${name}` : name,
       description: stegaClean(document.seoDescription) ?? '',
@@ -105,7 +107,7 @@ async function load() {
   ].filter((page, index, all) => all.findIndex(({ href }) => href === page.href) === index)
 
   /** The CV sits beside the menu, not in it */
-  const cv = { ...build('cv'), label: settings.cvLabel ?? 'CV' }
+  const cv = { ...build('cv'), label: stegaClean(settings.cvLabel) ?? 'CV' }
 
   /** The pages in the menu, in menu order */
   const pages = inMenu.filter((page) => !page.hidden)

@@ -37,7 +37,11 @@ const photo =
     --air: clamp(var(--space-md), 6vh, var(--space-xl));
 
     position: relative;
-    z-index: -1;
+
+    /* A layer of its own, so the photo (z-index: -1) stays inside it. Not
+       z-index: -1 on the banner itself: that put it behind the page, where
+       its words couldn't be selected, or clicked to edit in the preview. */
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     align-items: center;

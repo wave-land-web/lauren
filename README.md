@@ -93,6 +93,11 @@ The editing preview is what the editor's Presentation tool shows, so Lauren can 
 paragraph on the page to edit it. It shows unpublished drafts to anyone who has its address,
 and tells search engines to stay away.
 
+Words that are a link to another page (the menu, the CV button, Home's cards, the "Next"
+banner) carry no click-to-edit marks (`stegaClean`), so in the preview a click on them goes to
+that page, and the page's own document opens beside it. With the marks on, the click opened
+the editor instead and the preview stayed where it was.
+
 ### From Publish to the live site
 
 Publishing in the editor calls a Sanity webhook, which calls a Netlify build hook, and Netlify

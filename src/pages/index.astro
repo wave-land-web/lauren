@@ -79,9 +79,12 @@ const person = {
       <h2>Explore</h2>
       <ul class="cards">
         {
+          // A card is a link to its page, so its words carry no click-to-edit
+          // marks: in the editing preview a click on it goes to the page,
+          // where these words are edited under Banner and search
           pages.map(({ href, heading, blurb }) => (
             <li class="lsa">
-              <OpenCard href={href} title={heading} description={blurb} />
+              <OpenCard href={href} title={stegaClean(heading)} description={stegaClean(blurb)} />
             </li>
           ))
         }
