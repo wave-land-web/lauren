@@ -39,9 +39,17 @@ export function videoFrom(address: string | null | undefined): VideoSource | und
   }
 
   // vimeo.com/ID, vimeo.com/ID/HASH, vimeo.com/channels/name/ID,
+  // vimeo.com/showcase/NUMBER/video/ID, vimeo.com/groups/name/videos/ID,
   // player.vimeo.com/video/ID?h=HASH
   if (host === 'vimeo.com' || host === 'player.vimeo.com') {
-    const at = path.findIndex((part) => vimeoId.test(part))
+    // A showcase or album has a number of its own before the video's, so the
+    // number after "video" is the one to take when there is one. A showcase's
+    // own page, with no video named, isn't a video.
+    const named = path.findIndex(
+      (part, index) => ['video', 'videos'].includes(path[index - 1]) && vimeoId.test(part),
+    )
+    if (named < 0 && ['showcase', 'album'].includes(path[0])) return undefined
+    const at = named >= 0 ? named : path.findIndex((part) => vimeoId.test(part))
     if (at < 0) return undefined
     const after = path[at + 1] ?? ''
     const hash = url.searchParams.get('h') || (vimeoHash.test(after) ? after : undefined)
