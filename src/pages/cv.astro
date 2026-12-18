@@ -1,9 +1,17 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro'
+import { client, required } from '../sanity/lib/client'
+import { CV_CARDS_QUERY } from '../sanity/lib/queries'
 import { getSite } from '../site'
 
 const { email, scholar } = await getSite()
 const pdf = '/files/lauren-vogelstein-cv.pdf'
+
+// Written in the editor (/admin, "CV", its Page tab): the cards, each a
+// heading over its positions or degrees. The paragraph that opens the page
+// and the buttons are fixed.
+const cv = required(await client.fetch(CV_CARDS_QUERY), 'CV')
+const cards = cv.cards ?? []
 ---
 
 <PageLayout href="/cv/">
@@ -19,110 +27,36 @@ const pdf = '/files/lauren-vogelstein-cv.pdf'
       <a class="button" href={pdf}>Full CV (PDF)</a>
     </div>
 
-    <div class="card lsa">
-      <h2 class="text-heading">Current Position</h2>
-      <div class="entry">
-        <div class="space-between">
-          <h3>Teachers College, Columbia University</h3>
-          <p>2025-Present</p>
+    {
+      cards.map((card) => (
+        <div class="card lsa">
+          <h2 class="text-heading">{card.heading}</h2>
+          {(card.entries ?? []).map((entry) => (
+            <div class="entry">
+              {/* The years sit beside the place. With none, the place is alone on its line. */}
+              {entry.years ? (
+                <div class="space-between">
+                  <h3>{entry.place}</h3>
+                  <p>{entry.years}</p>
+                </div>
+              ) : (
+                <h3>{entry.place}</h3>
+              )}
+              {(entry.lines ?? []).map((line) =>
+                line.note ? (
+                  <div class="space-between">
+                    <p>{line.text}</p>
+                    <p>{line.note}</p>
+                  </div>
+                ) : (
+                  <p>{line.text}</p>
+                ),
+              )}
+            </div>
+          ))}
         </div>
-        <p>Assistant Professor of Technology, Media, &amp; Learning</p>
-      </div>
-    </div>
-
-    <div class="card lsa">
-      <h2 class="text-heading">Previous Positions</h2>
-      <div class="entry">
-        <div class="space-between">
-          <h3>Teachers College, Columbia University</h3>
-          <p>2024-2025</p>
-        </div>
-        <p>Visiting Assistant Professor of Dance Education</p>
-        <p>
-          Affiliated Researcher Arnhold Institute for Dance Education Research, Policy, &amp;
-          Leadership
-        </p>
-      </div>
-
-      <div class="entry">
-        <div class="space-between">
-          <h3>University of Pennsylvania</h3>
-          <p>2023-2024</p>
-        </div>
-        <p>Postdoctoral Associate</p>
-        <div class="space-between">
-          <p>
-            Engaging High School Youth in Algorithmic Justice Through Audits of Designed and
-            Everyday Machine Learning Applications
-          </p>
-          <p>NSF Funded Grant</p>
-        </div>
-        <p>
-          PIs Yasmin Kafai (University of Pennsylvania) &amp; Danaë Metaxa (University of
-          Pennsylvania)
-        </p>
-      </div>
-
-      <div class="entry">
-        <div class="space-between">
-          <h3>New York University</h3>
-          <p>2022-2023</p>
-        </div>
-        <p>Postdoctoral Associate</p>
-        <div class="space-between">
-          <p>Participating in Literacies &amp; Computer Science (PiLa-CS)</p>
-          <p>NSF Funded Grant</p>
-        </div>
-        <div class="space-between">
-          <p>Equity Centered Learning Environments Collaborative</p>
-          <p>Lucas Foundation Funded Initiative</p>
-        </div>
-        <p>
-          PIs Christopher Hoadley (SUNY Buffalo), Jasmine Ma (NYU), &amp; Laura Ascenzi-Moreno
-          (Brooklyn College)
-        </p>
-      </div>
-    </div>
-
-    <div class="card lsa">
-      <h2 class="text-heading">Education</h2>
-      <div class="entry">
-        <div class="space-between">
-          <h3>Vanderbilt University</h3>
-          <p>2022</p>
-        </div>
-        <p>PhD Learning and Design</p>
-        <p>
-          Dissertation: Choreographic ways of knowing as generative sites for STEM learning, design,
-          and analysis
-        </p>
-        <p>
-          Committee: Dr. Rogers Hall (co-chair), Dr. Corey Brady (co-chair), Dr. Noel Enyedy, &amp;
-          Dr. Dionne Champion
-        </p>
-      </div>
-
-      <div class="entry">
-        <div class="space-between">
-          <h3>Northwestern University</h3>
-          <p>2016</p>
-        </div>
-        <p>MA Learning Sciences</p>
-        <p>
-          Thesis: Lucy the Chipmunk Defender: Embodied learning on the elementary school playground
-        </p>
-        <p>Advisor: Dr. Reed Stevens</p>
-      </div>
-
-      <div class="entry">
-        <div class="space-between">
-          <h3>Fordham University/The Alvin Ailey School</h3>
-          <p>2013</p>
-        </div>
-        <p>BS Mathematics</p>
-        <p>BFA Dance, Concentration: Choreography</p>
-      </div>
-    </div>
+      ))
+    }
 
     <div class="contact lsa">
       <h2>Get in touch</h2>

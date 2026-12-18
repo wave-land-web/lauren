@@ -1,10 +1,39 @@
 ---
+import { stegaClean } from '@sanity/client/stega'
+import { anchorOf } from '../../sanity/lib/anchor'
+import { client, required } from '../../sanity/lib/client'
+import { originalImage } from '../../sanity/lib/image'
+import { ABOUT_QUERY } from '../../sanity/lib/queries'
+import { renderText } from '../../sanity/lib/text'
 import ImageCard from '../ImageCard.astro'
-import childhoodImage from '../../assets/childhood.png'
-import collegeImage from '../../assets/college.png'
-import teachingImage from '../../assets/teaching.png'
-import graduateSchoolImage from '../../assets/graduate-school.png'
-import postdoctoralImage from '../../assets/postdoctoral.png'
+
+// Written in the editor (/admin, "About"): the chapters, in order. Each has
+// a name, a cut-out photo and its text. The tabs, the "Next" buttons and each
+// chapter's address (/about/#college) are made here from the names.
+const about = required(await client.fetch(ABOUT_QUERY), 'About page')
+
+// A chapter's address comes from its name. One that would match another's, or
+// the page's own #content, is numbered instead (the editor asks for names
+// that differ, but a draft in the editing preview may not have them yet).
+const taken = new Set(['content'])
+const chapters = (about.chapters ?? []).map((chapter, index) => {
+  // The name without click-to-edit marks, for the tab and the "Next" button:
+  // both are controls, and in the editing preview a click on marked words
+  // opens the editor instead of the chapter. The title on the photo keeps
+  // them, so that's the one to click to edit the name.
+  const name = stegaClean(chapter.name) ?? ''
+  let id = anchorOf(name)
+  if (!id || taken.has(id)) id = `chapter-${index + 1}`
+  taken.add(id)
+  return {
+    id,
+    name,
+    title: chapter.name ?? '',
+    photo: originalImage(chapter.photo),
+    alt: stegaClean(chapter.photo?.alt) ?? '',
+    body: renderText(chapter.body),
+  }
+})
 ---
 
 <section class="about section narrow text-center lsa">
@@ -15,161 +44,50 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
   </script>
 
   <div class="chapters" role="tablist" aria-label="Chapters">
-    <button class="chip" role="tab" id="tab-childhood" aria-controls="childhood" aria-selected="true">Childhood</button>
-    <button class="chip" role="tab" id="tab-college" aria-controls="college" aria-selected="false" tabindex="-1">College</button>
-    <button class="chip" role="tab" id="tab-teaching" aria-controls="teaching" aria-selected="false" tabindex="-1">Teaching</button>
-    <button class="chip" role="tab" id="tab-graduate-school" aria-controls="graduate-school" aria-selected="false" tabindex="-1">Graduate School</button>
-    <button class="chip" role="tab" id="tab-postdoctoral" aria-controls="postdoctoral" aria-selected="false" tabindex="-1">Postdoctoral</button>
+    {
+      chapters.map((chapter, index) => (
+        <>
+          {/* The space between two tabs is part of how a row of them is laid out */}
+          {index > 0 && ' '}
+          <button
+            class="chip"
+            role="tab"
+            id={`tab-${chapter.id}`}
+            aria-controls={chapter.id}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? undefined : -1}>{chapter.name}</button
+          >
+        </>
+      ))
+    }
   </div>
 
-  <div
-    class="chapter flow"
-    role="tabpanel"
-    id="childhood"
-    aria-labelledby="tab-childhood"
-    tabindex="-1" data-active
-  >
-    <ImageCard
-      title="Childhood"
-      headingLevel={2}
-      image={childhoodImage}
-      alt="Lauren as a child in a purple dance costume and ballet slippers, one arm raised"
-    />
-    <p>
-      I began dancing at a young age and also became enamored with counting and pattern making as
-      well. I always felt challenged and compelled by questions I explored in dance and STEM spaces
-      separately and was encouraged to pursue dance as a hobby and STEM as a career.
-    </p>
-    <div class="actions">
-      <button class="button" data-chapter="college">Next: College</button>
-      <a class="button secondary" href="/cv/">View CV</a>
-    </div>
-  </div>
-  <div
-    class="chapter flow"
-    role="tabpanel"
-    id="college"
-    aria-labelledby="tab-college"
-    tabindex="-1"
-  >
-    <ImageCard
-      title="College"
-      headingLevel={2}
-      image={collegeImage}
-      alt="Lauren dancing during her college years"
-    />
-    <p>
-      My love of dance and math brought me to NYU where I received my BFA in dance and BS in
-      mathematics from the Ailey School & Fordham University. For my senior choreographic thesis, I
-      choreographed two works. One explored dance as a <a
-        href="https://youtu.be/K2VHhsndGBs"
-        target="_blank"
-        rel="noopener noreferrer">relational form of research</a
-      > and the other explored dance as a medium for <a
-        href="https://youtu.be/t5CXe_8BbQE"
-        target="_blank"
-        rel="noopener noreferrer">mathematical research</a
-      >. This intensive dance environment allowed me to begin to see dance making as a form of
-      research in its own right that could also be generative to other disciplines.
-    </p>
-    <div class="actions">
-      <button class="button" data-chapter="teaching">Next: Teaching</button>
-      <a class="button secondary" href="/cv/">View CV</a>
-    </div>
-  </div>
-  <div
-    class="chapter flow"
-    role="tabpanel"
-    id="teaching"
-    aria-labelledby="tab-teaching"
-    tabindex="-1"
-  >
-    <ImageCard
-      title="Teaching"
-      headingLevel={2}
-      image={teachingImage}
-      alt="Lauren wearing a GoPro camera during her dissertation research"
-    />
-    <p>
-      After college I worked as an educator on the floor of the National Museum of Mathematics
-      (MoMath) in NYC where I first developed activities bringing math and dance together. I also
-      worked as a math and science teacher at a private school where my constant wonderings about
-      how to engage students' full bodies and selves in their learning led me to apply to graduate
-      school.
-    </p>
-    <div class="actions">
-      <button class="button" data-chapter="graduate-school">Next: Graduate School</button>
-      <a class="button secondary" href="/cv/">View CV</a>
-    </div>
-  </div>
-  <div
-    class="chapter flow"
-    role="tabpanel"
-    id="graduate-school"
-    aria-labelledby="tab-graduate-school"
-    tabindex="-1"
-  >
-    <ImageCard
-      title="Graduate School"
-      headingLevel={2}
-      image={graduateSchoolImage}
-      alt="Lauren and her professors at Northwestern University"
-    />
-    <p>
-      I received an MA in Learning Sciences from Northwestern University where I began to develop my
-      identity as a learning scientist. I continued my inquiry about dance and STEM learning at
-      Vanderbilt University where I earned my PhD in Learning & Design under the mentorship of Drs.
-      Rogers Hall & Corey Brady. <a
-        href="https://www.proquest.com/docview/2737513077?pq-origsite=gscholar&fromopenview=true"
-        target="_blank"
-        rel="noopener noreferrer"
-        >My dissertation research focused on choreographic ways of knowing as sites for STEM
-        learning, design, and analysis</a
-      >.
-    </p>
-    <div class="actions">
-      <button class="button" data-chapter="postdoctoral">Next: Postdoctoral</button>
-      <a class="button secondary" href="/cv/">View CV</a>
-    </div>
-  </div>
-  <div
-    class="chapter flow"
-    role="tabpanel"
-    id="postdoctoral"
-    aria-labelledby="tab-postdoctoral"
-    tabindex="-1"
-  >
-    <ImageCard
-      title="Postdoctoral"
-      headingLevel={2}
-      image={postdoctoralImage}
-      alt="Lauren and three colleagues on either side of a research poster at a conference"
-    />
-    <p>
-      From 2023-2024 I was a postdoctoral associate at the University of Pennsylvania working with
-      Drs. Yasmin Kafai & Danaë Metaxa on an NSF funded ITEST project (2333469) to study what high
-      schoolers already know about biases in Artificial Intelligence and Machine Learning systems
-      from their everyday uses and how to support further learning about biases in these systems.
-      This work foregrounded youths' critical perspectives on how technologies (mis)represent their
-      bodies, which informs my research bringing agent based computational modeling and
-      choreographic modeling practices together.
-    </p>
-    <p>
-      From 2022-2024 I was funded by the George Lucas Educational Foundation as a postdoctoral
-      associate on the study of equitable learning environments. Through this fellowship I was a
-      postdoctoral associate at New York University and worked with Drs. Jasmine Ma, Christopher
-      Hoadley (University of Buffalo), & Laura Ascenzi-Moreno (Brooklyn College) on an NSF funded
-      project (1837446) that studied how to support teachers to incorporate Computer Science into
-      their classrooms by foregrounding the needs and translanguaging expertise of bi/multilingual
-      learners. This work foregrounded the use of syncretism as a theoretical and design framework
-      for designing expressive and expansive learning environments, which informs my research
-      bringing dance and STEM disciplines together in syncretic ways.
-    </p>
-    <div class="actions">
-      <a class="button" href="/#currently">See what I'm doing now</a>
-      <a class="button secondary" href="/cv/">View CV</a>
-    </div>
-  </div>
+  {
+    chapters.map((chapter, index) => {
+      const next = chapters[index + 1]
+      return (
+        <div
+          class="chapter flow"
+          role="tabpanel"
+          id={chapter.id}
+          aria-labelledby={`tab-${chapter.id}`}
+          tabindex="-1"
+          data-active={index === 0 ? '' : undefined}
+        >
+          <ImageCard title={chapter.title} headingLevel={2} image={chapter.photo} alt={chapter.alt} />
+          <Fragment set:html={chapter.body} />
+          <div class="actions">
+            {next ? (
+              <button class="button" data-chapter={next.id}>Next: {next.name}</button>
+            ) : (
+              <a class="button" href="/#currently">See what I'm doing now</a>
+            )}
+            <a class="button secondary" href="/cv/">View CV</a>
+          </div>
+        </div>
+      )
+    })
+  }
 
   <!-- A link to a chapter (/about/#college) opens it here, before the page is
        first drawn, so Childhood never shows first. The script below does the
@@ -261,7 +179,9 @@ import postdoctoralImage from '../../assets/postdoctoral.png'
       animation: fade-in var(--transition);
     }
 
-    .about[data-opened] .chapter[data-active] p,
+    /* The paragraphs are made from what's written in the editor, so they're
+       reached with :global */
+    .about[data-opened] .chapter[data-active] :global(p),
     .about[data-opened] .chapter[data-active] .actions {
       animation: rise-in var(--duration-reveal) var(--ease-out) both;
       animation-delay: var(--stagger);

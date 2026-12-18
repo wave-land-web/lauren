@@ -27,10 +27,10 @@ types for the site's queries (`src/sanity/sanity.types.ts`, not committed).
 - `src/components/sections/`: each page's content.
 - `src/components/Projects.astro`: the Research page's project cards and the dialog each one opens. The projects themselves are written in the editor.
 - `src/components/sections/Header.astro`: Home's opening. Its words are written in the editor. The portrait is a cut-out PNG (`src/assets/headshot.png`) with a soft sky drawn behind it in CSS, centred on her. If the photo changes, check that the sky still sits behind her body.
-- `src/components/RevealText.astro`: the reading guidance on Teaching and Commitments. Wrap a passage in it and its text darkens as it's scrolled past a reading line (scroll-driven CSS, in global.css under "Reveal text"). The Research write-ups get the same markup when the site builds.
+- `src/components/RevealText.astro`: the reading guidance on Teaching, Commitments and the Research write-ups: a passage's text darkens as it's scrolled past a reading line (scroll-driven CSS, in global.css under "Reveal text"). Those pages' text is written in the editor, so they get this markup from `renderText` (`src/sanity/lib/text.ts`) as the site builds; the component is for a passage written in the code.
 - `src/styles/global.css`: the design system. It holds every color, size, space, shadow and timing; how plain HTML looks (text, links, lists, quotes, forms); and the shared buttons, cards and surfaces. Change a value there and it changes everywhere. Running text (paragraphs, lists) gets its spacing from a `.flow` around it.
 - `src/dev/design-system.astro`: a page that shows all of it. It's served only by `npm run dev` and is never built into the site.
-- `src/assets/`: photos. Astro resizes them and serves them as AVIF and WebP. The banner photos aren't here: they're uploaded in the editor, and Astro fetches each from Sanity as it builds and treats it the same way.
+- `src/assets/`: the photos that are part of the design (the portrait, the name drawn over it, the lab's logo). Astro resizes them and serves them as AVIF and WebP. The banner photos, About's cut-outs and the Choreography stills aren't here: they're uploaded in the editor, and Astro fetches each from Sanity as it builds and treats it the same way.
 - `src/icons/`: SVG icons, imported as components (`import X from '../icons/phosphor/x.svg'`, then `<X />`). `phosphor/` holds the site's line icons, whose width is `--icon-stroke` in global.css. `google-scholar.svg` is Google Scholar's mark redrawn in the same line, since Phosphor has none. `projects/` holds one per Research project.
 - `src/pages/files/lauren-vogelstein-cv.pdf.ts`: the CV download. Lauren uploads the PDF in the editor; the build copies it to this address, which never changes.
 - `public/_headers` and `public/_redirects`: Netlify's cache rules and redirects.
@@ -46,14 +46,19 @@ The editor's list reads like the site's menu. What she edits there, and nothing 
 - **Home**: the hero's words (the rotating titles, the opening line, the introduction), the
   Currently section (opening line, photo, the three blocks' text), and Home's search text.
   The portrait and the name drawn over it are fixed.
-- **About, Teaching, Commitments, Choreography**: each page's "Banner and search" tab (below).
-  Their own content is still in the code.
+- **About**: the chapters (name, cut-out photo, text), in order, and "Banner and search". The
+  tabs, the "Next" buttons and each chapter's address (`/about/#college`) are made from the names.
+- **Teaching, Commitments**: the page's sections (a heading and its text), in order, and "Banner
+  and search".
+- **Choreography**: the works (title, a link to the video on YouTube or Vimeo, the still shown
+  before it plays, a few words), in order, and "Banner and search".
 - **Research**: the projects (add, edit, drag into order, mark current or previous), and the
   page's "Banner and search". A new project wears a general icon until one is added to
   `src/icons/projects/`, named for the project's short name.
 - **Lab**: goals, this year, students, prospective students (a part left empty is left off the
   page), and "Banner and search".
-- **CV**: the PDF, and "Banner and search".
+- **CV**: the PDF, the page's cards (positions, education: each a heading over its entries), and
+  "Banner and search". The paragraph that opens the page and its buttons are fixed.
 - **Site settings**: the menu, the contact email and Google Scholar link, and the footer's lines.
 - **Choreographing Science: publications**: the list on that site's Research Findings page.
 
@@ -72,11 +77,12 @@ Where it lives:
 - `sanity.config.ts`, `sanity.cli.ts`: the editor's setup, and the command line's.
 - `src/sanity/project.ts`: the project id and dataset.
 - `src/sanity/schemaTypes/`: the fields of each thing she edits, with the help text she sees.
-  `shared/pageFields.ts` is the "Banner and search" tab; `documents/pages.ts` holds the pages
-  that have nothing else in the editor yet.
+  `shared/pageFields.ts` is the "Banner and search" tab, and `shared/sections.ts` the list of
+  sections Teaching and Commitments share.
 - `src/sanity/structure.ts`: the editor's list.
 - `src/sanity/lib/`: the site's side. `queries.ts` (what each page asks for), `client.ts`,
-  `text.ts` (rich text to HTML) and `image.ts` (photos at several widths).
+  `text.ts` (rich text to HTML), `image.ts` (photos at several widths), `video.ts` (a YouTube or
+  Vimeo link, read into what the player needs) and `anchor.ts` (a chapter's name as its address).
 - `src/sanity/presentation/resolve.ts`: which page shows which document, for click-to-edit.
 
 After changing a schema type, run `npm run schema:deploy`.
@@ -96,7 +102,9 @@ and tells search engines to stay away.
 Words that are a link to another page (the menu, the CV button, Home's cards, the "Next"
 banner) carry no click-to-edit marks (`stegaClean`), so in the preview a click on them goes to
 that page, and the page's own document opens beside it. With the marks on, the click opened
-the editor instead and the preview stayed where it was.
+the editor instead and the preview stayed where it was. The same goes for words on a control:
+About's tabs and "Next" buttons open their chapter, and a Choreography still plays its video.
+The chapter's name is clicked on its photo, and a work's title under its video.
 
 ### From Publish to the live site
 

@@ -1,6 +1,6 @@
 import { UsersIcon } from '@sanity/icons/Users'
 import { defineArrayMember, defineField, defineType } from 'sanity'
-import { bannerFields, bannerTab, noAllFieldsTab, searchFields } from '../shared/pageFields'
+import { bannerFields, bannerTab, noAllFieldsTab, pageTab, searchFields } from '../shared/pageFields'
 
 /**
  * The Lab page. None of its parts is required: one with nothing in it is left
@@ -11,7 +11,7 @@ export const lab = defineType({
   title: 'Lab',
   type: 'document',
   icon: UsersIcon,
-  groups: [noAllFieldsTab, { name: 'page', title: 'Page', default: true }, bannerTab],
+  groups: [noAllFieldsTab, { ...pageTab, default: true }, bannerTab],
   fields: [
     defineField({
       name: 'goals',

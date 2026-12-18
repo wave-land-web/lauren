@@ -11,6 +11,9 @@ import { ALL_FIELDS_GROUP, defineField, type FieldGroupDefinition } from 'sanity
 /** A document's tabs hold all of its fields, so the "All fields" tab would only repeat them */
 export const noAllFieldsTab: FieldGroupDefinition = { ...ALL_FIELDS_GROUP, hidden: true }
 
+/** The page's own content: its chapters, sections, works or cards */
+export const pageTab: FieldGroupDefinition = { name: 'page', title: 'Page' }
+
 export const bannerTab: FieldGroupDefinition = {
   name: 'banner',
   title: 'Banner and search',

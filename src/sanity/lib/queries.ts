@@ -68,6 +68,45 @@ export const LAB_QUERY = defineQuery(`
   }
 `)
 
+/** About: the chapters of Lauren's story, each with its cut-out photo */
+export const ABOUT_QUERY = defineQuery(`
+  *[_id == "about"][0]{
+    chapters[]{ _key, name, photo{ asset, "url": asset->url, alt }, body }
+  }
+`)
+
+/** Teaching: its passages, each a line that opens it and the text that follows */
+export const TEACHING_QUERY = defineQuery(`
+  *[_id == "teaching"][0]{
+    sections[]{ _key, heading, body }
+  }
+`)
+
+/** Commitments: its sections, each a heading over its text */
+export const COMMITMENTS_QUERY = defineQuery(`
+  *[_id == "commitments"][0]{
+    sections[]{ _key, heading, body }
+  }
+`)
+
+/** Choreography: the works, each a video, the still shown before it plays, and a few words */
+export const CHOREOGRAPHY_QUERY = defineQuery(`
+  *[_id == "choreography"][0]{
+    works[]{ _key, title, video, still{ asset, "url": asset->url }, description }
+  }
+`)
+
+/** The CV page's cards: positions and education */
+export const CV_CARDS_QUERY = defineQuery(`
+  *[_id == "cv"][0]{
+    cards[]{
+      _key,
+      heading,
+      entries[]{ _key, place, years, lines[]{ _key, text, note } }
+    }
+  }
+`)
+
 /** Where Sanity keeps the CV's PDF */
 export const CV_QUERY = defineQuery(`
   *[_id == "cv"][0]{ "url": file.asset->url }
