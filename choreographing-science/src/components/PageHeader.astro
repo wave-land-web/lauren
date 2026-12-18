@@ -1,11 +1,12 @@
 ---
-import { contact, sectionOf, sections } from '../site'
+import { getSite } from '../site'
 
 interface Props {
   title: string
 }
 
 const { title } = Astro.props
+const { contact, sectionOf, sections } = await getSite()
 const { pathname } = Astro.url
 const section = sectionOf(pathname)
 

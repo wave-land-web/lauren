@@ -24,7 +24,7 @@ export const richText = defineType({
   ],
 })
 
-/** Running text that can also quote someone: a publication's summary */
+/** Running text that can also quote someone: a publication's summary, a person's bio */
 export const summaryText = defineType({
   name: 'summaryText',
   title: 'Summary',
@@ -42,7 +42,7 @@ export const summaryText = defineType({
   ],
 })
 
-/** One line of a citation, where the only formatting is italics */
+/** One line where the only formatting is italics: the rest of a citation, a heading */
 export const citationText = defineType({
   name: 'citationText',
   title: 'Citation text',

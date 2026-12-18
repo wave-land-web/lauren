@@ -2,7 +2,7 @@ import { defineDocuments, defineLocations, type PresentationPluginOptions } from
 
 /**
  * How the Presentation tool ties documents to pages. Keep it in step with
- * src/pages. Choreographing Science's publications aren't here: that site is
+ * src/pages. Choreographing Science's documents aren't here: that site is
  * a separate one, edited in forms only.
  */
 

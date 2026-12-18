@@ -2,8 +2,9 @@
 import { Picture } from 'astro:assets'
 import { photo } from '../photo'
 import logo from '../assets/logo.png'
-import { contact, sections, siteName } from '../site'
+import { getSite, siteName } from '../site'
 
+const { contact, sections, footerLine } = await getSite()
 const { pathname } = Astro.url
 const current = (href: string) => (href === pathname ? 'page' : undefined)
 const groups = sections.filter((section) => section.pages.length > 0)
@@ -18,7 +19,7 @@ const groups = sections.filter((section) => section.pages.length > 0)
         <Picture {...photo} src={logo} alt={siteName} widths={[220, 440, 707]} sizes="220px" />
       </a>
       <p>
-        {siteName} was funded by the National Science Foundation (NSF #2115773).
+        {footerLine}
       </p>
       <p><a href={contact.href} aria-current={current(contact.href)}>Contact us</a></p>
     </div>

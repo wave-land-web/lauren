@@ -1,7 +1,10 @@
 ---
 import Envelope from '../icons/envelope-simple.svg'
 import Layout from '../layouts/Layout.astro'
-import { email } from '../site'
+import { getSite } from '../site'
+
+// Written in the editor (Site settings): the address this page gives
+const { email } = await getSite()
 ---
 
 <Layout

@@ -231,6 +231,12 @@ a {
   }
 }
 
+/* A link is already bold. Bold type inside one stays the link's weight, the
+   same as a link inside bold type. */
+a :is(strong, b) {
+  font-weight: inherit;
+}
+
 :focus-visible {
   outline: 3px solid var(--color-purple);
   outline-offset: 3px;

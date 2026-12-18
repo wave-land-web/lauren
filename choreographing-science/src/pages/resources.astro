@@ -1,14 +1,43 @@
 ---
 import { Picture } from 'astro:assets'
-import { photo } from '../photo'
-import cardsBlackAndWhite from '../assets/cards-black-and-white.png'
-import cardsColor from '../assets/cards-color.png'
+import { photo, uploaded } from '../photo'
 import cards from '../assets/cards.png'
 import waysIn from '../assets/ways-in.png'
 import waysOut from '../assets/ways-out.png'
 import waysThrough from '../assets/ways-through.png'
 import waysTogether from '../assets/ways-together.png'
 import Layout from '../layouts/Layout.astro'
+import { deckAddresses, getResources, renderLine, renderText, required } from '../sanity'
+
+// Written in the editor ("Cards"): the page's words from top to bottom, and
+// the two decks to download. The photo of the cards and the four kinds' marks
+// are fixed.
+const page = await getResources()
+
+// The four kinds of card: each one's mark, and what it's for
+const ways = [
+  { mark: waysIn, text: page.waysIn },
+  { mark: waysThrough, text: page.waysThrough },
+  { mark: waysTogether, text: page.waysTogether },
+  { mark: waysOut, text: page.waysOut },
+]
+
+// Each deck's picture is drawn 300px wide, and links to its PDF on this site.
+// A picture that's missing, or that the build can't resize, stops the build.
+const decks = [
+  { href: deckAddresses.colorDeck, cover: page.colorDeck?.cover, alt: 'Move About It cards, color version' },
+  {
+    href: deckAddresses.blackAndWhiteDeck,
+    cover: page.blackAndWhiteDeck?.cover,
+    alt: 'Move About It cards, black and white version',
+  },
+].map((deck) => {
+  const cover = required(uploaded(deck.cover, 600), `picture the site can use for "${deck.alt}"`)
+  return {
+    ...deck,
+    cover: { src: cover.src, width: 300, height: Math.round((300 * cover.height) / cover.width) },
+  }
+})
 ---
 
 <Layout
@@ -17,9 +46,8 @@ import Layout from '../layouts/Layout.astro'
 >
   <section class="section wrap">
     <div class="prose flow">
-      <p class="lead"><em>Move About It</em> cards can help support science exploration and inquiry. Draw cards from the Move About It deck and allow students to interpret prompts with their bodies. Discuss, iterate, and reflect with students, fostering sense-making both in movement and conceptual language.</p>
-      <p><em>Why have students <strong>Move About It?</strong></em></p>
-      <p>Movement-based inquiry supports youth in reasoning about and representing complex ideas. In our Dance to Explore Science Camp, we got youth moving as a way into inquiry, to help them get a feel for phenomena in their bodies, to explore and model emergent phenomena (like fish schooling and birds flocking), to engage in sense-making around science concepts (like how information travels from the brain to the body through the nervous system), and to generate new questions about how things work. There are many different ways to use the <em>Move About It</em> Cards to support your students in embodied thinking. Here are some sample activities to help you get started</p>
+      <Fragment set:html={renderText(page.lead, { lead: true })} />
+      <Fragment set:html={renderText(page.intro)} />
       <figure class="media">
         <Picture
           {...photo}
@@ -29,44 +57,36 @@ import Layout from '../layouts/Layout.astro'
           sizes="(min-width: 46rem) 680px, 100vw"
         />
       </figure>
-      <p>The four types of cards – <em>ways in</em>, <em>ways through</em>, <em>ways together</em>, and <em>ways out</em> – offer simple prompts inspired by everyday actions and your imagination.</p>
+      <Fragment set:html={renderText(page.kindsIntro)} />
 
       <ul class="ways">
-        <li>
-          <Picture {...photo} src={waysIn} alt="" widths={[72, 144, 216]} sizes="(min-width: 40rem) 72px, 48px" />
-          <p><strong><em>Ways In</em></strong> cards help you get moving! From entering a space, starting a session, or introducing movement to a group. <em>Ways In</em> build on familiar actions like walking, breathing, and changing direction to offer approachable ways to get a group in motion. Getting people to move together can be challenging: we often sit still to think and forget we have creative, expressive bodies. We hope <em>Ways In</em> cards will guide you in exploring how to think together using movement in ways that feel doable and spark curiosity.</p>
-        </li>
-        <li>
-          <Picture {...photo} src={waysThrough} alt="" widths={[72, 144, 216]} sizes="(min-width: 40rem) 72px, 48px" />
-          <p><em><strong>Ways Through</strong></em> cards build on the foundation of <em>Ways In</em>, expanding movement variety, quality, and complexity. <em>Ways Through</em> cards invite new coordination patterns and vivid imagery. While <em>Ways In</em> help movers trust their instincts, <em>Ways Through</em> stretch those instincts into uncharted territories and open space to feel surprised. Here, dance becomes discovery. We don’t know what is possible until we do it, feel it, and move through it together.</p>
-        </li>
-        <li>
-          <Picture {...photo} src={waysTogether} alt="" widths={[72, 144, 216]} sizes="(min-width: 40rem) 72px, 48px" />
-          <p><em><strong>Ways Together</strong></em> cards explicitly focus on moving in relation to others. Sometimes it can feel hard to keep coming up with ideas on your own. <em>Ways Together</em> cards foster movement “conversations,” where choices are shaped by the group. Through movement conversations, individuals can become a connected whole, shifting from feeling like a group of “I’s” to one “We.” In this space, ideas emerge that can only be understood together. These cards help cultivate connection, responsiveness, and community through movement.</p>
-        </li>
-        <li>
-          <Picture {...photo} src={waysOut} alt="" widths={[72, 144, 216]} sizes="(min-width: 40rem) 72px, 48px" />
-          <p><em><strong>Ways Out</strong></em> cards provide intentional transitions that honor how movement changes us. It is valuable to be just as intentional about how we enter movement as to how we exit. <em>Ways Out</em> cards ground participants, restore simplicity, and guide toward an ending. Rather than an abrupt stop, <em>Ways Out</em> cards provide a thoughtful conclusion, respecting the shared experience and preparing integrated, curious bodies for what comes next.</p>
-        </li>
+        {
+          ways.map((way) => (
+            <li>
+              <Picture {...photo} src={way.mark} alt="" widths={[72, 144, 216]} sizes="(min-width: 40rem) 72px, 48px" />
+              <Fragment set:html={renderText(way.text)} />
+            </li>
+          ))
+        }
       </ul>
 
-      <p>There are endless ways to combine these cards to get groups to think together in classrooms, workshops, laboratories, or community spaces. Get ready to move!</p>
+      <Fragment set:html={renderText(page.closing)} />
 
-      <h2 class="rule-heading">Download your own set of <em>MOVE about it</em> cards!</h2>
+      <h2 class="rule-heading" set:html={renderLine(page.downloadsHeading)} />
       <div class="downloads pair">
-        <a class="download" href="/files/move-about-it-cards-color.pdf">
-          <Picture {...photo} src={cardsColor} alt="Move About It cards, color version" width={300} />
-          <span>Download</span>
-        </a>
-        <a class="download" href="/files/move-about-it-cards-black-and-white.pdf">
-          <Picture {...photo} src={cardsBlackAndWhite} alt="Move About It cards, black and white version" width={300} />
-          <span>Download</span>
-        </a>
+        {
+          decks.map((deck) => (
+            <a class="download" href={deck.href}>
+              <Picture {...photo} {...deck.cover} alt={deck.alt} />
+              <span>Download</span>
+            </a>
+          ))
+        }
       </div>
-      <p><strong><a href="/contact/">Contact us</a> if you’re interested in purchasing a printed deck.</strong></p>
+      <Fragment set:html={renderText(page.printedDeck)} />
 
-      <h2 class="rule-heading">Share your experience using these cards!</h2>
-      <p>These cards are just an idea. We want to hear your ideas too! Fill out our <a href="https://docs.google.com/forms/d/e/1FAIpQLSfaVzl60oFLoDNjSvikCeIPgjznlaQ0jG9AwxUcIrcm1IB-Wg/viewform">Google Feedback Form</a> and let us know how you used the cards, what you enjoyed, and any suggestions you have for improvement.</p>
+      <h2 class="rule-heading">{page.shareHeading}</h2>
+      <Fragment set:html={renderText(page.shareBody)} />
     </div>
   </section>
 </Layout>

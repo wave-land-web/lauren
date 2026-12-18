@@ -5,8 +5,9 @@ import logo from '../assets/logo.png'
 import CaretDown from '../icons/caret-down.svg'
 import Envelope from '../icons/envelope-simple.svg'
 import List from '../icons/list.svg'
-import { contact, sectionOf, sections, siteName } from '../site'
+import { getSite, siteName } from '../site'
 
+const { contact, sectionOf, sections } = await getSite()
 const { pathname } = Astro.url
 const currentSection = pathname === '/' ? 'home' : sectionOf(pathname)?.key
 const current = (href: string) => (href === pathname ? 'page' : undefined)

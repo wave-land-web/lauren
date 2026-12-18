@@ -3,6 +3,11 @@ import { Picture } from 'astro:assets'
 import { photo } from '../photo'
 import homePhoto from '../assets/home.png'
 import Layout from '../layouts/Layout.astro'
+import { getHome } from '../sanity'
+
+// Written in the editor ("Home"): the title, the paragraph under it and the
+// line on the purple band. The photo and the rest of the page are fixed.
+const home = await getHome()
 ---
 
 <Layout
@@ -10,8 +15,8 @@ import Layout from '../layouts/Layout.astro'
 >
   <section class="hero wrap">
     <div class="hero-text flow">
-      <h1>Choreographing Science</h1>
-      <p class="lead">Choreographing Science was a National Science Foundation (NSF) funded project that brought together middle school youth, professional choreographers, and scientists to explore cutting-edge research through dance, computation, and collaboration. By linking choreography and coding, participants investigated how small parts interact within larger systems—whether as moving bodies in dance or as agents in computer models—to generate complex patterns and meaning.</p>
+      <h1>{home.heroTitle}</h1>
+      <p class="lead">{home.heroLead}</p>
     </div>
     <Picture
       {...photo}
@@ -25,7 +30,7 @@ import Layout from '../layouts/Layout.astro'
   </section>
 
   <div class="pull">
-    <p class="wrap">Exploring science differently—through dance, coding, and collective imagination.</p>
+    <p class="wrap">{home.pull}</p>
   </div>
 
   <section class="section wrap">

@@ -1,32 +1,29 @@
 ---
 import { Picture } from 'astro:assets'
-import { photo as encoding } from '../photo'
-import type { ImageMetadata } from 'astro'
+import { photo as encoding, uploaded } from '../photo'
+import { renderText, required, type Person } from '../sanity'
 
 interface Props {
-  /** The heading: a name, often with a role after it */
-  name: string
-  /** The photo's file in src/assets/people, without ".png" */
-  photo: string
-  /** Who is in the photo, when the heading says more than that */
-  alt?: string
+  /** Written in the editor ("People"): a name, a role, a photo and a bio */
+  person: Person
 }
 
-const { name, photo } = Astro.props
-const alt = Astro.props.alt ?? name.split(',')[0]
+const { person } = Astro.props
+const name = person.name?.trim() ?? ''
+const role = person.role?.trim()
 
-const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/people/*.png', { eager: true })
-const file = photos[`../assets/people/${photo}.png`]
-
-if (!file) throw new Error(`No photo named "${photo}.png" in src/assets/people`)
+// Everyone has a photo. One that's missing, or that the build can't resize,
+// stops the build, and the site stays as it was.
+// Drawn 200px wide (160px on a phone), so 600px covers the sharpest screens.
+// Never wider than the photo itself, which would only enlarge it.
+const picture = required(uploaded(person.photo, 600), `photo the site can use of ${name}`)
+const widths = [...[200, 300, 400].filter((width) => width < picture.width), picture.width]
 ---
 
 <article class="person">
-  <h3>{name}</h3>
-  <Picture {...encoding} class="photo" src={file.default} alt={alt} widths={[200, 300]} sizes="(min-width: 40rem) 200px, 160px" />
-  <div class="bio flow">
-    <slot />
-  </div>
+  <h3>{role ? `${name}, ${role}` : name}</h3>
+  <Picture {...encoding} class="photo" {...picture} alt={name} widths={widths} sizes="(min-width: 40rem) 200px, 160px" />
+  <div class="bio flow" set:html={renderText(person.bio)} />
 </article>
 
 <style>

@@ -60,7 +60,13 @@ The editor's list reads like the site's menu. What she edits there, and nothing 
 - **CV**: the PDF, the page's cards (positions, education: each a heading over its entries), and
   "Banner and search". The paragraph that opens the page and its buttons are fixed.
 - **Site settings**: the menu, the contact email and Google Scholar link, and the footer's lines.
-- **Choreographing Science: publications**: the list on that site's Research Findings page.
+- **Choreographing Science**, under its own heading, in its menu's order: **Home** (the title,
+  the paragraph under it, the line on the purple band), **People** (the three groups, each a
+  list of people with a name, a role, a photo and a bio), **Publications** (the list on Research
+  Findings), **Cards** (the page's words, and the two decks' PDFs and pictures) and **Site
+  settings** (the menu's sections and pages, to rename and reorder; the contact address; the
+  line under the footer's logo). The rest of that site is fixed. It has no editing preview:
+  these are edited in forms only.
 
 "Banner and search" is the same tab on every page: the banner's title, the line under it and
 its photo, the page's line on its Home card, and its title and description for search engines
@@ -78,7 +84,8 @@ Where it lives:
 - `src/sanity/project.ts`: the project id and dataset.
 - `src/sanity/schemaTypes/`: the fields of each thing she edits, with the help text she sees.
   `shared/pageFields.ts` is the "Banner and search" tab, and `shared/sections.ts` the list of
-  sections Teaching and Commitments share.
+  sections Teaching and Commitments share. The types named `cs…` and `findingsPublication` are
+  Choreographing Science's; that site reads them in `choreographing-science/src/sanity.ts`.
 - `src/sanity/structure.ts`: the editor's list.
 - `src/sanity/lib/`: the site's side. `queries.ts` (what each page asks for), `client.ts`,
   `text.ts` (rich text to HTML), `image.ts` (photos at several widths), `video.ts` (a YouTube or

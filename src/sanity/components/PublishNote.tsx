@@ -1,5 +1,6 @@
 import { Card, Stack, Text } from '@sanity/ui'
 import type { InputProps } from 'sanity'
+import { choreographingScienceTypes } from '../schemaTypes'
 
 /**
  * One note at the top of every document, saying the one thing the editor
@@ -10,10 +11,9 @@ export function PublishNote(props: InputProps) {
   // Every field is an input; only the document's own form gets the note
   if (props.id !== 'root') return props.renderDefault(props)
 
-  const site =
-    props.schemaType.name === 'findingsPublication'
-      ? 'the Choreographing Science site'
-      : 'laurenvogelstein.com'
+  const site = choreographingScienceTypes.includes(props.schemaType.name)
+    ? 'the Choreographing Science site'
+    : 'laurenvogelstein.com'
 
   return (
     <Stack gap={6}>

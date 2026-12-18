@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import { getPublications, renderLine, renderSummary } from '../sanity'
+import { getPublications, renderLine, renderText } from '../sanity'
 
 const publications = await getPublications()
 ---
@@ -40,7 +40,7 @@ const publications = await getPublications()
               {publication.authors}{' '}
               <a href={publication.url}>{publication.title}</a>. <Fragment set:html={renderLine(publication.source)} />
             </p>
-            <Fragment set:html={renderSummary(publication.summary)} />
+            <Fragment set:html={renderText(publication.summary)} />
             <p>
               <em>Read this {publication.kind} if you want to learn more about:</em>
             </p>

@@ -16,6 +16,10 @@ export default defineConfig({
   // long-form text, so whitespace is only removed where HTML says it's safe.
   compressHTML: true,
   integrations: [sitemap()],
+  // The People page's photos and the two decks' pictures are uploaded in the
+  // editor and kept by Sanity. The site fetches each as it's built and serves
+  // its own AVIF and WebP copies.
+  image: { domains: ['cdn.sanity.io'] },
   // The build reads this folder's tsconfig only. Left to find one by itself,
   // Vite also picks up the main site's tsconfig in the folder above, which
   // can't be read where only this folder's packages are installed (Netlify).
