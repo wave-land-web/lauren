@@ -27,6 +27,26 @@ const socialImageAlt = 'Lauren Vogelstein dancing outdoors, laughing, one arm ra
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
 
+    {/* The editing preview only. The editor opens each page with a setting in
+        its address (?sanity-preview-perspective=drafts) that this site never
+        reads: its preview always shows drafts. Left there, a jump within a
+        page (an About tab, a Research filter) made the editor rewrite the
+        address wrongly and load the page again, back at its start. So the
+        setting comes off the address before anything else runs. */}
+    {
+      visualEditing && (
+        <script is:inline>
+          {
+            const address = new URL(location.href)
+            if (address.searchParams.has('sanity-preview-perspective')) {
+              address.searchParams.delete('sanity-preview-perspective')
+              history.replaceState(history.state, '', address)
+            }
+          }
+        </script>
+      )
+    }
+
     {/* Scroll reveals (.lsa in global.css), the same as wavelandweb.com's. In
         the head, so it runs before the first frame. Content is hidden only
         once this runs (lsa-on), so the page shows without JavaScript. Arriving
