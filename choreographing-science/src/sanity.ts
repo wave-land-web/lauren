@@ -48,7 +48,8 @@ export interface Settings {
   /** The menu's sections in order, each with its pages in order */
   menu?: { section?: string; label?: string; pages?: { page?: string; label?: string }[] | null }[] | null
   contactLabel?: string | null
-  email?: string | null
+  /** The people the Contact page names, in order */
+  contacts?: { name?: string | null; email?: string | null }[] | null
   footerLine?: string | null
 }
 
@@ -58,7 +59,7 @@ export const getSettings = async () =>
       *[_id == "csSettings"][0]{
         menu[]{ section, label, pages[]{ page, label } },
         contactLabel,
-        email,
+        contacts[]{ name, email },
         footerLine
       }
     `),

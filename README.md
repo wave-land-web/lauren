@@ -64,8 +64,8 @@ The editor's list reads like the site's menu. What she edits there, and nothing 
   the paragraph under it, the line on the purple band), **People** (the three groups, each a
   list of people with a name, a role, a photo and a bio), **Publications** (the list on Research
   Findings), **Cards** (the page's words, and the two decks' PDFs and pictures) and **Site
-  settings** (the menu's sections and pages, to rename and reorder; the contact address; the
-  line under the footer's logo). The rest of that site is fixed. It has no editing preview:
+  settings** (the menu's sections and pages, to rename and reorder; the people the Contact
+  page names, with their email addresses; the line under the footer's logo). The rest of that site is fixed. It has no editing preview:
   these are edited in forms only.
 
 "Banner and search" is the same tab on every page: the banner's title, the line under it and

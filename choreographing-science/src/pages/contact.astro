@@ -3,8 +3,14 @@ import Envelope from '../icons/envelope-simple.svg'
 import Layout from '../layouts/Layout.astro'
 import { getSite } from '../site'
 
-// Written in the editor (Site settings): the address this page gives
-const { email } = await getSite()
+// Written in the editor (Site settings): the people this page names, in order
+const { contacts } = await getSite()
+
+// "Lauren and/or Dionne"; with a third, "Lauren, Dionne and/or someone else"
+const before = (index: number) => (index === 0 ? '' : index === contacts.length - 1 ? ' and/or ' : ', ')
+
+// "Email us" opens one message to all of them
+const everyone = `mailto:${contacts.map(({ email }) => email).join(',')}`
 ---
 
 <Layout
@@ -14,8 +20,16 @@ const { email } = await getSite()
 >
   <section class="section wrap">
     <div class="prose flow">
-      <p class="lead">Write to us at <a href={`mailto:${email}`}>{email}</a>.</p>
-      <p>Let us know if you are interested in:</p>
+      <p class="lead">
+        Please reach out to {
+          contacts.map((person, index) => (
+            <Fragment>
+              {before(index)}
+              {person.name} (<a href={`mailto:${person.email}`}>{person.email}</a>)
+            </Fragment>
+          ))
+        } if you're interested in:
+      </p>
       <ul>
         <li>Exploring ways to work or collaborate with you</li>
         <li>Inviting you to give a talk or lead a workshop</li>
@@ -24,7 +38,7 @@ const { email } = await getSite()
         <li>Other</li>
       </ul>
       <p>
-        <a class="button" href={`mailto:${email}`}>
+        <a class="button" href={everyone}>
           <Envelope aria-hidden="true" />
           Email us
         </a>

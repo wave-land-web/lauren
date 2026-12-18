@@ -8,7 +8,7 @@ Lauren Vogelstein's repo but is its own project, with its own Netlify site (base
 The project has ended, so the site is mostly frozen. What Lauren can still change, she changes
 in the editor at laurenvogelstein.com/admin, under "Choreographing Science": Home's opening,
 the People page's three groups, the Cards page, the publications on Research Findings, and the
-site's settings (the menu's names and order, the contact address, the footer's line). The site
+site's settings (the menu's names and order, the people to contact, the footer's line). The site
 reads them from Sanity as it's built, and publishing there rebuilds it. Everything else is in
 the code: the long activity pages, PD and Camps, Commitment to Interdisciplinary Work, and
 every page's title and search description.
@@ -27,7 +27,7 @@ npm run build    # static site in dist/
 ## Where things live
 
 - `src/site.ts`: which sections and pages there are, and their addresses. Their names and
-  order, the address "Contact us" writes to and the footer's line are read from the editor
+  order, the people "Contact us" writes to and the footer's line are read from the editor
   (Site settings) here, once per build, and handed to the menu bar, the row of pages under each
   title, the footer and the Contact page.
 - `src/pages/`: one file per page. Addresses are the same as on the TERC site, so old links
@@ -61,7 +61,7 @@ npm run build    # static site in dist/
 
 The words are the live TERC pages as of Dec 11, 2026, word for word, checked against the files
 Kim Descoteaux (TERC) gathered. The site's search and its contact form were not carried over:
-nine pages don't need a search, and the form is now an email address. The language menu (a
+nine pages don't need a search, and the form is now two email addresses, Lauren's and Dionne Champion's (Lauren's wording, Dec 14, 2026). The language menu (a
 Google Translate plugin) was left out too: browsers translate pages on their own.
 
 The seven supplemental activities are still files in Google Drive, linked as they were on the

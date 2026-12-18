@@ -1,7 +1,7 @@
 import { getSettings, required } from './sanity'
 
 /**
- * The site's menu, the address "Contact us" writes to, and the footer's line.
+ * The site's menu, the people "Contact us" writes to, and the footer's line.
  *
  * The words and their order are written in the editor (laurenvogelstein.com/admin,
  * "Choreographing Science", Site settings). What stays here is what the editor
@@ -31,6 +31,11 @@ const menuKeys = Object.keys(menu) as MenuKey[]
 export interface Page {
   label: string
   href: string
+}
+
+export interface Contact {
+  name: string
+  email: string
 }
 
 export interface Section {
@@ -69,8 +74,13 @@ async function load() {
   return {
     sections,
     contact: { label: required(settings.contactLabel, 'Contact link'), href: '/contact/' } satisfies Page,
-    /** Where "Contact us" mail goes. The form on the old site is now this address. */
-    email: required(settings.email, 'contact address'),
+    /** Who "Contact us" mail goes to, in order. The form on the old site is now these addresses. */
+    contacts: required(settings.contacts?.length ? settings.contacts : null, 'person to contact').map(
+      (person): Contact => ({
+        name: required(person.name, "contact's name"),
+        email: required(person.email, `email address for ${person.name}`),
+      }),
+    ),
     /** The sentence under the footer's logo */
     footerLine: required(settings.footerLine, 'footer line'),
     /** The section a page belongs to, by its address */

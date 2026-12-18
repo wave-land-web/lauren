@@ -1,4 +1,5 @@
 import { CogIcon } from '@sanity/icons/Cog'
+import { UserIcon } from '@sanity/icons/User'
 import { type ArrayOptions, defineArrayMember, defineField, defineType } from 'sanity'
 import { noAllFieldsTab } from '../shared/pageFields'
 
@@ -52,7 +53,7 @@ const fixedList: ArrayOptions = {
 
 /**
  * What's the same on every page of the Choreographing Science site: the menu,
- * the address the Contact page gives, and the line under the footer's logo.
+ * the people the Contact page names, and the line under the footer's logo.
  *
  * The menu is the site's four sections and their pages, and stays that:
  * sections and pages can be dragged into a new order and renamed, but none
@@ -185,17 +186,43 @@ export const csSettings = defineType({
     }),
 
     defineField({
-      name: 'email',
-      title: 'Email address',
+      name: 'contacts',
+      title: 'People to contact',
       description:
-        'Where the Contact page sends people. It is written out on that page, and the "Email us" button there opens a message to it.',
-      type: 'string',
+        'The people the Contact page asks visitors to write to, in order: "Please reach out to Lauren Vogelstein (her address) and/or Dionne Champion (her address)". The "Email us" button there opens one message to all of them. Click a person to edit them, drag them into the order you want, or add one with the button below.',
+      type: 'array',
       group: 'contact',
-      validation: (rule) =>
-        rule
-          .required()
-          .email()
-          .error('Type an email address, like name@tc.columbia.edu'),
+      of: [
+        defineArrayMember({
+          name: 'contactPerson',
+          title: 'Person',
+          type: 'object',
+          icon: UserIcon,
+          fields: [
+            defineField({
+              name: 'name',
+              description: 'As it is written on the Contact page, like "Lauren Vogelstein".',
+              type: 'string',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'email',
+              title: 'Email address',
+              description: 'Written out after the name, as a link that opens a message to it.',
+              type: 'string',
+              validation: (rule) =>
+                rule
+                  .required()
+                  .email()
+                  .error('Type an email address, like name@tc.columbia.edu'),
+            }),
+          ],
+          preview: { select: { title: 'name', subtitle: 'email' } },
+        }),
+      ],
+      // Everyone shows: the editor would fold a list away after its fourth item
+      options: { collapseItemsAfter: false },
+      validation: (rule) => rule.required().min(1),
     }),
 
     defineField({
