@@ -1,7 +1,22 @@
 ---
+import { getSite } from '../../site'
 import Projects from '../Projects.astro'
+
+const { scholar } = await getSite()
 ---
 
-<section class="research site-section">
+<section class="research section">
   <Projects />
+  <div class="actions lsa">
+    <a class="button" href="/cv/">View CV</a>
+    <a class="button secondary" href={scholar} target="_blank" rel="noopener noreferrer"
+      >All publications</a
+    >
+  </div>
 </section>
+
+<style>
+  .actions {
+    margin-top: var(--space-xl);
+  }
+</style>

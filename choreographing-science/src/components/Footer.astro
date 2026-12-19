@@ -1,0 +1,162 @@
+---
+import { Picture } from 'astro:assets'
+import { photo } from '../photo'
+import logo from '../assets/logo.png'
+import { getSite, siteName } from '../site'
+
+const { contact, sections, footerLine } = await getSite()
+const { pathname } = Astro.url
+const current = (href: string) => (href === pathname ? 'page' : undefined)
+const groups = sections.filter((section) => section.pages.length > 0)
+---
+
+<footer class="site-footer">
+  <div class="stripe"></div>
+
+  <div class="wrap inner">
+    <div class="about">
+      <a class="logo" href="/" aria-label={`${siteName}: home`}>
+        <Picture {...photo} src={logo} alt={siteName} widths={[220, 440, 707]} sizes="220px" />
+      </a>
+      <p>
+        {footerLine}
+      </p>
+      <p><a href={contact.href} aria-current={current(contact.href)}>Contact us</a></p>
+    </div>
+
+    <nav class="map" aria-label="Site map">
+      {
+        groups.map((section) => (
+          <div>
+            <h2>{section.label}</h2>
+            <ul class="links">
+              {section.pages.map((page) => (
+                <li>
+                  <a href={page.href} aria-current={current(page.href)}>
+                    {page.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--section-gap);
+    background: #faf7fb;
+    font-size: var(--text-sm);
+  }
+
+  .inner {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-7);
+  }
+
+  .about {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    max-width: 22rem;
+    color: var(--color-ink-soft);
+  }
+
+  .logo {
+    display: block;
+    width: 13.75rem;
+    margin-left: -0.25rem;
+  }
+
+  .logo img {
+    width: 100%;
+    mix-blend-mode: multiply;
+  }
+
+  /* Packed to the top, so a taller column beside it can't stretch the space
+     between a heading and its list */
+  .map {
+    display: grid;
+    gap: var(--space-6);
+    align-content: start;
+  }
+
+  h2 {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .links {
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+  }
+
+  .links li {
+    margin: 0;
+  }
+
+  /* Padding makes each link 2rem tall to tap, and a link that takes two
+     lines starts level with its neighbors */
+  .links a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    color: var(--color-ink);
+    font-weight: 500;
+    text-decoration-color: transparent;
+  }
+
+  .links a[aria-current] {
+    color: var(--color-purple);
+    font-weight: 700;
+  }
+
+  @media (hover: hover) {
+    .links a:hover {
+      color: var(--color-purple);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* Side by side, the three headings start on one line and so do the three
+     lists, even when one heading takes two lines */
+  @media (min-width: 40rem) {
+    .map {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      row-gap: 0;
+    }
+
+    .map > div {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+
+  /* With the room, the middle list is as wide as its heading, the longest of
+     the three, so every heading sits on one line */
+  @media (min-width: 75rem) {
+    .inner {
+      grid-template-columns: minmax(16rem, 1fr) auto;
+    }
+
+    .map {
+      grid-template-columns: auto max-content auto;
+      column-gap: var(--space-7);
+    }
+  }
+</style>

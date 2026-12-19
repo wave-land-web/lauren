@@ -1,0 +1,63 @@
+---
+/**
+ * A solid block of color with its title set into a notch at the top corner:
+ * the site's way of holding a passage of text. A .surface, so its text, links
+ * and keyboard focus are white on every color. Buttons inside are
+ * .button.secondary.small.
+ */
+import type { HTMLAttributes } from 'astro/types'
+
+export interface Props extends HTMLAttributes<'div'> {
+  title: string
+  color?: 'blue' | 'green' | 'purple'
+  headingLevel?: 2 | 3
+}
+
+const { title, color = 'blue', headingLevel = 3, class: className, ...attributes } = Astro.props
+const Heading = `h${headingLevel}` as const
+---
+
+<div class:list={['block surface', color, className]} {...attributes}>
+  <Heading class="block-title notch text-heading">{title}</Heading>
+  <div class="block-body flow">
+    <slot />
+  </div>
+  {
+    Astro.slots.has('actions') && (
+      <div class="block-actions">
+        <slot name="actions" />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .block {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-card);
+  }
+
+  .block-title {
+    align-self: flex-start;
+    padding: var(--space-xs) var(--space-card) var(--space-sm);
+    color: var(--color-black);
+  }
+
+  .block-body {
+    padding: var(--space-card) var(--space-card) 0;
+  }
+
+  /* Actions sit at the bottom, so they line up across blocks of unequal length */
+  .block-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: auto;
+    padding: var(--space-card);
+  }
+
+  .block:not(:has(.block-actions)) .block-body {
+    padding-bottom: var(--space-card);
+  }
+</style>

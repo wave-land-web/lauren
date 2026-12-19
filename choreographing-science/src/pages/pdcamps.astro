@@ -1,0 +1,54 @@
+---
+import { Picture } from 'astro:assets'
+import { photo } from '../photo'
+import campPhoto from '../assets/camp.png'
+import pdPhoto from '../assets/pd.png'
+import still from '../assets/still-group-presentation.jpg'
+import Video from '../components/Video.astro'
+import Layout from '../layouts/Layout.astro'
+---
+
+<Layout
+  title="PD and Camps"
+  description="Our professional development workshops and youth camps bring scientists, choreographers, and middle schoolers together to explore science through movement, modeling, and collaboration."
+>
+  <section class="section wrap">
+    <div class="prose flow">
+      <p class="lead">Our professional development workshops and youth camps bring scientists, choreographers, and middle schoolers together to explore science through movement, modeling, and collaboration.</p>
+      <p><strong>You can’t just throw a scientist in a room with a bunch of middle schoolers and expect them to learn from each other!</strong> In PD sessions, professionals experience the same embodied and creative processes that guide the camps, building shared language and tools across disciplines. The camps are immersive learning spaces where participants co-create performances and computational models that reveal the beauty and complexity of scientific systems in motion.</p>
+
+      <h2 class="rule-heading" id="PD">PD</h2>
+      <p>In the months before the camps started, the design team led 12 hours of workshops for the professional scientists and choreographers who would be at the camps. These sessions were opportunities to build connections with each other and to orient to the project’s interdisciplinary approach of combining choreography, complex systems thinking, and computational modeling.</p>
+      <p>We started each session with an embodied warm-up, grounding ourselves in the kinds of movement activities that would fill the camps. Professional choreographers got to preview how youth’s ideas and embodied exploration could cultivate scientific inquiry. Professional scientists were supported in communicating their research in kid-friendly ways and framing their explanations as starting points for shared exploration with middle schoolers. Professional scientists were also supported in building “starter” NetLogo models of their systems to share at the camps, learning to break down their research topics into entities, rules, and patterns. Everyone got to experience a variety of choreographic tools and a complex systems lens.</p>
+      <p>During these sessions, the professional scientists and professional choreographers also joined the design team to review and co-develop plans for camp activities.</p>
+      <figure class="media">
+        <Picture
+          {...photo}
+          src={pdPhoto}
+          alt="Six people on a video call, each standing with one hand on their chest and one on their belly"
+          widths={[680, 1360, 1686]}
+          sizes="(min-width: 46rem) 680px, 100vw"
+        />
+      </figure>
+
+      <h2 class="rule-heading" id="camps">Camps</h2>
+      <p>Each Choreographing Science camp was an intensive one- to two-week program (25-60 hours) where middle schoolers, professional scientists, and professional choreographers engaged side by side in embodied scientific inquiry. Camps were hosted in community spaces and built on the idea that everyone—youth and adults alike—is a learner, researcher, and choreographer.</p>
+      <p>Each camp was structured around the scientists’ research topics, including spinal cord injury repair, the biomechanics of walking, particle physics, or what happens inside a battery. Participants were supported in using a complex systems lens, which means breaking down the science topics into parts—agents, rules, and emergent patterns—that could be more easily represented through models. Participants represented and explored the science topics through two kinds of models: choreographic models and agent-based computational&nbsp;models.</p>
+      <p>Week 1 introduced tools and representations across both modalities—dance and computational modeling. Week 2 focused on refining and investigating questions raised by the youth. Each camp culminated in a public sharing where participants communicated their scientific discoveries through fused models—performances in which live choreography and digital simulations ran together.</p>
+      <Video
+        src="/video/group-presentation.mp4"
+        still={still}
+        label="A camp group's presentation: dancers on stage beside a projected computer model, with captions"
+      />
+      <figure class="media">
+        <Picture
+          {...photo}
+          src={campPhoto}
+          alt="Two photos from a camp: a man working a small marionette, and a woman with a model spine draped over her shoulder"
+          widths={[680, 1258]}
+          sizes="(min-width: 46rem) 680px, 100vw"
+        />
+      </figure>
+    </div>
+  </section>
+</Layout>

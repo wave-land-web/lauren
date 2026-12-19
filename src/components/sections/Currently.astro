@@ -1,0 +1,95 @@
+---
+import { stegaClean } from '@sanity/client/stega'
+import { responsiveImage } from '../../sanity/lib/image'
+import type { HOME_QUERY_RESULT } from '../../sanity/sanity.types'
+import { renderText } from '../../sanity/lib/text'
+import Block from '../Block.astro'
+
+export interface Props {
+  /** Home, as written in the editor (its "Currently" tab): the opening line,
+      the photo and the three blocks' text. The headings and buttons are fixed. */
+  home: NonNullable<HOME_QUERY_RESULT>
+}
+
+const { home } = Astro.props
+const photo = home.photo?.asset && responsiveImage(home.photo, { widths: [400, 800, 1200, 1600, 2000] })
+---
+
+<section class="currently section" id="currently">
+  <h2>Currently</h2>
+  <div class="intro lsa">
+    {
+      photo && (
+        <img
+          src={photo.src}
+          srcset={photo.srcset}
+          sizes="(min-width: 1232px) 663px, (min-width: 1024px) calc((100vw - 6rem) * 7 / 12), calc(100vw - 2rem)"
+          width={photo.width}
+          height={photo.height}
+          alt={stegaClean(home.photo?.alt) ?? ''}
+          loading="lazy"
+          decoding="async"
+        />
+      )
+    }
+    <p class="text-lead">{home.intro}</p>
+  </div>
+
+  <div class="roles">
+    <Block title="Researching" color="blue" class="lsa">
+      <Fragment set:html={renderText(home.researching)} />
+      <a slot="actions" class="button secondary small" href="/research/">See my research</a>
+    </Block>
+
+    <Block title="Teaching" color="green" class="lsa" style="--i: 1">
+      <Fragment set:html={renderText(home.teaching)} />
+      <a slot="actions" class="button secondary small" href="/teaching/">How I teach</a>
+    </Block>
+
+    <Block title="Advising" color="purple" class="lsa" style="--i: 2">
+      <Fragment set:html={renderText(home.advising)} />
+      <a slot="actions" class="button secondary small" href="/lab/#prospective-students"
+        >For prospective students</a
+      >
+    </Block>
+  </div>
+</section>
+
+<style>
+  .currently > h2 {
+    margin-bottom: var(--space-lg);
+  }
+
+  /* Photo, then the opening line. Side by side when there's room. */
+  .intro {
+    display: grid;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+  }
+
+  @media (min-width: 1024px) {
+    .intro {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--space-xl);
+    }
+  }
+
+  .intro img {
+    width: 100%;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+  }
+
+  /* One role under the other, side by side once each has room for its text */
+  .roles {
+    display: grid;
+    gap: var(--space-card);
+  }
+
+  @media (min-width: 1200px) {
+    .roles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

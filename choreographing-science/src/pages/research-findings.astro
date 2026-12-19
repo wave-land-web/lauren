@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { getPublications, renderLine, renderText } from '../sanity'
+
+const publications = await getPublications()
+---
+
+<Layout
+  title="Research Findings"
+  description="What we learned in the Choreographing Science camps, and about analyzing embodied learning ourselves: our findings, publications, presentations and research talks."
+>
+  <section class="section wrap">
+    <div class="prose flow">
+      <p class="lead">Through our research in the Choreographing Science project, we made progress in two major areas:</p>
+      <ul>
+        <li>What was learned in our camps, and how the design of the camps—bringing dance and coding together as a way of modeling scientific research—made that learning possible. 
+      <ul>
+        <li><strong>Coding is not more scientific than dance and they can be especially useful to each other.</strong> Developing choreography led to questions about digital models and coding digital models let to questions about choreography.</li>
+        <li><strong>Adults are not smarter than kids and they learn together and from each other. </strong>In our camps, middle schoolers learned from professional scientists and professional scientists learned from middle schoolers. When the professional scientists explained parts of their research, their verbal explanations were not taken as finalized knowledge and instead sparked further inquiry.</li>
+        <li><strong>Small parts within a larger system move in ways that together create the larger system.</strong> In our camps, the work of figuring out movement rules for a human dancer and for a digital agent helped participants understand this complexity and explain it to their audience.</li>
+        <li><strong>Uncertainty or not knowing are OK feelings to have. </strong>In our camps, quiet forms of participation were taken up in the camp in ways that furthered the group’s scientific inquiry.</li>
+      </ul></li>
+        <li>What was learned—through our process of studying the camps—about analyzing embodied learning ourselves as an interdisciplinary group of embodied sensemakers. 
+      <ul>
+        <li>We can use choreographic tools to dance in response to recordings of people learning through movement.</li>
+        <li>We can interview artists to properly cite art in the academic research (and writing) process.</li>
+      </ul></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="prose">
+      <h2 class="rule-heading">Findings – publications &amp; presentations</h2>
+
+      {
+        publications.map((publication) => (
+          <article class="entry flow">
+            <p class="citation">
+              {publication.authors}{' '}
+              <a href={publication.url}>{publication.title}</a>. <Fragment set:html={renderLine(publication.source)} />
+            </p>
+            <Fragment set:html={renderText(publication.summary)} />
+            <p>
+              <em>Read this {publication.kind} if you want to learn more about:</em>
+            </p>
+            <ul>
+              {publication.readIf.filter((point) => point?.trim()).map((point) => <li>{point}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="prose">
+      <h2 class="rule-heading">Research Talks</h2>
+
+      <article class="entry flow">
+        <h3>Moving Through Uncertainty: Ensemble, choreographic resources for sensemaking <span class="venue">– University at Buffalo Learning Sciences Speaker Series</span></h3>
+        <figure class="media">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/64ggWSEmRo4"
+            title={"Moving Through Uncertainty: Ensemble, choreography resources for sensemaking and learning"}
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"></iframe>
+        </figure>
+        <p>One of the special features of the Choreographing Science camps is that uncertainty or not knowing were ok feelings to have. They didn’t stop kids, in particular, from contributing to the group’s scientific investigations. In fact, sometimes when people say they don’t know, what they mean is that they don’t know specific jargon or terms, when in fact they do know lots of related things that could be helpful. When we broaden knowing to include more than just technical terms, to include things like knowing in our bodies, we can move through feelings of uncertainty in ways that allow more people and more ideas to further scientific discoveries.</p>
+        <p><em>Watch &amp; listen to this talk if you want to know more about:</em></p>
+        <ul>
+          <li>Physical Research as a thing that some professional dancers do</li>
+          <li>An example of science-based physical research</li>
+          <li>Some of the theories of embodiment and learning that inform this project</li>
+          <li>What scientist collaborators had to say about being part of the Choreographing Science camps</li>
+          <li>Some of the methods used on this research project</li>
+        </ul>
+      </article>
+
+      <article class="entry flow">
+        <h3>Dance with/as Technology: Designing to Support Expansive STEAM Learning <span class="venue">– Teachers College, Columbia University, Technology, Media, &amp; Learning Brown Bag Series January 2025</span></h3>
+        <figure class="media">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/4rwWOfsLrSI"
+            title={"Dance with/as Technology: Designing to Support Expansive STEAM Learning"}
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"></iframe>
+        </figure>
+        <p>Dance with/as Technology: Designing to Support Expansive STEAM Learning – Teachers College, Columbia University, Technology, Media, &amp; Learning Brown Bag Series January 2025</p>
+        <p>This talk is about what it meant to use dance and coding (computational modeling) together in our camps. The kinds of dance and coding we drew on both emphasize the dynamic movements that small parts within larger systems make and how those movements create an entire system together. By bringing dance and coding together as a way of modeling scientific research, we were able to change how science can be done and how people can learn about science at the same time. This meant that coding was not thought of as more scientific than dance and adults were not thought of as smarter than kids.</p>
+        <p><em>Watch &amp; listen to this talk if you want to know more about:</em></p>
+        <ul>
+          <li>Non-digital technologies</li>
+          <li>Design theories that informed this project</li>
+          <li>An example of hybrid dance-coding embodied thinking</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* One publication or talk; a hairline between it and the next */
+  .entry {
+    padding-block: var(--space-6);
+  }
+
+  .entry + .entry {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .entry:last-child {
+    padding-bottom: 0;
+  }
+
+  .citation {
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  /* A talk's title is bold; where it was given is not */
+  .venue {
+    font-weight: 400;
+  }
+
+  .citation a {
+    font-weight: 700;
+  }
+</style>

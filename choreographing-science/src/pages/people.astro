@@ -1,0 +1,55 @@
+---
+import Person from '../components/Person.astro'
+import Layout from '../layouts/Layout.astro'
+import { getPeople } from '../sanity'
+
+// Written in the editor ("People"): the three groups, each a list of people
+// in the order they're shown. The groups themselves, and the paragraph above
+// them that links to each, are fixed.
+const people = await getPeople()
+const groups = [
+  { id: 'design', heading: 'Design Team', people: people.designTeam ?? [] },
+  { id: 'collaborators', heading: 'Collaborators', people: people.collaborators ?? [] },
+  { id: 'advisors', heading: 'Advisors', people: people.advisors ?? [] },
+]
+---
+
+<Layout
+  title="People"
+  description="Meet the Choreographing Science Design Team, Collaborators and Advisors: researchers, scientists and choreographers who explored science with middle school youth."
+>
+  <div class="section wrap">
+    <div class="prose flow">
+      <p class="lead">The Choreographing Science project brings researchers, scientists, middle school youth and choreographers together to explore unsettled scientific phenomena from a complex systems perspective using choreography and agent-based modeling to engage in cutting edge scientific inquiry. Meet our <a href="/people/#design">Design Team</a>, <a href="/people/#collaborators">Collaborators</a>, and <a href="/people/#advisors">Advisors</a>.</p>
+      <p><a href="/contact/">Contact us</a> to do this work with you.</p>
+    </div>
+
+    {
+      groups.map((group) => (
+        <section class="group" id={group.id}>
+          <h2 class="rule-heading">{group.heading}</h2>
+          {group.people.map((person) => (
+            <Person person={person} />
+          ))}
+        </section>
+      ))
+    }
+  </div>
+</Layout>
+
+<style>
+  /* Wider than a page of text, so a bio keeps a good line beside its photo */
+  .prose,
+  .group {
+    max-width: 50rem;
+    margin-inline: auto;
+  }
+
+  .group {
+    margin-top: var(--space-8);
+  }
+
+  .group > h2 {
+    margin-bottom: var(--space-6);
+  }
+</style>
