@@ -127,7 +127,7 @@ export const settings = defineType({
       name: 'scholar',
       title: 'Google Scholar link',
       description:
-        'The address of your Google Scholar profile. The Scholar icons and the "Google Scholar" buttons open it.',
+        'The address of your Google Scholar profile. The Scholar icons, "All publications" on Research and "Google Scholar" on the CV page open it.',
       type: 'url',
       group: 'contact',
       validation: (rule) =>

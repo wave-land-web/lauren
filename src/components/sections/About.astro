@@ -127,17 +127,29 @@ const chapters = (about.chapters ?? []).map((chapter, index) => {
     z-index: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
+    /* Every row as tall as the tallest: where a name takes two lines (a
+       narrow phone, a long name), the other tabs match it */
+    grid-auto-rows: 1fr;
     gap: var(--space-xs);
     margin-bottom: var(--space-md);
   }
 
-  /* Narrow columns: less padding, so "Graduate School" keeps to one line */
+  /* Narrow columns: less padding, so "Graduate School" keeps to one line
+     on all but the narrowest phones */
   .chapters .chip {
     padding-inline: var(--space-2xs);
   }
 
   .chapters .chip:last-child:nth-child(odd) {
     grid-column: 1 / -1;
+  }
+
+  /* Tabs sit in rows, so what a finger can press reaches half way to the
+     row above and below: a press between two rows goes to the nearer tab */
+  @media (pointer: coarse) {
+    .chapters .chip::after {
+      inset-block: calc(-1 * var(--space-2xs));
+    }
   }
 
   /* …a wider screen balances the rows, and one row takes over as soon as it

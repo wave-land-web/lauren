@@ -129,7 +129,7 @@
   --space-md: 1.5rem;
   --space-lg: 2rem;
   --space-xl: clamp(3rem, 8vw, 4rem); /* between the parts of a page */
-  --space-card: clamp(1.25rem, 5vw, 2rem); /* inside a card or block */
+  --space-card: clamp(1.25rem, 5vw, 2rem); /* inside a card or block, and between the cards in a list */
   --space-section: clamp(3.5rem, 8vw, 6rem); /* above and below a page's content */
   --gutter: 1rem; /* between content and the edge of the screen */
 
@@ -566,10 +566,17 @@ button {
     box-shadow var(--transition);
 }
 
-/* Under a finger it grows to the press size */
+/* It looks the same under a finger as under a pointer. What a finger can
+   press reaches past its edges, above and below, to the press size. */
 @media (pointer: coarse) {
   .chip {
-    min-height: var(--tap);
+    position: relative;
+  }
+
+  .chip::after {
+    content: '';
+    position: absolute;
+    inset: min(0px, (100% - var(--tap)) / 2) 0;
   }
 }
 
@@ -732,12 +739,20 @@ input:is([type='checkbox'], [type='radio']) {
   margin-top: var(--flow, var(--space-sm));
 }
 
-/* One or more buttons in a row, wrapping on small screens */
+/* One or more buttons together. On a phone one under another, each as wide
+   as the longest, so they read as a set whatever their words; in a row from
+   640px, where they fit side by side. */
 .actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   justify-content: center;
   gap: var(--space-sm);
+}
+
+@media (min-width: 640px) {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
 }
 
 /* ------------------------------------------------------------- 9. Utilities */

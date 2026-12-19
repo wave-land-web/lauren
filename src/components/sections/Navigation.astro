@@ -332,19 +332,40 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     top: 0;
     left: 0;
     z-index: -1;
+    /* The menu's own sizes, as on a tall screen: its links, the room between
+       them, between the two lists, and under the last */
+    --menu-text: var(--text-xl);
+    --menu-gap: var(--space-md);
+    --menu-break: var(--space-xl);
+    --menu-foot: var(--nav-height);
     display: flex;
     flex-direction: column;
-    gap: var(--space-xl);
+    gap: var(--menu-break);
     width: 100%;
     height: 100vh;
     height: 100dvh; /* the screen that's left once a phone's own bars are showing */
-    padding-block: var(--nav-height); /* clear of the close button, and centered */
+    /* Clear of the name and the close button. On a tall screen the same room
+       below, so the lists sit in the middle of the screen. */
+    padding-block: var(--nav-height) var(--menu-foot);
     overflow: auto;
     visibility: hidden;
     opacity: 0;
     transition:
       opacity var(--transition),
       visibility var(--transition);
+  }
+
+  /* A short screen (most phones, with the browser's bars showing) can't fit
+     the menu at those sizes, so they give with the screen's height: the room
+     goes first, then the links a little. The room under the last goes
+     soonest, which leaves the lists in the middle of what's under the name. */
+  @supports (height: 1dvh) {
+    .mobile-nav-overlay {
+      --menu-text: clamp(1.5rem, 4.8dvh, var(--text-xl));
+      --menu-gap: clamp(0rem, 7dvh - 1.9rem, var(--space-md));
+      --menu-break: clamp(var(--space-sm), 8dvh - 1rem, var(--space-xl));
+      --menu-foot: clamp(var(--gutter), 40dvh - 15rem, var(--nav-height));
+    }
   }
 
   .hamburger.active + .mobile-nav-overlay {
@@ -377,13 +398,18 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-md);
+    gap: var(--menu-gap);
     margin-top: auto;
   }
 
   .mobile-nav-items li {
-    font-size: var(--text-xl);
+    font-size: var(--menu-text);
     line-height: var(--leading-tight);
+  }
+
+  /* However small its words get, a link stays big enough for a finger */
+  .mobile-nav-items a {
+    min-height: var(--tap);
   }
 
   .mobile-nav-icons {

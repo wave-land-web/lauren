@@ -482,6 +482,8 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
   }
 
   .actions.start {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-start;
   }
@@ -489,7 +491,7 @@ const spaces = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'card', 'section']
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: var(--space-lg);
+    gap: var(--space-card);
   }
 
   .shape {
