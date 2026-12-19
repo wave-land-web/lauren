@@ -229,17 +229,14 @@ const SiteName = currentPath === '' ? 'h1' : 'p'
 
   /* The CV is the bar's one button: the site's main .button, small, pink
      on the white bar and on the blue phone menu alike (as at a page's end).
-     Deeper pink under the pointer and on the CV page. */
+     Deeper pink under the pointer. On the CV page it looks as it does on
+     any other: a darker button there read as a fault, and the page's own
+     title says where you are. (Screen readers still hear "current page".) */
   nav a.cv {
     margin-inline-start: var(--space-xs);
     padding: var(--space-xs) var(--space-md);
     color: var(--color-white);
     border-radius: var(--radius-pill);
-  }
-
-  nav a.cv[aria-current='page'] {
-    color: var(--color-white);
-    background-color: var(--color-pink-deep);
   }
 
   @media (hover: hover) {
