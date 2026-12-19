@@ -62,11 +62,16 @@ const still = poster &&
 
 <style>
   /* The player's shape, rounded like the site's photos and cards, and black
-     behind the still while it loads */
+     behind the still while it loads. The black stops a pixel short of the
+     edge all round, so none of it shows as a dark line around the still where
+     the two would end together (the round corners, and every edge once the
+     screen is zoomed with two fingers). */
   .video {
     position: relative;
     aspect-ratio: 16 / 9;
+    padding: 1px;
     background-color: var(--color-black);
+    background-clip: content-box;
     border-radius: var(--radius-card);
     box-shadow: var(--shadow);
   }

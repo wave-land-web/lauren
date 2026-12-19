@@ -40,14 +40,16 @@ const widths = next.image && [
        less motion it's the banner's own size, drawn about 600px wide on a
        phone. (Firefox, without the parallax, still gets the larger photo.) */
     next.image && (
-      <div class="photo">
-        <Picture
-          {...next.image}
-          {...photo}
-          widths={widths}
-          sizes="(prefers-reduced-motion: reduce) max(100vw, 600px), (max-width: 639px) calc(600px + 40vh), max(100vw, calc(1000px + 60vh))"
-          alt=""
-        />
+      <div class="frame">
+        <div class="photo">
+          <Picture
+            {...next.image}
+            {...photo}
+            widths={widths}
+            sizes="(prefers-reduced-motion: reduce) max(100vw, 600px), (max-width: 639px) calc(600px + 40vh), max(100vw, calc(1000px + 60vh))"
+            alt=""
+          />
+        </div>
       </div>
     )
   }
@@ -82,12 +84,42 @@ const widths = next.image && [
     /* As tall as its words and the air around them, measured from the point */
     padding: calc(var(--notch) + var(--space-xl)) var(--gutter) var(--space-xl);
     text-align: center;
+  }
 
-    /* Keeps the photo inside the banner when it grows */
-    overflow: hidden;
+  /* The page above comes to a point, the way each page's banner does: its
+     color laid over the top of the banner, cut to the point's shape, and
+     running a little past the banner's top and sides. Not a clip-path on the
+     banner itself, which gave the moving photo a stepped edge (see
+     SectionDivider.astro, and for the overhang). */
+  .page-end::before {
+    --over: 4px;
 
-    /* The page above comes to a point, the way each page's banner does */
-    clip-path: polygon(0 0, 50% var(--notch), 100% 0, 100% 100%, 0 100%);
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--notch);
+    background: var(--ground, var(--color-page));
+    box-shadow: 0 0 0 var(--over) var(--ground, var(--color-page));
+    clip-path: polygon(
+      calc(-1 * var(--over)) calc(-1 * var(--over)),
+      calc(100% + var(--over)) calc(-1 * var(--over)),
+      calc(100% + var(--over)) 0,
+      100% 0,
+      50% 100%,
+      0 0,
+      calc(-1 * var(--over)) 0
+    );
+    pointer-events: none;
+  }
+
+  /* Holds the photo, and keeps it inside the banner when it grows or trails
+     the scroll */
+  .frame {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden; /* for Safari before 16 */
+    overflow: clip;
   }
 
   /* The next page's photo, darkened so the white type reads. It draws a
@@ -95,7 +127,6 @@ const widths = next.image && [
   .photo {
     position: absolute;
     inset: 0;
-    z-index: -1;
     transition: transform var(--duration-slow) var(--ease-out);
   }
 
@@ -121,7 +152,7 @@ const widths = next.image && [
     }
   }
 
-  .page-end:hover .photo {
+  .page-end:has(.button:hover) .photo {
     transform: scale(1.03);
   }
 
@@ -171,20 +202,22 @@ const widths = next.image && [
     text-shadow: var(--shadow-title);
   }
 
-  /* The whole banner is the link's target. The button doesn't give when
-     pressed here: a transform would shrink that target to the button itself
+  /* The whole banner is the link's target, in the banner's own shape, so
+     the point of page above it isn't. The button doesn't give when pressed
+     here: a transform would shrink that target to the button itself
      mid-click. */
   .button::after {
     content: '';
     position: absolute;
     inset: 0;
+    clip-path: polygon(0 0, 50% var(--notch), 100% 0, 100% 100%, 0 100%);
   }
 
   .button:active {
     transform: none;
   }
 
-  .page-end:hover .button {
+  .page-end:has(.button:hover) .button {
     background-color: var(--color-pink-deep);
   }
 </style>
