@@ -83,10 +83,6 @@ const photo = home.photo?.asset && responsiveImage(home.photo, { widths: [400, 8
 
   /* One role under the other, side by side once each has room for its text */
   .roles {
-    /* The blocks are the largest things that fade and rise into view, so
-       they take longer over it than a card or a photo */
-    --duration-reveal: 1.2s;
-
     display: grid;
     gap: var(--space-card);
   }

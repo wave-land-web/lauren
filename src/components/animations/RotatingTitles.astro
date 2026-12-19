@@ -22,8 +22,14 @@ const titles = Astro.props.titles.filter((title) => stegaClean(title)?.trim())
 
 <style>
   /* The tags, one at a time: each drops in from above as the last one
-     carries on down and fades. Waiting above, showing, leaving below. */
+     carries on down and fades. Waiting above, showing, leaving below.
+     Slower than the site's other entrances, and on the even curve rather
+     than the quick-off-the-mark one, so a change every three seconds stays
+     calm. Leaving is still the quicker of the two. */
   .titles {
+    --arrive: 1s;
+    --leave: 0.6s;
+
     position: relative;
     height: 5.5rem;
   }
@@ -43,9 +49,9 @@ const titles = Astro.props.titles.filter((title) => stegaClean(title)?.trim())
     transform: translate(-50%, -50%);
     translate: 0 calc(-1 * var(--space-md));
     transition:
-      translate var(--duration-reveal) var(--ease-out),
-      opacity var(--duration-reveal) var(--ease-out),
-      visibility var(--duration-reveal);
+      translate var(--arrive) var(--ease),
+      opacity var(--arrive) var(--ease),
+      visibility var(--arrive);
   }
 
   .titles p.active {
@@ -56,7 +62,7 @@ const titles = Astro.props.titles.filter((title) => stegaClean(title)?.trim())
 
   .titles p.leaving {
     translate: 0 var(--space-md);
-    transition-duration: var(--duration);
+    transition-duration: var(--leave);
   }
 
   @media (min-width: 1024px) {
