@@ -1,0 +1,121 @@
+---
+import { Picture } from 'astro:assets'
+import { photo, uploaded } from '../photo'
+import cards from '../assets/cards.png'
+import waysIn from '../assets/ways-in.png'
+import waysOut from '../assets/ways-out.png'
+import waysThrough from '../assets/ways-through.png'
+import waysTogether from '../assets/ways-together.png'
+import Layout from '../layouts/Layout.astro'
+import { deckAddresses, getResources, renderLine, renderText, required } from '../sanity'
+
+// Written in the editor ("Cards"): the page's words from top to bottom, and
+// the two decks to download. The photo of the cards and the four kinds' marks
+// are fixed.
+const page = await getResources()
+
+// The four kinds of card: each one's mark, and what it's for
+const ways = [
+  { mark: waysIn, text: page.waysIn },
+  { mark: waysThrough, text: page.waysThrough },
+  { mark: waysTogether, text: page.waysTogether },
+  { mark: waysOut, text: page.waysOut },
+]
+
+// Each deck's picture is drawn 300px wide, and links to its PDF on this site.
+// A picture that's missing, or that the build can't resize, stops the build.
+const decks = [
+  { href: deckAddresses.colorDeck, cover: page.colorDeck?.cover, alt: 'Move About It cards, color version' },
+  {
+    href: deckAddresses.blackAndWhiteDeck,
+    cover: page.blackAndWhiteDeck?.cover,
+    alt: 'Move About It cards, black and white version',
+  },
+].map((deck) => {
+  const cover = required(uploaded(deck.cover, 600), `picture the site can use for "${deck.alt}"`)
+  return {
+    ...deck,
+    cover: { src: cover.src, width: 300, height: Math.round((300 * cover.height) / cover.width) },
+  }
+})
+---
+
+<Layout
+  title="Cards"
+  description="Move About It cards can help support science exploration and inquiry. Draw cards from the deck and allow students to interpret prompts with their bodies. Download your own set."
+>
+  <section class="section wrap">
+    <div class="prose flow">
+      <Fragment set:html={renderText(page.lead, { lead: true })} />
+      <Fragment set:html={renderText(page.intro)} />
+      <figure class="media">
+        <Picture
+          {...photo}
+          src={cards}
+          alt="Five Move About It cards fanned out: ways to walk, shake, contact, stillness, and “move as if nobody else can see you”"
+          widths={[680, 1080]}
+          sizes="(min-width: 46rem) 680px, 100vw"
+        />
+      </figure>
+      <Fragment set:html={renderText(page.kindsIntro)} />
+
+      <ul class="ways">
+        {
+          ways.map((way) => (
+            <li>
+              <Picture {...photo} src={way.mark} alt="" widths={[72, 144, 216]} sizes="(min-width: 40rem) 72px, 48px" />
+              <Fragment set:html={renderText(way.text)} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <Fragment set:html={renderText(page.closing)} />
+
+      <h2 class="rule-heading" set:html={renderLine(page.downloadsHeading)} />
+      <div class="downloads pair">
+        {
+          decks.map((deck) => (
+            <a class="download" href={deck.href}>
+              <Picture {...photo} {...deck.cover} alt={deck.alt} />
+              <span>Download</span>
+            </a>
+          ))
+        }
+      </div>
+      <Fragment set:html={renderText(page.printedDeck)} />
+
+      <h2 class="rule-heading">{page.shareHeading}</h2>
+      <Fragment set:html={renderText(page.shareBody)} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* The four kinds of card: each one's mark beside what it's for */
+  .ways {
+    display: grid;
+    gap: var(--space-5);
+    margin-block: var(--space-6);
+  }
+
+  .ways li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+    margin: 0;
+  }
+
+  .ways img {
+    width: 100%;
+    margin-top: var(--space-1);
+  }
+
+  @media (min-width: 40rem) {
+    .ways li {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+  }
+</style>

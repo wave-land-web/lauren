@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# The editor
+Disallow: /admin$
+Disallow: /admin/
 
 Sitemap: https://laurenvogelstein.com/sitemap-index.xml

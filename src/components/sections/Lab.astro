@@ -1,0 +1,150 @@
+---
+import { Picture } from 'astro:assets'
+import logo from '../../assets/reset-lab-logo.jpg'
+import { photo } from '../../photo'
+import { client } from '../../sanity/lib/client'
+import { responsiveImage } from '../../sanity/lib/image'
+import { LAB_QUERY } from '../../sanity/lib/queries'
+import { renderText } from '../../sanity/lib/text'
+import { getSite } from '../../site'
+import Block from '../Block.astro'
+
+// Written in the editor (/admin, "Lab"). A part with nothing in it yet is
+// left off the page. The logo, and the prospective students block with its
+// email button, are always here: Home links to that block.
+const lab = await client.fetch(LAB_QUERY)
+const { email } = await getSite()
+const goals = renderText(lab?.goals)
+const year = renderText(lab?.yearBody)
+const students = lab?.students ?? []
+// The block is always on the page, so it always says at least this
+const prospective =
+  renderText(lab?.prospectiveStudents) ||
+  '<p>I am currently looking for doctoral students in the Technology, Media, and Learning program at Teachers College.</p>'
+---
+
+<section class="lab section narrow">
+  <div class="part logo surface deep">
+    {/* The largest thing in view as the page opens, so it loads first. Drawn
+        inside the card's padding, so a little under the column's width. */}
+    <Picture
+      src={logo}
+      {...photo}
+      widths={[400, 800, 1200, 1600]}
+      sizes="(min-width: 832px) 736px, (min-width: 640px) calc(100vw - 6rem), calc(90vw - 2rem)"
+      alt="RESET: Researching Embodied Social Ensemble Technologies Lab"
+      priority
+    />
+  </div>
+
+  {
+    goals && (
+      <div class="part lsa">
+        <h2 class="text-heading text-center">Goals</h2>
+        <div class="flow" set:html={goals} />
+      </div>
+    )
+  }
+
+  {
+    year && (
+      <div class="part lsa">
+        {lab?.yearHeading && <h2 class="text-heading text-center">{lab.yearHeading}</h2>}
+        <div class="flow" set:html={year} />
+      </div>
+    )
+  }
+
+  {
+    students.length > 0 && (
+      <div class="part lsa">
+        <h2 class="text-heading text-center">Students</h2>
+        <ul class="students" role="list">
+          {students.map((student) => {
+            // A square around the spot marked on the photo in the editor
+            const portrait =
+              student.photo?.asset &&
+              responsiveImage(student.photo, { widths: [160, 320, 480], aspect: 1 })
+            return (
+              <li class="student card">
+                {portrait && (
+                  <img
+                    src={portrait.src}
+                    srcset={portrait.srcset}
+                    sizes="10rem"
+                    width={portrait.width}
+                    height={portrait.height}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <div class="flow">
+                  <h3>{student.name}</h3>
+                  <p>{student.bio}</p>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    )
+  }
+
+  <div class="part lsa" id="prospective-students">
+    <Block title="Prospective doctoral students" color="blue" headingLevel={2}>
+      <Fragment set:html={prospective} />
+      <a slot="actions" class="button secondary small" href={`mailto:${email}`}>Email me</a>
+    </Block>
+  </div>
+</section>
+
+<style>
+  .part:not(:last-child) {
+    margin-bottom: var(--space-xl);
+  }
+
+  /* Headings as on Commitments: centered over what they introduce */
+  .part > h2 {
+    padding: 0 var(--space-sm) var(--space-md);
+  }
+
+  /* The logo's own blue, carried out to the edges of a card */
+  .logo {
+    padding: var(--space-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+  }
+
+  .logo img {
+    width: 100%;
+  }
+
+  /* One student under another: photo, then name and bio beside it once
+     there's room */
+  .students {
+    display: grid;
+    gap: var(--space-lg);
+    padding: 0;
+    list-style: none;
+  }
+
+  .student {
+    display: grid;
+    gap: var(--space-md);
+    align-items: start;
+  }
+
+  .student img {
+    width: 10rem;
+    margin: 0;
+    border-radius: var(--radius-card);
+  }
+
+  @media (min-width: 640px) {
+    .student:has(img) {
+      grid-template-columns: 10rem 1fr;
+      gap: var(--space-lg);
+    }
+  }
+</style>

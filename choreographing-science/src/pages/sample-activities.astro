@@ -1,0 +1,75 @@
+---
+import { Picture } from 'astro:assets'
+import { photo } from '../photo'
+import activity1 from '../assets/activity-1.png'
+import activity2 from '../assets/activity-2.png'
+import activity3 from '../assets/activity-3.png'
+import activity4 from '../assets/activity-4.png'
+import Download from '../icons/download-simple.svg'
+import Layout from '../layouts/Layout.astro'
+---
+
+<Layout
+  title="Sample Activities"
+  description="These activities invite learners to use their bodies as tools for thinking, exploring, and making meaning. Downloadable, embodied activities for classrooms, studios and informal learning spaces."
+>
+  <section class="section wrap">
+    <div class="prose flow">
+      <p class="lead">These activities invite learners to use their bodies as tools for thinking, exploring, and making meaning. Instead of starting with explanations or diagrams, students jump into movement, experimenting, collaborating, and reflecting together. Whether they are brainstorming dance ideas or exploring how particles behave in different states of matter, these experiences make abstract ideas visible, social, and felt.</p>
+      <p>Designed to be flexible and inclusive, these activities support multiple ways of knowing, including embodied, verbal, social, and conceptual learning. They work well across ages, disciplines, and learning styles. Each activity is easy to facilitate, requires minimal materials, and can be adapted for classrooms, studios, and informal learning spaces.</p>
+
+      <h2 class="rule-heading">Explore Ideas Through Movement</h2>
+      <p>Downloadable, embodied activities for creative and scientific think</p>
+
+      <h3>Getting a Feel for the Phenomenon</h3>
+      <p class="kicker">Exploring solid, liquid, gas, and state change</p>
+      <p>These four activities help students experience how particles behave in solids, liquids, and gases rather than only seeing them represented in textbooks or diagrams. By embodying molecular motion, spacing, and energy, learners make sense of invisible phenomena through sensation, interaction, and reflection.</p>
+    </div>
+
+    <div class="downloads activities">
+      <a class="download" href="/files/activity-1.pdf">
+        <Picture {...photo} src={activity1} alt="Solid: vibrate in place" width={300} />
+        <span>Download Activity 1</span>
+      </a>
+      <a class="download" href="/files/activity-2.pdf">
+        <Picture {...photo} src={activity2} alt="Liquid: flow and glide" width={300} />
+        <span>Download Activity 2</span>
+      </a>
+      <a class="download" href="/files/activity-3.pdf">
+        <Picture {...photo} src={activity3} alt="Gas: free and fast" width={300} />
+        <span>Download Activity 3</span>
+      </a>
+      <a class="download" href="/files/activity-4.pdf">
+        <Picture {...photo} src={activity4} alt="Particle interactions" width={300} />
+        <span>Download Activity 4</span>
+      </a>
+    </div>
+
+    <div class="prose flow">
+      <h3>Brainstorming Ways to Represent an Idea</h3>
+      <p class="kicker">Embodied Brainstorming – No Bad Ideas Game</p>
+      <p>This playful activity helps learners practice generating and combining ideas without judgment. Working in small groups, participants transform random words and prompts into short movement phrases while using every idea that emerges. The emphasis is on participation, collaboration, and creative risk taking, helping students see that any movement can become part of a dance.</p>
+      <p>
+        <a class="button" href="/files/no-bad-ideas.pdf">
+          <Download aria-hidden="true" />
+          Download Activity
+        </a>
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* The line under an activity's name that says what it covers */
+  .kicker {
+    margin-top: var(--space-1);
+    color: var(--color-ink-soft);
+    font-weight: 600;
+  }
+
+  .activities {
+    max-width: 55rem;
+    margin-inline: auto;
+    margin-block: var(--space-6) var(--space-7);
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import Envelope from '../icons/envelope-simple.svg'
+import Layout from '../layouts/Layout.astro'
+import { getSite } from '../site'
+
+// Written in the editor (Site settings): the people this page names, in order
+const { contacts } = await getSite()
+
+// "Lauren and/or Dionne"; with a third, "Lauren, Dionne and/or someone else"
+const before = (index: number) => (index === 0 ? '' : index === contacts.length - 1 ? ' and/or ' : ', ')
+
+// "Email us" opens one message to all of them
+const everyone = `mailto:${contacts.map(({ email }) => email).join(',')}`
+---
+
+<Layout
+  title="Contact"
+  section="contact"
+  description="Contact the Choreographing Science team about working together, talks and workshops, bringing the program to your community, or its resources."
+>
+  <section class="section wrap">
+    <div class="prose flow">
+      <p class="lead">
+        Please reach out to {
+          contacts.map((person, index) => (
+            <Fragment>
+              {before(index)}
+              {person.name} (<a href={`mailto:${person.email}`}>{person.email}</a>)
+            </Fragment>
+          ))
+        } if you're interested in:
+      </p>
+      <ul>
+        <li>Exploring ways to work or collaborate with you</li>
+        <li>Inviting you to give a talk or lead a workshop</li>
+        <li>Bringing this program to my community or organization</li>
+        <li>More information on resources</li>
+        <li>Other</li>
+      </ul>
+      <p>
+        <a class="button" href={everyone}>
+          <Envelope aria-hidden="true" />
+          Email us
+        </a>
+      </p>
+    </div>
+  </section>
+</Layout>

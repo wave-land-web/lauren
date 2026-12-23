@@ -4,6 +4,13 @@ dist/
 # generated types
 .astro/
 
+# made by `npm run typegen` from the Sanity schema
+schema.json
+src/sanity/sanity.types.ts
+
+# Netlify's local folder
+.netlify
+
 # dependencies
 node_modules/
 
@@ -22,3 +29,5 @@ pnpm-debug.log*
 
 # misc
 TODO.md
+# MCP browser logs
+.playwright-mcp/
